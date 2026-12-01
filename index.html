@@ -473,68 +473,64 @@ body[data-density="compact"] .note{font-size:13px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 
-
-/* ═════ VIETLOTT2 · XUÂN PHÚ QUÝ (seasonal visual preview) ═════ */
-:root{
-  --bg:#fff4e6;--paper:#fffdf8;--paper2:#fff6e9;--line:#ead5a7;--cream:#fff0cf;
-  --ink:#43251c;--mute:#8a6b56;--red:#bd101c;--red2:#ed3b2f;--gold:#f6bd35;--gold2:#d99513;
-  --shadow:0 5px 18px rgba(129,42,24,.09);
-}
-body{
-  background:
-    radial-gradient(ellipse at 8% 3%,rgba(255,205,95,.22),transparent 28rem),
-    radial-gradient(ellipse at 96% 12%,rgba(222,35,36,.08),transparent 26rem),
-    linear-gradient(180deg,#fff0df 0,#fff8ee 360px,#fffaf4 100%) fixed;
-}
+/* ═════════ VIETLOTT2 · XUÂN PHÚ QUÝ (seasonal visual layer) ═════════ */
+body{background-color:var(--bg);background-image:
+  radial-gradient(circle at 12px 12px,rgba(207,151,45,.10) 1.2px,transparent 1.8px),
+  radial-gradient(ellipse at 90% 4%,rgba(211,20,28,.075),transparent 34%),
+  radial-gradient(ellipse at 4% 28%,rgba(245,179,1,.10),transparent 28%);
+  background-size:24px 24px,auto,auto;background-attachment:fixed}
 .app{position:relative}
-.top{
-  position:relative;isolation:isolate;overflow:hidden;
-  padding:13px 15px 10px;margin:0 0 14px;border-radius:20px;
-  background:linear-gradient(115deg,#a90817 0%,#d51b22 52%,#ef4a32 100%);
-  border:1px solid rgba(255,215,128,.8);
-  box-shadow:0 7px 18px rgba(145,20,25,.19),inset 0 0 0 2px rgba(255,222,150,.15);
-}
-.top:before{content:"";position:absolute;z-index:-1;inset:0;opacity:.2;
-  background:radial-gradient(circle at 90% 20%,#ffd46a 0 2px,transparent 3px),radial-gradient(circle at 84% 62%,#ffd46a 0 1.5px,transparent 2.5px),radial-gradient(circle at 12% 85%,#ffd46a 0 2px,transparent 3px);background-size:28px 28px}
-.top:after{content:"🌸  XUÂN PHÚ QUÝ  ·  VẠN SỰ NHƯ Ý  🧧";display:block;flex:0 0 100%;text-align:center;padding:5px 4px 0;margin-top:3px;border-top:1px solid rgba(255,220,145,.35);color:#ffe6a4;font-size:10px;font-weight:900;letter-spacing:.13em}
-.top h1{color:#fff4d5!important;font-family:"Nunito",sans-serif!important;font-size:19px!important;letter-spacing:.01em!important;text-shadow:0 2px 5px rgba(70,0,0,.25)}
-.top .pill{background:rgba(255,249,230,.96);border-color:#f6d17d;color:#7c2b20}
-.top .themebtn{background:#fff1ce;border-color:#f6d17d;color:#8b251d}
-.card{border:1px solid #ecd7ad;border-radius:19px;background:linear-gradient(145deg,var(--paper),#fffaf0);box-shadow:0 4px 15px rgba(130,61,28,.075)}
-.card:has(>.flex>div>h2),.card:has(>h2:first-child){filter:none}
-.card>h2:first-child,.card>.flex:first-child{border-bottom:1px dashed #e8c77e}
-h2{color:#b50e1a!important;font-family:"Nunito",sans-serif!important;letter-spacing:0!important;text-transform:none!important}
-.gp button,.tab,.mode,.btn,.copy,.chip{border-radius:13px}
-.gp button[aria-pressed=true],.mode[aria-pressed=true],.tab[aria-selected=true]{background:linear-gradient(135deg,#b90e1b,#ed4933);border-color:#d99c31;color:#fff;box-shadow:0 3px 9px rgba(174,22,28,.2)}
-.tab[aria-selected=true]{box-shadow:inset 0 0 0 1px rgba(255,219,135,.6),0 4px 10px rgba(174,22,28,.18)}
-.lc{background:linear-gradient(145deg,#fff9e9,#fff0d2);border:1px solid #e7c477;border-radius:16px}
-.lc .lh{background:linear-gradient(100deg,#a90c19,#d92328 72%,#ef5936);border-bottom:2px solid #efc65d}
-.lc .nm{color:#fff4d7!important;font-family:"Nunito",sans-serif!important;letter-spacing:.02em}
-.lc .lh .dt{color:#ffe7b0!important}
-.ball{box-shadow:0 3px 7px rgba(170,20,25,.28),inset 0 1px 2px rgba(255,255,255,.3)}
-.ball.gold{box-shadow:0 3px 7px rgba(160,105,0,.22),inset 0 1px 2px rgba(255,255,255,.45)}
-.btn.red{background:linear-gradient(120deg,#b90d1b,#ed4933);border-color:#dba33b}
-.btn.gold{background:linear-gradient(120deg,#ffe08a,#f5b82e);border-color:#d99b1c;color:#57350a}
-.pickbox,.ticket,.xt,.cgl{background:linear-gradient(145deg,#fff9ed,#fff2dc);border-color:#e8d2a5}
-.note{background:#fff2d7;border-left-color:#d99b1c}
-.fab{background:linear-gradient(135deg,#b90d1b,#ed4933);border:2px solid #f4d27e}
-.foot{color:#98765c}
-:root[data-theme=dark]{--bg:#17100f;--paper:#241a18;--paper2:#30211c;--ink:#f8ead8;--mute:#c0a48c;--line:#60442e;--cream:#3b2b20;--red:#ff7162;--red2:#ff8b58;--gold:#ffd05b;--gold2:#e9a92c;--card:var(--paper);--shadow:0 8px 22px rgba(0,0,0,.34)}
-:root[data-theme=dark] body{background:radial-gradient(ellipse at 8% 3%,rgba(172,45,32,.16),transparent 28rem),linear-gradient(180deg,#241412 0,#17100f 360px) fixed}
-:root[data-theme=dark] .card{background:linear-gradient(145deg,#291d19,#241a18);border-color:#60442e}
-:root[data-theme=dark] .lc,:root[data-theme=dark] .pickbox,:root[data-theme=dark] .ticket,:root[data-theme=dark] .xt,:root[data-theme=dark] .cgl{background:#30211c;border-color:#60442e}
-:root[data-theme=dark] .top{border-color:#8b642d}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .card{background:linear-gradient(145deg,#291d19,#241a18);border-color:#60442e}:root:not([data-theme=light]) .lc{background:#30211c;border-color:#60442e}}
-@media(max-width:420px){.top{padding:11px 12px 8px;border-radius:17px}.top h1{font-size:17px!important}.top:after{font-size:9px;letter-spacing:.08em}}
+.tet-hero{position:relative;isolation:isolate;overflow:hidden;min-height:178px;margin:0 0 16px;padding:22px 20px;border:1.5px solid #f4c65b;border-radius:24px;align-items:center;gap:14px;
+  background:#8e080e url('tet-header.jpg') center 47%/cover no-repeat;
+  box-shadow:0 9px 24px rgba(128,22,15,.22),inset 0 0 0 3px rgba(255,213,103,.22)}
+.tet-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(93,4,10,.30),rgba(100,0,0,.05) 70%,rgba(93,4,10,.12))}
+.tet-hero-copy{min-width:0;position:relative;z-index:1;text-shadow:0 2px 8px rgba(65,0,0,.48)}
+.tet-kicker{font:800 10px/1.4 var(--mono);letter-spacing:.16em;color:#ffe5a0;margin-bottom:7px}
+.tet-hero h1{font-family:"Nunito",sans-serif!important;font-size:clamp(21px,4.8vw,29px)!important;font-weight:900!important;letter-spacing:-.025em!important;text-transform:none!important;color:#fff8e8!important;text-shadow:0 2px 0 #8f1710,0 4px 12px rgba(0,0,0,.35)}
+.tet-subtitle{margin:4px 0 0;color:#ffe9b4;font-size:13px;font-weight:800;letter-spacing:.025em}
+.tet-hero .tr{position:relative;z-index:2;align-self:flex-start}
+.tet-hero .pill{background:rgba(255,248,225,.94);border:1px solid #f3ca66;color:#7c2618;box-shadow:0 2px 8px rgba(0,0,0,.16)}
+.tet-hero .themebtn{background:rgba(255,248,225,.95);border-color:#f3ca66;color:#7c2618}
+/* Card surfaces carry a faint embossed blossom pattern rather than plain white blocks. */
+.card{background-color:var(--paper);background-image:
+  radial-gradient(circle at 100% 0%,rgba(236,185,67,.10) 0 2px,transparent 3px),
+  radial-gradient(circle at 0% 100%,rgba(200,22,29,.035) 0 2px,transparent 3px);
+  background-size:28px 28px,32px 32px}
+.card:not(.tet-results){position:relative;overflow:hidden}
+.card:not(.tet-results)::after{content:"✿";position:absolute;right:13px;top:8px;color:rgba(210,151,34,.16);font-size:28px;line-height:1;pointer-events:none;transform:rotate(-12deg)}
+.tet-results{position:relative;overflow:hidden;border:1px solid #e7bd61!important;background:linear-gradient(145deg,#fff9e9 0%,var(--paper) 46%,#fff2d4 100%)!important;box-shadow:0 5px 18px rgba(142,36,17,.10)!important}
+.tet-results::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#9e0912,#e5a928,#b10e18,#f2c65b);pointer-events:none}
+.tet-results>.flex:first-child{position:relative;margin:-2px -2px 12px!important;padding:9px 4px 11px;border-bottom:1px dashed #e4c77e}
+.tet-results h2{color:#b20f19!important}
+:root[data-theme=dark] .tet-results h2{color:var(--red)!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tet-results h2{color:var(--red)!important}}
+.tet-subtitle{text-wrap:balance}
+.tet-results .hint{color:var(--mute)}
+/* A restrained lucky border for navigation and selected controls. */
+.tab{position:relative}
+.tab[aria-selected=true]{background:linear-gradient(145deg,#b80f19,#e33a28 58%,#f1b936)!important;border-color:#d9a33a!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,231,163,.55),0 5px 13px rgba(164,18,20,.20)!important}
+.gp button[aria-pressed=true],.mode[aria-pressed=true],.nums button[aria-pressed=true]{background:linear-gradient(135deg,#a90d17,#df3027 62%,#edac2d)!important;border-color:#d8a33c!important;color:#fff!important}
+.btn.red,.fab{background:linear-gradient(135deg,#a90d17,#df3027 65%,#e8aa2c)!important;border-color:#d8a33c!important}
+.ball.gold{box-shadow:0 3px 8px rgba(176,112,0,.35),0 0 0 1px rgba(255,226,145,.4)}
+/* dark theme keeps the festive image but tones down card ornament contrast. */
+:root[data-theme=dark] .card:not(.tet-results)::after{color:rgba(255,199,83,.10)}
+:root[data-theme=dark] .tet-results{background:linear-gradient(145deg,#33231b 0%,var(--paper) 55%,#302117 100%)!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .card:not(.tet-results)::after{color:rgba(255,199,83,.10)}:root:not([data-theme=light]) .tet-results{background:linear-gradient(145deg,#33231b 0%,var(--paper) 55%,#302117 100%)!important}}
+@media(max-width:520px){.tet-hero{min-height:158px;padding:17px 14px;background-position:center 47%;align-items:flex-start}.tet-hero .tr{gap:6px}.tet-hero .pill{font-size:10px;padding:3px 7px}.tet-kicker{font-size:9px}.tet-subtitle{font-size:11.5px;max-width:220px}}
+@media(prefers-reduced-motion:reduce){.tet-hero{scroll-behavior:auto}}
 
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="top">
-    <h1><span id="mascotH"></span>Thống kê Vietlott</h1>
+  <header class="top tet-hero">
+    <div class="tet-hero-copy">
+      <div class="tet-kicker">✦ XUÂN PHÚ QUÝ · TÀI LỘC ✦</div>
+      <h1><span id="mascotH"></span>Thống kê Vietlott</h1>
+      <p class="tet-subtitle">Khai xuân may mắn · Vững bước phát tài</p>
+    </div>
     <div class="tr"><span class="pill" id="srv"><i></i><span>Đang tải…</span></span><button class="themebtn" id="themeBtn" type="button" aria-label="Đổi chế độ sáng/tối" title="Đổi chế độ sáng/tối">🌓</button></div>
-  </div>
+  </header>
 
   <div class="card" style="padding:14px">
     <div class="gp" id="gp">
@@ -546,7 +542,7 @@ h2{color:#b50e1a!important;font-family:"Nunito",sans-serif!important;letter-spac
     <div class="rule">📖 Mới chơi? Xem <a href="https://vietlott.vn" target="_blank" rel="noopener">luật chơi &amp; cơ cấu giải thưởng chính thức</a> trên trang Vietlott.</div>
   </div>
 
-  <div class="card">
+  <div class="card tet-results">
     <div class="flex" style="justify-content:space-between;margin-bottom:10px">
       <div><h2 style="margin:0">📡 Kết quả mới nhất</h2>
         <div class="hint" style="margin:2px 0 0">Quay 18:00 (6/55: T3-5-7 · 6/45: T4-6-CN) · 5/35: 13:00 &amp; 21:00</div></div>
