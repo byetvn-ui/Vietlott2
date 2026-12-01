@@ -9,7 +9,7 @@
 <script>try{var t=localStorage.getItem("theme");t=t&&JSON.parse(t);if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta property="og:title" content="Vietlott2 – 6/55 · 6/45 · 5/35"><meta property="og:type" content="website">
 <meta property="og:description" content="Kết quả mới nhất, thống kê tần suất, dò số và dự đoán ba game Vietlott.">
-<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.svg">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="icon-180.png" sizes="180x180">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -609,6 +609,7 @@ body[data-density="compact"] .note{font-size:13px}
       <button class="btn" type="button" data-tool="cage">🎰 Lồng cầu</button>
       <button class="btn" type="button" data-tool="cageh">🧠 Lồng cầu hard</button>
       <button class="btn" type="button" data-tool="tally">🏆 Bộ đếm trúng giải</button>
+      <button class="btn" type="button" data-tool="backup">💾 Sao lưu</button>
     </div>
     <div id="tool-cage">
   <div class="card" id="t-cage">
@@ -632,6 +633,19 @@ body[data-density="compact"] .note{font-size:13px}
     <button class="btn red" id="chGo" style="width:100%"></button>
     <div class="row" style="justify-content:space-between;margin:18px 0 0;flex-wrap:wrap;gap:6px"><b id="chHistTitle"></b><span class="flex" style="gap:6px"><button class="chip" id="chDelSel" disabled>🗑 Xóa đã chọn</button><button class="chip" id="chClear">Xóa tất cả</button></span></div>
     <div class="hint" id="chSum"></div><div id="chHist"></div>
+  </div>
+    </div>
+    <div id="tool-backup" hidden>
+  <div class="card" id="t-backup">
+    <h2 style="margin:0 0 6px">💾 Sao lưu &amp; khôi phục</h2>
+    <p class="hint">Lịch sử lồng cầu, bộ đếm trúng giải, vé đã dò, bộ yêu thích… chỉ được lưu trên máy này. Hãy xuất ra file trước khi xóa icon hoặc đổi máy, rồi nhập lại ở nơi mới.</p>
+    <div class="flex"><button class="btn red" id="bkExport" type="button">📤 Xuất dữ liệu</button><button class="btn" id="bkCopy" type="button">📋 Sao chép</button></div>
+    <div class="hint" id="bkInfo"></div>
+    <hr style="border:0;border-top:2px dashed var(--line);margin:14px 0">
+    <div class="flex"><label class="btn" for="bkFile" style="cursor:pointer">📥 Chọn file để nhập</label><input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden></div>
+    <textarea id="bkText" rows="4" placeholder="Hoặc dán nội dung đã sao chép vào đây" style="width:100%;margin-top:10px;box-sizing:border-box;border:2px solid var(--line);border-radius:12px;padding:8px;font:13px monospace;background:transparent;color:inherit"></textarea>
+    <div class="flex" style="margin-top:8px"><button class="btn" id="bkImport" type="button">Nhập từ ô dán</button></div>
+    <div class="hint" id="bkMsg"></div>
   </div>
     </div>
     <div id="tool-tally" hidden>
@@ -1207,6 +1221,45 @@ function renderCage() {
   histSelBtn("lc", h);
 }
 
+/* ───────── Sao lưu & khôi phục dữ liệu trên máy (localStorage) ───────── */
+const BK_APP = "vietlott2-backup";
+function bkCollect() {
+  const data = {};
+  try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); data[k] = localStorage.getItem(k); } } catch (e) {}
+  return {app: BK_APP, version: 1, exportedAt: new Date().toISOString(), data};
+}
+function bkInfo() {
+  const b = bkCollect(), n = Object.keys(b.data).length, kb = Math.max(1, Math.round(JSON.stringify(b).length / 1024));
+  const hist = ["lc", "lh"].reduce((a, p) => a + GS.reduce((c, g) => c + ((store(p + g) || []).length), 0), 0);
+  $("#bkInfo").textContent = `Hiện có ${n} mục dữ liệu (~${kb} KB) · ${hist} lần quay lồng cầu trong lịch sử.`;
+}
+async function bkExport() {
+  const text = JSON.stringify(bkCollect()), name = `vietlott2-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  try {
+    const f = new File([text], name, {type: "application/json"});
+    if (navigator.canShare && navigator.canShare({files: [f]})) { await navigator.share({files: [f], title: name}); $("#bkMsg").textContent = "Đã mở bảng chia sẻ — chọn «Lưu vào Tệp» để giữ file."; return; }
+  } catch (e) { if (e && e.name === "AbortError") return; }
+  try {
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], {type: "application/json"})); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    $("#bkMsg").textContent = "Đã tạo file " + name + ". Nếu máy không tải được, bấm «Sao chép» rồi dán vào Ghi chú để giữ.";
+  } catch (e) { $("#bkMsg").textContent = "Không tạo được file — hãy dùng nút «Sao chép»."; }
+}
+async function bkCopy() {
+  const text = JSON.stringify(bkCollect());
+  try { await navigator.clipboard.writeText(text); $("#bkMsg").textContent = "Đã sao chép. Hãy dán vào Ghi chú (Notes) để cất giữ."; return; } catch (e) {}
+  const ta = $("#bkText"); ta.value = text; ta.focus(); ta.select();
+  try { document.execCommand("copy"); $("#bkMsg").textContent = "Đã sao chép. Hãy dán vào Ghi chú (Notes) để cất giữ."; } catch (e) { $("#bkMsg").textContent = "Hãy nhấn giữ trong ô bên dưới, chọn Sao chép."; }
+}
+function bkImport(text) {
+  let o; try { o = JSON.parse(text); } catch (e) { toast("Nội dung không đọc được — kiểm tra lại file/đoạn đã dán", true); return; }
+  if (!o || o.app !== BK_APP || !o.data || typeof o.data !== "object") { toast("Đây không phải file sao lưu của Vietlott2", true); return; }
+  const keys = Object.keys(o.data).filter(k => typeof o.data[k] === "string");
+  if (!keys.length) { toast("File sao lưu trống", true); return; }
+  if (!confirm(`Nhập ${keys.length} mục dữ liệu (sao lưu lúc ${String(o.exportedAt || "").slice(0, 16).replace("T", " ")})? Mục trùng tên trên máy này sẽ bị ghi đè.`)) return;
+  try { keys.forEach(k => localStorage.setItem(k, o.data[k])); } catch (e) { toast("Không ghi được dữ liệu (bộ nhớ đầy hoặc bị chặn)", true); return; }
+  toast("Đã khôi phục dữ liệu — đang tải lại…"); setTimeout(() => location.reload(), 900);
+}
 /* ───────── Lồng cầu hard: bốc ngẫu nhiên CÓ TRỌNG SỐ theo thống kê ───────── */
 const LH = {mode: "full", distinct: false, sets: null, shown: 0, busy: false, snd: !!store("lcSnd"), tm: [], iv: 0};
 const LCH = [["🔥", "Số nóng"], ["⏳", "Lâu chưa ra"], ["📚", "Toàn thời gian"], ["⚖️", "Điểm tổng hợp"], ["🔀", "Nóng + lâu chưa ra"]];
@@ -1333,10 +1386,10 @@ function renderTally() {
 
 /* ───────── Điều khiển chung ───────── */
 function setTool(t) {
-  S.tool = ["cage", "cageh", "tally"].includes(t) ? t : (S.tool || "cage");
-  for (const k of ["cage", "cageh", "tally"]) $("#tool-" + k).hidden = k !== S.tool;
+  S.tool = ["cage", "cageh", "tally", "backup"].includes(t) ? t : (S.tool || "cage");
+  for (const k of ["cage", "cageh", "tally", "backup"]) $("#tool-" + k).hidden = k !== S.tool;
   document.querySelectorAll("#toolSwitch [data-tool]").forEach(b => b.setAttribute("aria-pressed", b.dataset.tool === S.tool));
-  if (S.tool === "cage") renderCage(); if (S.tool === "cageh") renderCageH(); if (S.tool === "tally") renderTally();
+  if (S.tool === "cage") renderCage(); if (S.tool === "cageh") renderCageH(); if (S.tool === "tally") renderTally(); if (S.tool === "backup") bkInfo();
 }
 function setDensity(mode, announce = false) {
   const density = mode === "full" ? "full" : "compact";
@@ -1628,6 +1681,9 @@ async function init() {
     if (f && cur) { const k = "fav" + S.game, a = store(k) || [], t = cur[+f.dataset.cgfav].n.slice().sort((x, y) => x - y).concat(G[S.game].pickB ? [cur[+f.dataset.cgfav].b] : []); if (!a.some(x => x.join() === t.join())) a.push(t); store(k, a); toast("Đã lưu vào yêu thích"); }
   });
   $("#cgDistinct").onchange = e => { L.distinct = e.target.checked; };
+  $("#bkExport").onclick = bkExport; $("#bkCopy").onclick = bkCopy;
+  $("#bkImport").onclick = () => bkImport($("#bkText").value.trim());
+  $("#bkFile").onchange = e => { const f = e.target.files && e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => bkImport(String(r.result || "")); r.onerror = () => toast("Không đọc được file", true); r.readAsText(f); e.target.value = ""; };
   $("#t-cageh").addEventListener("click", e => {
     const m = e.target.closest("[data-m]"), c = e.target.closest("[data-chchk]"), f = e.target.closest("[data-chfav]"), cur = LH.sets && LH.sets.list;
     if (m && !LH.busy) { LH.mode = m.dataset.m; LH.sets = null; LH.shown = 0; renderCageH(); }
