@@ -970,6 +970,98 @@ html[data-season="default"] body::before { display:none !important; }
 }
 
 </style>
+
+<style id="tet-fixes-v5b">
+/* ── Sửa lỗi V5b ── */
+/* 1) Chữ mô tả kỳ quay ("Kỳ #… · Tổng …", "Jackpot …") bị trắng trên nền kem ở chế độ sáng: chỉ dòng ngày ở thanh đầu thẻ mới trắng */
+html[data-season="tet"] .lc>.dt{color:var(--ink)!important}
+/* 2) Chế độ "Tự động" khi điện thoại đang tối: dùng đúng bộ màu tối như khi chọn Tối thủ công */
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"])[data-season="tet"] body{background:linear-gradient(180deg,#170d0d 0,#211313 36%,#17110f 100%) fixed!important}
+:root:not([data-theme="light"])[data-season="tet"] body::before{opacity:.38;background:radial-gradient(ellipse at 4% 5%,rgba(174,29,35,.25),transparent 28%),radial-gradient(ellipse at 98% 25%,rgba(203,150,55,.16),transparent 26%),radial-gradient(circle,rgba(227,184,92,.12) 1px,transparent 1.8px);background-size:auto,auto,25px 25px}
+:root:not([data-theme="light"])[data-season="tet"] .card{background:linear-gradient(145deg,#2b201b,#211815)!important;border-color:#70552f!important;box-shadow:0 10px 25px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,226,164,.04)}
+:root:not([data-theme="light"])[data-season="tet"] .tet-results{background:linear-gradient(145deg,#38251b,#211815 65%,#302018)!important;border-color:#a77d39!important}
+:root:not([data-theme="light"])[data-season="tet"] .lc{background:linear-gradient(145deg,#34251e,#261a16);border-color:#765a34}
+:root:not([data-theme="light"])[data-season="tet"] .lc .nm,:root:not([data-theme="light"])[data-season="tet"] h2{color:#ffbd72}
+:root:not([data-theme="light"])[data-season="tet"] .tab,:root:not([data-theme="light"])[data-season="tet"] .gp button{background:linear-gradient(145deg,#34251e,#261a16);border-color:#70552f;color:#f5e7d2}
+:root:not([data-theme="light"])[data-season="tet"] .tab[aria-selected="true"],:root:not([data-theme="light"])[data-season="tet"] .gp button[aria-pressed="true"]{background:linear-gradient(135deg,#79151c,#b21d25 65%,#9b712e)!important;color:#fff!important}
+:root:not([data-theme="light"])[data-season="tet"] .densitybar{background:#2a1d18;border-color:#70552f}
+:root:not([data-theme="light"])[data-season="tet"] .tet-controls .themebtn{background:rgba(49,29,23,.94);color:#ffe4a5;border-color:#8d6b37}
+html[data-season="tet"]:not([data-theme="light"]) body,
+html[data-season="tet"]:not([data-theme="light"]){
+  background-color:#1a100d!important;
+}
+html[data-season="tet"]:not([data-theme="light"]) body{
+  background-image:
+    radial-gradient(ellipse at 5% 4%,rgba(147,29,24,.25),transparent 30%),
+    radial-gradient(ellipse at 95% 35%,rgba(176,113,30,.13),transparent 28%),
+    repeating-radial-gradient(ellipse at 50% 110%,transparent 0 34px,rgba(217,168,83,.065) 35px 37px,transparent 38px 68px),
+    radial-gradient(circle,rgba(218,166,76,.13) 1px,transparent 1.8px),
+    linear-gradient(180deg,#1b100d 0%,#261510 48%,#160e0b 100%)!important;
+}
+html[data-season="tet"]:not(:not([data-theme="light"])) .card,
+html[data-season="tet"]:not(:not([data-theme="light"])) .fold,
+html[data-season="tet"]:not(:not([data-theme="light"])) .secondary-detail{
+  color:#40251b!important;background:linear-gradient(145deg,rgba(255,251,239,.97),rgba(255,239,210,.96))!important;
+  border-color:#d9b66b!important;box-shadow:0 8px 22px rgba(111,46,24,.10),inset 0 1px 0 rgba(255,255,255,.92)!important;
+}
+html[data-season="tet"]:not(:not([data-theme="light"])) .hint{color:#80614c!important}
+html[data-season="tet"]:not(:not([data-theme="light"])) .hl.most{background:linear-gradient(135deg,#fff0e8,#ffe1d5)!important;border-color:#df8170!important}
+html[data-season="tet"]:not(:not([data-theme="light"])) .hl.least{background:linear-gradient(135deg,#fff6df,#ffedbd)!important;border-color:#d9b66b!important}
+html[data-season="tet"]:not(:not([data-theme="light"])) .hl.gap{background:linear-gradient(135deg,#fff8dc,#f8e5a9)!important;border-color:#d9ad49!important}
+html[data-season="tet"]:not([data-theme="light"]) .card,
+html[data-season="tet"]:not([data-theme="light"]) .fold,
+html[data-season="tet"]:not([data-theme="light"]) .secondary-detail,
+html[data-season="tet"]:not([data-theme="light"]) #labAssistant{
+  color:#f8e9d3!important;background:linear-gradient(145deg,#302019 0%,#241712 100%)!important;
+  border:1px solid #705238!important;box-shadow:0 9px 24px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,222,163,.07)!important;
+}
+html[data-season="tet"]:not([data-theme="light"]) .hint,
+html[data-season="tet"]:not([data-theme="light"]) label{color:#d8bda0!important}
+html[data-season="tet"]:not([data-theme="light"]) .hl.most{background:linear-gradient(135deg,#48201d,#351a17)!important;border-color:#a94a3e!important;color:#ffe8d5!important}
+html[data-season="tet"]:not([data-theme="light"]) .hl.least{background:linear-gradient(135deg,#302a1b,#252016)!important;border-color:#88703b!important;color:#f8e8c7!important}
+html[data-season="tet"]:not([data-theme="light"]) .hl.gap{background:linear-gradient(135deg,#413016,#302311)!important;border-color:#a78336!important;color:#ffedbd!important}
+html[data-season="tet"]:not([data-theme="light"]) .xt,
+html[data-season="tet"]:not([data-theme="light"]) .cgl,
+html[data-season="tet"]:not([data-theme="light"]) .lc,
+html[data-season="tet"]:not([data-theme="light"]) .hrow,
+html[data-season="tet"]:not([data-theme="light"]) .nrow{background:linear-gradient(145deg,#302019,#241712)!important;border-color:#705238!important;color:#f8e9d3!important}
+html[data-season="tet"]:not([data-theme="light"]) textarea,
+html[data-season="tet"]:not([data-theme="light"]) input,
+html[data-season="tet"]:not([data-theme="light"]) select{background:#1b120e!important;color:#fff0dc!important;border-color:#8d6a43!important}
+html[data-season="tet"]:not([data-theme="light"]) .fold>summary,
+html[data-season="tet"]:not([data-theme="light"]) .secondary-detail>summary{color:#ffd783!important}
+html[data-season="tet"]:not([data-theme="light"]) .tabs{background:rgba(38,22,16,.97)!important;border-color:#765631!important}
+html[data-season="tet"]:not([data-theme="light"]) .tab{background:linear-gradient(145deg,#352219,#241710)!important;border-color:#654a31!important;color:#f7e7d1!important}
+html[data-season="tet"]:not([data-theme="light"]) .tab[aria-selected="true"]{background:linear-gradient(135deg,#a40e19,#d82b27 62%,#e4a12d)!important;border:2px solid #e7bd59!important;color:#fff8e8!important;box-shadow:0 4px 14px rgba(174,22,28,.32)!important}
+html[data-season="tet"]:not(:not([data-theme="light"])) .tab{background:linear-gradient(145deg,#fffaf0,#f8e9cf)!important;border-color:#d9b66b!important;color:#4b2a1d!important}
+html[data-season="tet"]:not(:not([data-theme="light"])) .tab[aria-selected="true"]{background:linear-gradient(135deg,#a80f1b,#d92b28 65%,#edb13d)!important;color:#fff8e8!important;border-color:#e4bd62!important}
+html[data-season="tet"]:not([data-theme="light"]) .nbox{background:linear-gradient(155deg,#302019,#211510)!important;color:#f8e9d3!important;border-color:#b68a42!important}
+html[data-season="tet"]:not([data-theme="light"]) .nbox .nrow{background:rgba(255,222,165,.045)!important;border-color:#705238!important}
+html[data-season="tet"]:not([data-theme="light"]) .nbox .ttwin{background:linear-gradient(120deg,#49331a,#382418)!important;color:#ffdc8b!important;border-color:#a9853e!important}
+html[data-season="tet"]:not([data-theme="light"]) .nbox h3{color:#ff987c!important}
+html[data-season="tet"]:not([data-theme="light"]) body,
+html[data-season="tet"]:not([data-theme="light"]):not(:not([data-theme="light"])) body{
+  background-color:#170607 !important;
+  background-image:
+    linear-gradient(180deg,rgba(31,3,7,.28),rgba(24,5,8,.54)),
+    url("tet-dark.webp") !important;
+  background-position:center top !important;
+  background-size:cover !important;
+  background-repeat:no-repeat !important;
+  background-attachment:fixed !important;
+}
+html[data-season="tet"]:not([data-theme="light"]) body::before,
+html[data-season="tet"]:not([data-theme="light"]):not(:not([data-theme="light"])) body::before{
+  opacity:.22 !important;
+  background-image:
+    linear-gradient(180deg,rgba(26,2,5,.22),rgba(20,4,6,.35)),
+    radial-gradient(circle,rgba(255,205,105,.12) 1px,transparent 1.8px) !important;
+  background-size:100% 100%,26px 26px !important;
+}
+
+}
+</style>
 </head>
 <body>
 <canvas id="tetFxCanvas" aria-hidden="true"></canvas>
