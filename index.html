@@ -652,6 +652,174 @@ html[data-season="tet"] .tab{font-weight:900}
 }
 /* In default season restore the original header controls and neutral page styling. */
 
+
+/* ================================================================
+   VIETLOTT2 TET PREMIUM v4 — visual consistency and iPhone fixes
+   CSS-only presentation layer. No application logic or data changed.
+   ================================================================ */
+:root{
+  --tet-ink:#402019;--tet-muted:#80614c;--tet-paper:#fff8e9;--tet-paper2:#ffefd2;
+  --tet-line:#d9b66b;--tet-red:#a80f1b;--tet-red2:#df302b;--tet-gold:#f0bd43;
+}
+/* Seasonal backgrounds: visible page-wide texture in both themes. */
+html[data-season="tet"] body{
+  background-color:#f7e4c9!important;
+  background-image:
+    radial-gradient(ellipse at 4% 8%,rgba(175,25,30,.17),transparent 26%),
+    radial-gradient(ellipse at 96% 22%,rgba(218,163,57,.20),transparent 28%),
+    repeating-radial-gradient(ellipse at 50% 110%,transparent 0 34px,rgba(177,126,48,.075) 35px 37px,transparent 38px 68px),
+    radial-gradient(circle,rgba(180,127,44,.14) 1px,transparent 1.8px),
+    linear-gradient(180deg,#f4dfc4 0%,#fff5e4 44%,#f7e6d0 100%)!important;
+  background-size:auto,auto,auto,24px 24px,auto!important;
+  background-attachment:fixed!important;
+}
+html[data-season="tet"][data-theme="dark"] body,
+html[data-season="tet"][data-theme="dark"]{
+  background-color:#1a100d!important;
+}
+html[data-season="tet"][data-theme="dark"] body{
+  background-image:
+    radial-gradient(ellipse at 5% 4%,rgba(147,29,24,.25),transparent 30%),
+    radial-gradient(ellipse at 95% 35%,rgba(176,113,30,.13),transparent 28%),
+    repeating-radial-gradient(ellipse at 50% 110%,transparent 0 34px,rgba(217,168,83,.065) 35px 37px,transparent 38px 68px),
+    radial-gradient(circle,rgba(218,166,76,.13) 1px,transparent 1.8px),
+    linear-gradient(180deg,#1b100d 0%,#261510 48%,#160e0b 100%)!important;
+}
+html[data-season="tet"] body::before{opacity:.92!important;z-index:0!important}
+html[data-season="tet"] .app{z-index:1;position:relative}
+
+/* Header controls: fixed grid prevents labels colliding with icons on narrow phones. */
+.tet-hero{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px!important}
+.tet-hero-copy{min-width:0!important;max-width:none!important}
+.tet-controls{display:grid!important;grid-template-columns:repeat(2,minmax(72px,auto));gap:8px!important;align-content:center;justify-content:end;min-width:0;max-width:210px}
+.tet-controls #srv{grid-column:1/-1;max-width:100%;white-space:normal;line-height:1.25;justify-content:center}
+.tet-controls .themebtn{width:auto!important;min-width:76px;min-height:48px!important;height:auto!important;padding:8px 9px!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;white-space:normal!important;line-height:1.1!important;font-size:20px!important;border-radius:15px!important}
+.tet-controls .themebtn span{display:block!important;font:800 11px/1.15 "Nunito",system-ui,sans-serif!important;max-width:100%;overflow-wrap:anywhere;text-align:center;color:inherit}
+.tet-controls #themeBtn{min-width:48px;grid-column:1/-1;justify-self:end;width:48px!important;font-size:21px!important}
+@media(max-width:560px){
+  .tet-hero{grid-template-columns:minmax(0,1fr)!important;gap:12px!important;padding:20px 16px!important}
+  .tet-hero-copy{max-width:100%!important}
+  .tet-controls{grid-template-columns:repeat(3,minmax(0,1fr))!important;width:100%;max-width:none!important;justify-content:stretch!important}
+  .tet-controls #srv{grid-column:1/-1}
+  .tet-controls .themebtn{min-width:0!important;width:100%!important;min-height:50px!important}
+  .tet-controls #themeBtn{grid-column:auto;justify-self:stretch;width:100%!important}
+}
+@media(max-width:360px){.tet-controls .themebtn span{font-size:10px!important}.tet-hero h1{font-size:21px!important}}
+
+/* Light seasonal surface system. */
+html[data-season="tet"]:not([data-theme="dark"]) .card,
+html[data-season="tet"]:not([data-theme="dark"]) .fold,
+html[data-season="tet"]:not([data-theme="dark"]) .secondary-detail{
+  color:#40251b!important;background:linear-gradient(145deg,rgba(255,251,239,.97),rgba(255,239,210,.96))!important;
+  border-color:#d9b66b!important;box-shadow:0 8px 22px rgba(111,46,24,.10),inset 0 1px 0 rgba(255,255,255,.92)!important;
+}
+html[data-season="tet"]:not([data-theme="dark"]) .hint{color:#80614c!important}
+html[data-season="tet"]:not([data-theme="dark"]) .hl.most{background:linear-gradient(135deg,#fff0e8,#ffe1d5)!important;border-color:#df8170!important}
+html[data-season="tet"]:not([data-theme="dark"]) .hl.least{background:linear-gradient(135deg,#fff6df,#ffedbd)!important;border-color:#d9b66b!important}
+html[data-season="tet"]:not([data-theme="dark"]) .hl.gap{background:linear-gradient(135deg,#fff8dc,#f8e5a9)!important;border-color:#d9ad49!important}
+
+/* Dark seasonal surfaces: remove the gray browser/default panels and restore contrast. */
+html[data-season="tet"][data-theme="dark"] .card,
+html[data-season="tet"][data-theme="dark"] .fold,
+html[data-season="tet"][data-theme="dark"] .secondary-detail,
+html[data-season="tet"][data-theme="dark"] #labAssistant{
+  color:#f8e9d3!important;background:linear-gradient(145deg,#302019 0%,#241712 100%)!important;
+  border:1px solid #705238!important;box-shadow:0 9px 24px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,222,163,.07)!important;
+}
+html[data-season="tet"][data-theme="dark"] .hint,
+html[data-season="tet"][data-theme="dark"] label{color:#d8bda0!important}
+html[data-season="tet"][data-theme="dark"] .hl.most{background:linear-gradient(135deg,#48201d,#351a17)!important;border-color:#a94a3e!important;color:#ffe8d5!important}
+html[data-season="tet"][data-theme="dark"] .hl.least{background:linear-gradient(135deg,#302a1b,#252016)!important;border-color:#88703b!important;color:#f8e8c7!important}
+html[data-season="tet"][data-theme="dark"] .hl.gap{background:linear-gradient(135deg,#413016,#302311)!important;border-color:#a78336!important;color:#ffedbd!important}
+html[data-season="tet"][data-theme="dark"] .xt,
+html[data-season="tet"][data-theme="dark"] .cgl,
+html[data-season="tet"][data-theme="dark"] .lc,
+html[data-season="tet"][data-theme="dark"] .hrow,
+html[data-season="tet"][data-theme="dark"] .nrow{background:linear-gradient(145deg,#302019,#241712)!important;border-color:#705238!important;color:#f8e9d3!important}
+html[data-season="tet"][data-theme="dark"] textarea,
+html[data-season="tet"][data-theme="dark"] input,
+html[data-season="tet"][data-theme="dark"] select{background:#1b120e!important;color:#fff0dc!important;border-color:#8d6a43!important}
+html[data-season="tet"][data-theme="dark"] .fold>summary,
+html[data-season="tet"][data-theme="dark"] .secondary-detail>summary{color:#ffd783!important}
+
+/* Analytics: warm category colors remain distinct in both themes. */
+html[data-season="tet"] .bars i{background:linear-gradient(180deg,#ffd66c 0%,#f39a35 48%,#c51d2a 100%)!important;box-shadow:0 0 9px rgba(222,142,40,.22)}
+html[data-season="tet"] .hl.most .ball{box-shadow:0 3px 10px rgba(180,25,32,.25)}
+html[data-season="tet"] .hl.least .ball{filter:saturate(.72)}
+html[data-season="tet"] .hl.gap .ball{box-shadow:0 3px 10px rgba(198,145,34,.25)}
+html[data-season="tet"] .pc,html[data-season="tet"] .bars>div{font-weight:800}
+
+/* Bottom navigation and floating top button never overlap. */
+@media(max-width:680px){
+  .app{padding-bottom:calc(112px + env(safe-area-inset-bottom))!important}
+  .tabs{position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:40!important;
+    margin:0!important;padding:8px 10px calc(8px + env(safe-area-inset-bottom))!important;
+    background:rgba(255,247,228,.96)!important;border:1px solid #d9b66b!important;border-bottom:0!important;
+    border-radius:22px 22px 0 0!important;box-shadow:0 -8px 26px rgba(65,25,10,.18)!important;
+    backdrop-filter:blur(16px);grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:5px!important}
+  .tab{min-width:0!important;min-height:62px!important;padding:6px 2px!important;border-radius:15px!important;font-size:clamp(9px,2.6vw,12px)!important;gap:2px!important;overflow:hidden}
+  .tab .e{font-size:19px!important;line-height:1.1}
+  .fab{right:12px!important;bottom:calc(92px + env(safe-area-inset-bottom))!important;width:46px!important;height:46px!important;z-index:39!important;border:1px solid #f2c96d!important;box-shadow:0 5px 15px rgba(130,20,20,.35)!important}
+  .toast{bottom:calc(92px + env(safe-area-inset-bottom))!important}
+}
+html[data-season="tet"][data-theme="dark"] .tabs{background:rgba(38,22,16,.97)!important;border-color:#765631!important}
+html[data-season="tet"][data-theme="dark"] .tab{background:linear-gradient(145deg,#352219,#241710)!important;border-color:#654a31!important;color:#f7e7d1!important}
+html[data-season="tet"][data-theme="dark"] .tab[aria-selected="true"]{background:linear-gradient(135deg,#a40e19,#d82b27 62%,#e4a12d)!important;border:2px solid #e7bd59!important;color:#fff8e8!important;box-shadow:0 4px 14px rgba(174,22,28,.32)!important}
+html[data-season="tet"]:not([data-theme="dark"]) .tab{background:linear-gradient(145deg,#fffaf0,#f8e9cf)!important;border-color:#d9b66b!important;color:#4b2a1d!important}
+html[data-season="tet"]:not([data-theme="dark"]) .tab[aria-selected="true"]{background:linear-gradient(135deg,#a80f1b,#d92b28 65%,#edb13d)!important;color:#fff8e8!important;border-color:#e4bd62!important}
+
+/* Back-to-latest reconciliation call-to-action and result notice modal. */
+#reNotice{display:inline-flex!important;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 18px!important;
+  border:1px solid #e0b85c!important;border-radius:16px!important;color:#fff7e7!important;
+  background:linear-gradient(110deg,#8f1018,#c51d25 58%,#d99b32)!important;
+  box-shadow:0 7px 18px rgba(126,25,18,.22),inset 0 1px 0 rgba(255,232,174,.45)!important;
+  font-weight:900!important;letter-spacing:.01em;position:relative;overflow:hidden}
+#reNotice::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 25%,rgba(255,239,188,.28) 48%,transparent 70%);transform:translateX(-120%);animation:tetNoticeShine 5.5s ease-in-out infinite}
+@keyframes tetNoticeShine{0%,68%,100%{transform:translateX(-120%)}82%{transform:translateX(120%)}}
+html[data-season="tet"] .notif{background:rgba(35,12,9,.78)!important;backdrop-filter:blur(8px)!important;padding:12px!important;align-items:flex-end!important}
+html[data-season="tet"] .nbox{position:relative!important;isolation:isolate;overflow:auto!important;max-height:min(84dvh,780px)!important;
+  background:linear-gradient(155deg,#fff9eb 0%,#fff0d4 100%)!important;border:2px solid #d6a746!important;
+  border-radius:25px 25px 20px 20px!important;padding:20px 17px 18px!important;
+  box-shadow:0 0 0 4px rgba(255,225,157,.18),0 -12px 38px rgba(0,0,0,.34)!important;color:#45251b!important}
+html[data-season="tet"] .nbox::before{content:"✿  XUÂN PHÚ QUÝ  ·  TÀI LỘC  ✿";display:block;text-align:center;margin:-20px -17px 15px;padding:11px 8px;
+  color:#fff0c6;background:repeating-linear-gradient(90deg,#a80f1b 0 15px,#c51d25 15px 30px);border-bottom:2px solid #e2b95d;
+  font:900 11px/1.3 "Nunito",system-ui,sans-serif;letter-spacing:.13em}
+html[data-season="tet"] .nbox .ttwin{background:linear-gradient(120deg,#fff0c9,#ffe1a2)!important;border:1px solid #d7a43e!important;color:#94131b!important}
+html[data-season="tet"] .nbox h3{color:#a5101c!important}
+html[data-season="tet"] .nbox .nrow{border-color:#e4c98f!important;background:rgba(255,255,255,.38)!important;border-radius:12px;padding:10px!important;margin:8px 0!important}
+html[data-season="tet"] .nbox .btn.red{min-height:50px!important;border:1px solid #e4bb5b!important;background:linear-gradient(110deg,#990e19,#d32a25 62%,#d99c32)!important;color:#fff8e9!important;border-radius:15px!important;box-shadow:0 6px 15px rgba(142,19,22,.2)!important}
+html[data-season="tet"][data-theme="dark"] .nbox{background:linear-gradient(155deg,#302019,#211510)!important;color:#f8e9d3!important;border-color:#b68a42!important}
+html[data-season="tet"][data-theme="dark"] .nbox .nrow{background:rgba(255,222,165,.045)!important;border-color:#705238!important}
+html[data-season="tet"][data-theme="dark"] .nbox .ttwin{background:linear-gradient(120deg,#49331a,#382418)!important;color:#ffdc8b!important;border-color:#a9853e!important}
+html[data-season="tet"][data-theme="dark"] .nbox h3{color:#ff987c!important}
+@media(prefers-reduced-motion:reduce){#reNotice::after{animation:none}.tet-hero::after{animation:none!important}}
+/* Match automatic iOS dark appearance as well as the explicit dark toggle. */
+@media(prefers-color-scheme:dark){
+  html[data-season="tet"]:not([data-theme="light"]) body{background-color:#1a100d!important;background-image:
+    radial-gradient(ellipse at 5% 4%,rgba(147,29,24,.25),transparent 30%),
+    radial-gradient(ellipse at 95% 35%,rgba(176,113,30,.13),transparent 28%),
+    repeating-radial-gradient(ellipse at 50% 110%,transparent 0 34px,rgba(217,168,83,.065) 35px 37px,transparent 38px 68px),
+    radial-gradient(circle,rgba(218,166,76,.13) 1px,transparent 1.8px),linear-gradient(180deg,#1b100d 0%,#261510 48%,#160e0b 100%)!important;background-size:auto,auto,auto,24px 24px,auto!important}
+  html[data-season="tet"]:not([data-theme="light"]) .card,
+  html[data-season="tet"]:not([data-theme="light"]) .fold,
+  html[data-season="tet"]:not([data-theme="light"]) .secondary-detail,
+  html[data-season="tet"]:not([data-theme="light"]) #labAssistant{color:#f8e9d3!important;background:linear-gradient(145deg,#302019 0%,#241712 100%)!important;border:1px solid #705238!important;box-shadow:0 9px 24px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,222,163,.07)!important}
+  html[data-season="tet"]:not([data-theme="light"]) .hint,html[data-season="tet"]:not([data-theme="light"]) label{color:#d8bda0!important}
+  html[data-season="tet"]:not([data-theme="light"]) .hl.most{background:linear-gradient(135deg,#48201d,#351a17)!important;border-color:#a94a3e!important;color:#ffe8d5!important}
+  html[data-season="tet"]:not([data-theme="light"]) .hl.least{background:linear-gradient(135deg,#302a1b,#252016)!important;border-color:#88703b!important;color:#f8e8c7!important}
+  html[data-season="tet"]:not([data-theme="light"]) .hl.gap{background:linear-gradient(135deg,#413016,#302311)!important;border-color:#a78336!important;color:#ffedbd!important}
+  html[data-season="tet"]:not([data-theme="light"]) .xt,html[data-season="tet"]:not([data-theme="light"]) .cgl,html[data-season="tet"]:not([data-theme="light"]) .lc,html[data-season="tet"]:not([data-theme="light"]) .hrow,html[data-season="tet"]:not([data-theme="light"]) .nrow{background:linear-gradient(145deg,#302019,#241712)!important;border-color:#705238!important;color:#f8e9d3!important}
+  html[data-season="tet"]:not([data-theme="light"]) textarea,html[data-season="tet"]:not([data-theme="light"]) input,html[data-season="tet"]:not([data-theme="light"]) select{background:#1b120e!important;color:#fff0dc!important;border-color:#8d6a43!important}
+  html[data-season="tet"]:not([data-theme="light"]) .fold>summary,html[data-season="tet"]:not([data-theme="light"]) .secondary-detail>summary{color:#ffd783!important}
+  html[data-season="tet"]:not([data-theme="light"]) .tabs{background:rgba(38,22,16,.97)!important;border-color:#765631!important}
+  html[data-season="tet"]:not([data-theme="light"]) .tab{background:linear-gradient(145deg,#352219,#241710)!important;border-color:#654a31!important;color:#f7e7d1!important}
+  html[data-season="tet"]:not([data-theme="light"]) .tab[aria-selected="true"]{background:linear-gradient(135deg,#a40e19,#d82b27 62%,#e4a12d)!important;border:2px solid #e7bd59!important;color:#fff8e8!important}
+  html[data-season="tet"]:not([data-theme="light"]) .nbox{background:linear-gradient(155deg,#302019,#211510)!important;color:#f8e9d3!important;border-color:#b68a42!important}
+  html[data-season="tet"]:not([data-theme="light"]) .nbox .nrow{background:rgba(255,222,165,.045)!important;border-color:#705238!important}
+  html[data-season="tet"]:not([data-theme="light"]) .nbox .ttwin{background:linear-gradient(120deg,#49331a,#382418)!important;color:#ffdc8b!important;border-color:#a9853e!important}
+  html[data-season="tet"]:not([data-theme="light"]) .nbox h3{color:#ff987c!important}
+}
+
 </style>
 </head>
 <body>
