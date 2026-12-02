@@ -567,6 +567,91 @@ html[data-season="default"] body::before{display:none}html[data-season="default"
 @media(min-width:681px){.tabs{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.tab{min-height:70px}}
 @media(prefers-reduced-motion:reduce){html[data-season="tet"] .tet-hero::after{animation:none!important}html[data-season="tet"] .tab{transition:none!important}}
 
+
+/* ===== TET PREMIUM HOTFIX v3: iPhone layout, legibility, full-page motif ===== */
+html[data-season="tet"] body{
+  background-color:#f7e4ce!important;
+  background-image:
+    radial-gradient(ellipse at 50% 0%,rgba(255,249,226,.96) 0,rgba(255,244,224,.86) 34%,transparent 67%),
+    linear-gradient(180deg,#f2d5bd 0%,#fff0dc 24%,#f9e8d1 58%,#f2d7bd 100%)!important;
+  background-attachment:fixed!important;
+}
+/* A visible, repeating spring brocade: plum blossoms, coins and cloud-wave lines. */
+html[data-season="tet"] body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.88;
+  background-image:
+    radial-gradient(circle at 50% 50%,transparent 0 25px,rgba(177,119,37,.19) 26px 27px,transparent 28px),
+    radial-gradient(ellipse 7px 17px at 50% 30%,rgba(190,36,42,.22) 0 65%,transparent 72%),
+    radial-gradient(ellipse 7px 17px at 50% 70%,rgba(190,36,42,.22) 0 65%,transparent 72%),
+    radial-gradient(ellipse 7px 17px at 30% 50%,rgba(190,36,42,.22) 0 65%,transparent 72%),
+    radial-gradient(ellipse 7px 17px at 70% 50%,rgba(190,36,42,.22) 0 65%,transparent 72%),
+    radial-gradient(circle at 50% 50%,rgba(221,170,75,.38) 0 3px,transparent 4px),
+    repeating-radial-gradient(ellipse at 50% 100%,transparent 0 13px,rgba(163,93,36,.075) 14px 15px,transparent 16px 27px);
+  background-size:190px 190px,190px 190px,190px 190px,190px 190px,190px 190px,190px 190px,100% 150px;
+  background-position:0 0,0 0,0 0,0 0,0 0,0 0,center bottom;
+  background-repeat:repeat,repeat,repeat,repeat,repeat,repeat,repeat-y;
+}
+html[data-season="tet"] body::after{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.48;
+  background:
+    radial-gradient(ellipse at 0% 18%,rgba(173,25,32,.22),transparent 24%),
+    radial-gradient(ellipse at 100% 43%,rgba(210,157,57,.25),transparent 22%),
+    radial-gradient(ellipse at 0% 82%,rgba(210,157,57,.2),transparent 23%),
+    radial-gradient(ellipse at 100% 96%,rgba(173,25,32,.16),transparent 22%);
+}
+html[data-season="tet"] .app{z-index:1}
+/* Use a reliable system-first Vietnamese stack; reserve monospace for numeric data only. */
+html[data-season="tet"] body,
+html[data-season="tet"] .card,
+html[data-season="tet"] button,
+html[data-season="tet"] input,
+html[data-season="tet"] select,
+html[data-season="tet"] textarea{font-family:Nunito,"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif!important}
+html[data-season="tet"] h1,html[data-season="tet"] h2,
+html[data-season="tet"] .lc .nm,html[data-season="tet"] .tet-kicker,
+html[data-season="tet"] .tab{font-family:Nunito,"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif!important;letter-spacing:normal;text-transform:none}
+html[data-season="tet"] h2{font-size:clamp(17px,4vw,21px)!important;font-weight:900!important}
+html[data-season="tet"] .lc .nm{color:#fff!important;font-size:15px!important;font-weight:900!important;text-shadow:0 1px 2px rgba(70,0,0,.35)}
+html[data-season="tet"] .lc .dt{color:#fff!important;font-weight:800}
+html[data-season="tet"] .lc .lh{background:linear-gradient(100deg,#a90f1a,#d3292b 65%,#a90f1a);margin:0 -12px 10px;padding:10px 12px;border-radius:10px 10px 0 0}
+/* Header controls are a dedicated three-column row on phones; no wrapping collisions. */
+html[data-season="tet"] .tet-hero{display:flex;flex-direction:row;align-items:flex-start}
+html[data-season="tet"] .tet-hero-copy{max-width:100%;width:100%}
+html[data-season="tet"] .tet-hero .tr.tet-controls{width:100%;flex:1 0 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch;justify-content:stretch}
+html[data-season="tet"] .tet-controls #srv{grid-column:1/-1;justify-self:start;max-width:100%;white-space:normal}
+html[data-season="tet"] .tet-controls .themebtn{width:100%;min-width:0;min-height:42px;height:auto;padding:7px 5px;display:flex;justify-content:center;align-items:center;gap:5px;white-space:nowrap;font:800 12px/1.1 Nunito,"Segoe UI",sans-serif!important}
+html[data-season="tet"] .tet-controls .themebtn span{display:inline;white-space:nowrap;overflow:visible;font-size:12px!important}
+html[data-season="tet"] .tet-controls #themeBtn{font-size:18px!important}
+/* Premium cards: visible ornamental edge, not just a tiny flower glyph. */
+html[data-season="tet"] .card{border:1px solid #dfbd79!important;box-shadow:0 9px 24px rgba(117,48,24,.11),inset 0 1px 0 rgba(255,255,255,.95)!important}
+html[data-season="tet"] .card:not(.tet-results)::before{content:"";position:absolute;inset:5px;border:1px solid rgba(206,164,83,.22);border-radius:18px;pointer-events:none}
+html[data-season="tet"] .card:not(.tet-results)::after{content:"✿";right:13px;top:7px;color:rgba(180,32,39,.17);font-size:30px}
+html[data-season="tet"] .gp button{font-family:Nunito,"Segoe UI",sans-serif!important;font-weight:900;border-radius:14px}
+html[data-season="tet"] .tab{font-weight:900}
+/* Bottom navigation owns the bottom safe area. Back-to-top floats ABOVE it, never over a tab. */
+@media(max-width:680px){
+  html[data-season="tet"] .app{padding:12px 10px calc(126px + env(safe-area-inset-bottom))!important}
+  html[data-season="tet"] .tet-hero{display:flex;flex-direction:column;min-height:0;padding:19px 15px!important;gap:12px!important}
+  html[data-season="tet"] .tet-hero-copy{width:100%;max-width:100%}
+  html[data-season="tet"] .tet-hero h1{font-size:clamp(22px,6vw,28px)!important;line-height:1.18}
+  html[data-season="tet"] .tet-subtitle{font-size:13px;max-width:none}
+  html[data-season="tet"] .tet-hero .tr.tet-controls{width:100%;flex:none;margin:0;grid-template-columns:repeat(3,minmax(0,1fr))}
+  html[data-season="tet"] .tet-controls #srv{grid-column:1/-1;font-size:11px;line-height:1.3;padding:5px 9px}
+  html[data-season="tet"] .tet-controls .themebtn{min-height:40px;padding:6px 3px;font-size:12px!important}
+  html[data-season="tet"] .tet-controls .themebtn span{font-size:11px!important}
+  html[data-season="tet"] .tabs{z-index:1000;bottom:0;padding:7px 7px calc(7px + env(safe-area-inset-bottom));grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+  html[data-season="tet"] .tab{min-width:0;min-height:58px!important;padding:5px 1px!important;font-size:10px!important;line-height:1.1;overflow:hidden;white-space:nowrap}
+  html[data-season="tet"] .tab .e{font-size:18px!important;line-height:1.1}
+  html[data-season="tet"] .fab{z-index:1002!important;right:14px!important;bottom:calc(82px + env(safe-area-inset-bottom))!important;width:42px!important;height:42px!important;border-radius:14px!important;opacity:.94}
+  html[data-season="tet"] .toast{bottom:calc(88px + env(safe-area-inset-bottom))!important;z-index:1100}
+}
+@media(max-width:390px){
+  html[data-season="tet"] .tet-controls .themebtn span{font-size:10px!important}
+  html[data-season="tet"] .tab{font-size:9px!important}
+  html[data-season="tet"] .tab .e{font-size:17px!important}
+}
+/* In default season restore the original header controls and neutral page styling. */
+
 </style>
 </head>
 <body>
