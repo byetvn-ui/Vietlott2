@@ -971,14 +971,25 @@ html[data-season="default"] body::before { display:none !important; }
 
 </style>
 
-<style id="tet-fixes-v5b">
-/* ── Sửa lỗi V5b ── */
-/* 1) Chữ mô tả kỳ quay ("Kỳ #… · Tổng …", "Jackpot …") bị trắng trên nền kem ở chế độ sáng: chỉ dòng ngày ở thanh đầu thẻ mới trắng */
+<style id="tet-fixes-v5c">
+/* ── V5c: sửa chữ + nền ── */
+/* Chữ mô tả kỳ quay bị trắng trên nền kem ở chế độ sáng */
 html[data-season="tet"] .lc>.dt{color:var(--ink)!important}
-/* 2) Chế độ "Tự động" khi điện thoại đang tối: dùng đúng bộ màu tối như khi chọn Tối thủ công */
+/* Nền: Sáng = ảnh sáng, Tối = ảnh tối, Tự động = theo hệ thống */
+html:root[data-season="tet"][data-theme="light"] body{background-color:#f5e2ca!important;background-image:linear-gradient(180deg,rgba(255,250,238,.18),rgba(255,242,222,.34)),url("tet-light.webp")!important;background-position:center top!important;background-size:cover!important;background-repeat:no-repeat!important;background-attachment:fixed!important}
+html:root[data-season="tet"][data-theme="dark"] body{background-color:#170607!important;background-image:linear-gradient(180deg,rgba(31,3,7,.28),rgba(24,5,8,.54)),url("tet-dark.webp")!important;background-position:center top!important;background-size:cover!important;background-repeat:no-repeat!important;background-attachment:fixed!important}
+@media (prefers-color-scheme:light){ html:root[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) body{background-color:#f5e2ca!important;background-image:linear-gradient(180deg,rgba(255,250,238,.18),rgba(255,242,222,.34)),url("tet-light.webp")!important;background-position:center top!important;background-size:cover!important;background-repeat:no-repeat!important;background-attachment:fixed!important} }
+@media (prefers-color-scheme:dark){ html:root[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) body{background-color:#170607!important;background-image:linear-gradient(180deg,rgba(31,3,7,.28),rgba(24,5,8,.54)),url("tet-dark.webp")!important;background-position:center top!important;background-size:cover!important;background-repeat:no-repeat!important;background-attachment:fixed!important} }
+/* iPhone: ảnh nền nằm ở lớp body::before */
+@supports (-webkit-touch-callout:none){ @media (max-width:680px){
+  html:root[data-season="tet"] body{background-attachment:scroll!important;background-image:none!important}
+  html:root[data-season="tet"][data-theme="light"] body::before{background-image:linear-gradient(180deg,rgba(255,250,238,.18),rgba(255,242,222,.34)),url("tet-light.webp")!important;background-size:100% 100%,cover!important;background-position:center top!important;opacity:1!important}
+  html:root[data-season="tet"][data-theme="dark"] body::before{background-image:linear-gradient(180deg,rgba(31,3,7,.28),rgba(24,5,8,.54)),url("tet-dark.webp")!important;background-size:100% 100%,cover!important;background-position:center top!important;opacity:1!important}
+  @media (prefers-color-scheme:light){ html:root[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) body::before{background-image:linear-gradient(180deg,rgba(255,250,238,.18),rgba(255,242,222,.34)),url("tet-light.webp")!important;background-size:100% 100%,cover!important;background-position:center top!important;opacity:1!important} }
+  @media (prefers-color-scheme:dark){ html:root[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) body::before{background-image:linear-gradient(180deg,rgba(31,3,7,.28),rgba(24,5,8,.54)),url("tet-dark.webp")!important;background-size:100% 100%,cover!important;background-position:center top!important;opacity:1!important} }
+} }
+/* Chế độ Tự động khi điện thoại tối: dùng đúng bộ màu như khi chọn Tối (không đụng phần nền ở trên) */
 @media (prefers-color-scheme:dark){
-:root:not([data-theme="light"])[data-season="tet"] body{background:linear-gradient(180deg,#170d0d 0,#211313 36%,#17110f 100%) fixed!important}
-:root:not([data-theme="light"])[data-season="tet"] body::before{opacity:.38;background:radial-gradient(ellipse at 4% 5%,rgba(174,29,35,.25),transparent 28%),radial-gradient(ellipse at 98% 25%,rgba(203,150,55,.16),transparent 26%),radial-gradient(circle,rgba(227,184,92,.12) 1px,transparent 1.8px);background-size:auto,auto,25px 25px}
 :root:not([data-theme="light"])[data-season="tet"] .card{background:linear-gradient(145deg,#2b201b,#211815)!important;border-color:#70552f!important;box-shadow:0 10px 25px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,226,164,.04)}
 :root:not([data-theme="light"])[data-season="tet"] .tet-results{background:linear-gradient(145deg,#38251b,#211815 65%,#302018)!important;border-color:#a77d39!important}
 :root:not([data-theme="light"])[data-season="tet"] .lc{background:linear-gradient(145deg,#34251e,#261a16);border-color:#765a34}
@@ -987,18 +998,6 @@ html[data-season="tet"] .lc>.dt{color:var(--ink)!important}
 :root:not([data-theme="light"])[data-season="tet"] .tab[aria-selected="true"],:root:not([data-theme="light"])[data-season="tet"] .gp button[aria-pressed="true"]{background:linear-gradient(135deg,#79151c,#b21d25 65%,#9b712e)!important;color:#fff!important}
 :root:not([data-theme="light"])[data-season="tet"] .densitybar{background:#2a1d18;border-color:#70552f}
 :root:not([data-theme="light"])[data-season="tet"] .tet-controls .themebtn{background:rgba(49,29,23,.94);color:#ffe4a5;border-color:#8d6b37}
-html[data-season="tet"]:not([data-theme="light"]) body,
-html[data-season="tet"]:not([data-theme="light"]){
-  background-color:#1a100d!important;
-}
-html[data-season="tet"]:not([data-theme="light"]) body{
-  background-image:
-    radial-gradient(ellipse at 5% 4%,rgba(147,29,24,.25),transparent 30%),
-    radial-gradient(ellipse at 95% 35%,rgba(176,113,30,.13),transparent 28%),
-    repeating-radial-gradient(ellipse at 50% 110%,transparent 0 34px,rgba(217,168,83,.065) 35px 37px,transparent 38px 68px),
-    radial-gradient(circle,rgba(218,166,76,.13) 1px,transparent 1.8px),
-    linear-gradient(180deg,#1b100d 0%,#261510 48%,#160e0b 100%)!important;
-}
 html[data-season="tet"]:not(:not([data-theme="light"])) .card,
 html[data-season="tet"]:not(:not([data-theme="light"])) .fold,
 html[data-season="tet"]:not(:not([data-theme="light"])) .secondary-detail{
@@ -1040,26 +1039,6 @@ html[data-season="tet"]:not([data-theme="light"]) .nbox{background:linear-gradie
 html[data-season="tet"]:not([data-theme="light"]) .nbox .nrow{background:rgba(255,222,165,.045)!important;border-color:#705238!important}
 html[data-season="tet"]:not([data-theme="light"]) .nbox .ttwin{background:linear-gradient(120deg,#49331a,#382418)!important;color:#ffdc8b!important;border-color:#a9853e!important}
 html[data-season="tet"]:not([data-theme="light"]) .nbox h3{color:#ff987c!important}
-html[data-season="tet"]:not([data-theme="light"]) body,
-html[data-season="tet"]:not([data-theme="light"]):not(:not([data-theme="light"])) body{
-  background-color:#170607 !important;
-  background-image:
-    linear-gradient(180deg,rgba(31,3,7,.28),rgba(24,5,8,.54)),
-    url("tet-dark.webp") !important;
-  background-position:center top !important;
-  background-size:cover !important;
-  background-repeat:no-repeat !important;
-  background-attachment:fixed !important;
-}
-html[data-season="tet"]:not([data-theme="light"]) body::before,
-html[data-season="tet"]:not([data-theme="light"]):not(:not([data-theme="light"])) body::before{
-  opacity:.22 !important;
-  background-image:
-    linear-gradient(180deg,rgba(26,2,5,.22),rgba(20,4,6,.35)),
-    radial-gradient(circle,rgba(255,205,105,.12) 1px,transparent 1.8px) !important;
-  background-size:100% 100%,26px 26px !important;
-}
-
 }
 </style>
 </head>
