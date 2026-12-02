@@ -820,6 +820,155 @@ html[data-season="tet"][data-theme="dark"] .nbox h3{color:#ff987c!important}
   html[data-season="tet"]:not([data-theme="light"]) .nbox h3{color:#ff987c!important}
 }
 
+
+
+/* ==========================================================
+   VIETLOTT2 TET PREMIUM v5 — background artwork + nav recovery
+   Presentation-only patch. Existing application logic untouched.
+   ========================================================== */
+
+/* FIX 1: the previous centered transform shifted the fixed nav
+   half a screen to the left, hiding three of the six tabs. */
+@media (max-width:680px) {
+  html[data-season="tet"] .tabs,
+  html[data-season="default"] .tabs {
+    position:fixed !important;
+    left:0 !important;
+    right:0 !important;
+    bottom:0 !important;
+    width:100% !important;
+    max-width:none !important;
+    transform:none !important;
+    box-sizing:border-box !important;
+    display:grid !important;
+    grid-template-columns:repeat(6,minmax(0,1fr)) !important;
+    gap:clamp(3px,1.2vw,7px) !important;
+    padding:7px clamp(5px,1.8vw,10px) calc(7px + env(safe-area-inset-bottom)) !important;
+  }
+  html[data-season="tet"] .tabs .tab,
+  html[data-season="default"] .tabs .tab {
+    min-width:0 !important;
+    width:100% !important;
+    overflow:hidden !important;
+    white-space:nowrap !important;
+    padding:5px 1px !important;
+    font-size:clamp(8px,2.55vw,11px) !important;
+    line-height:1.12 !important;
+  }
+  html[data-season="tet"] .tabs .tab .e,
+  html[data-season="default"] .tabs .tab .e {
+    font-size:clamp(16px,4.5vw,20px) !important;
+  }
+  html[data-season="tet"] .app,
+  html[data-season="default"] .app {
+    padding-bottom:calc(100px + env(safe-area-inset-bottom)) !important;
+  }
+}
+
+/* FIX 2: use the uploaded full-scene artwork as the actual page
+   background, not only small decorative gradients. The hero/cards
+   remain opaque enough to protect text readability. */
+html[data-season="tet"] body {
+  background-color:#f5e2ca !important;
+  background-image:
+    linear-gradient(180deg,rgba(255,248,233,.30),rgba(255,241,220,.48)),
+    url("tet-light.webp") !important;
+  background-position:center top !important;
+  background-size:cover !important;
+  background-repeat:no-repeat !important;
+  background-attachment:fixed !important;
+  background-blend-mode:normal !important;
+}
+html[data-season="tet"] body::before {
+  opacity:.30 !important;
+  background-image:
+    linear-gradient(180deg,rgba(255,248,232,.18),rgba(255,241,220,.32)),
+    radial-gradient(circle,rgba(177,123,40,.13) 1px,transparent 1.8px) !important;
+  background-size:100% 100%,24px 24px !important;
+}
+
+/* Daylight scene = Light theme. */
+html[data-season="tet"][data-theme="light"] body {
+  background-image:
+    linear-gradient(180deg,rgba(255,250,238,.18),rgba(255,242,222,.34)),
+    url("tet-light.webp") !important;
+}
+
+/* Night-red fireworks scene = Dark theme. Also used for system-auto dark. */
+html[data-season="tet"][data-theme="dark"] body,
+html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) body {
+  background-color:#170607 !important;
+  background-image:
+    linear-gradient(180deg,rgba(31,3,7,.28),rgba(24,5,8,.54)),
+    url("tet-dark.webp") !important;
+  background-position:center top !important;
+  background-size:cover !important;
+  background-repeat:no-repeat !important;
+  background-attachment:fixed !important;
+}
+html[data-season="tet"][data-theme="dark"] body::before,
+html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) body::before {
+  opacity:.22 !important;
+  background-image:
+    linear-gradient(180deg,rgba(26,2,5,.22),rgba(20,4,6,.35)),
+    radial-gradient(circle,rgba(255,205,105,.12) 1px,transparent 1.8px) !important;
+  background-size:100% 100%,26px 26px !important;
+}
+
+/* System preference dark: follow the dark artwork while theme=auto. */
+@media (prefers-color-scheme:dark) {
+  html[data-season="tet"]:not([data-theme="light"]) body {
+    background-color:#170607 !important;
+    background-image:
+      linear-gradient(180deg,rgba(31,3,7,.28),rgba(24,5,8,.54)),
+      url("tet-dark.webp") !important;
+    background-position:center top !important;
+    background-size:cover !important;
+    background-repeat:no-repeat !important;
+    background-attachment:fixed !important;
+  }
+  html[data-season="tet"]:not([data-theme="light"]) body::before {
+    opacity:.22 !important;
+  }
+}
+
+/* Keep the normal non-Tet appearance untouched when the seasonal
+   switch is turned off. */
+html[data-season="default"] body {
+  background-image:linear-gradient(180deg,#ffe6d2 0,#fff3e8 320px,#fffaf5 100%) !important;
+  background-attachment:fixed !important;
+}
+html[data-season="default"] body::before { display:none !important; }
+
+/* On iOS, fixed backgrounds can be unstable during rubber-band scroll.
+   Keep the art attached to the viewport pseudo-layer instead. */
+@supports (-webkit-touch-callout:none) {
+  @media (max-width:680px) {
+    html[data-season="tet"] body {
+      background-attachment:scroll !important;
+      background-image:none !important;
+    }
+    html[data-season="tet"][data-theme="light"] body::before,
+    html[data-season="tet"]:not([data-theme="dark"]):not([data-theme="light"]) body::before {
+      background-image:
+        linear-gradient(180deg,rgba(255,250,238,.18),rgba(255,242,222,.34)),
+        url("tet-light.webp") !important;
+      background-size:100% 100%,cover !important;
+      background-position:center top !important;
+      opacity:1 !important;
+    }
+    html[data-season="tet"][data-theme="dark"] body::before,
+    html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) body::before {
+      background-image:
+        linear-gradient(180deg,rgba(31,3,7,.28),rgba(24,5,8,.54)),
+        url("tet-dark.webp") !important;
+      background-size:100% 100%,cover !important;
+      background-position:center top !important;
+      opacity:1 !important;
+    }
+  }
+}
+
 </style>
 </head>
 <body>
