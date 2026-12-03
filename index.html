@@ -1293,26 +1293,9 @@ html[data-season="tet"][data-theme="dark"] .nbox {
 </style>
 
 <style id="tet-assets-v7">
-/* Tết 2027: bóng số + banner khung tiêu đề (chỉ khi bật chủ đề Tết) */
-html[data-season="tet"]{--fr-kq:url("tet-fr-kq-l.webp");--fr-dv:url("tet-fr-dv-l.webp");--fr-lab:url("tet-fr-lab-l.webp");--fr-tk:url("tet-fr-tk-l.webp");--fr-mai:url("tet-fr-mai-l.webp");}
-html[data-season="tet"]:root[data-theme="dark"]{--fr-kq:url("tet-fr-kq-d.webp");--fr-dv:url("tet-fr-dv-d.webp");--fr-lab:url("tet-fr-lab-d.webp");--fr-tk:url("tet-fr-tk-d.webp");--fr-mai:url("tet-fr-mai-d.webp");}
-@media (prefers-color-scheme:dark){html[data-season="tet"]:root:not([data-theme="light"]):not([data-theme="dark"]){--fr-kq:url("tet-fr-kq-d.webp");--fr-dv:url("tet-fr-dv-d.webp");--fr-lab:url("tet-fr-lab-d.webp");--fr-tk:url("tet-fr-tk-d.webp");--fr-mai:url("tet-fr-mai-d.webp");}}
+/* Tết 2027: bóng số trong Kết quả mới nhất (chỉ khi bật chủ đề Tết) */
 html[data-season="tet"] .live .ball.tetimg{width:38px!important;height:32px!important;border-radius:0!important;border:0!important;outline:0!important;box-shadow:none!important;font-size:0!important;color:transparent!important;text-shadow:none!important;background:var(--tb) center/100% 100% no-repeat!important;filter:drop-shadow(0 2px 2px rgba(120,20,10,.35))}
 html[data-season="tet"] .live .balls{gap:3px!important}
-/* banner có chữ sẵn: ẩn chữ h2 cũ */
-html[data-season="tet"] .tet-results>.flex:first-child{background:none!important;border:0!important;padding:0!important;margin:0 0 6px!important;min-height:0!important}
-html[data-season="tet"] .tet-results>.flex:first-child h2{flex:0 0 100%;width:100%;margin:0!important;font-size:0!important;line-height:0!important}
-html[data-season="tet"] .tet-results>.flex:first-child h2::before{content:"";display:block;aspect-ratio:339/106;background:var(--fr-kq) center/100% 100% no-repeat;margin:0 0 8px}
-html[data-season="tet"] #t-check>h2{font-size:0!important;line-height:0!important;margin:0!important}
-html[data-season="tet"] #t-check>h2::before{content:"";display:block;aspect-ratio:350/111;background:var(--fr-dv) center/100% 100% no-repeat;margin:0 0 8px}
-html[data-season="tet"] #t-lab>h2{font-size:0!important;line-height:0!important;margin:0 0 4px!important}
-html[data-season="tet"] #t-lab>h2::before{content:"";display:block;aspect-ratio:374/105;background:var(--fr-lab) center/100% 100% no-repeat;margin:0 0 8px}
-html[data-season="tet"] #t-stats>h2{font-size:15px!important;text-align:center;margin:0 0 10px!important}
-html[data-season="tet"] #t-stats>h2::before{content:"";display:block;aspect-ratio:336/107;background:var(--fr-tk) center/100% 100% no-repeat;margin:0 0 8px}
-/* khung không chữ: chữ h2 nằm giữa khung */
-html[data-season="tet"] #t-pred>h2,html[data-season="tet"] #t-hist>h2{display:flex;align-items:center;justify-content:center;text-align:center;aspect-ratio:337/83;padding:0 15%;margin:0 0 10px!important;background:var(--fr-mai) center/100% 100% no-repeat!important;color:#7a0f12!important;font-size:14.5px!important;text-shadow:0 1px 0 rgba(255,255,255,.55)}
-html[data-season="tet"]:root[data-theme="dark"] #t-pred>h2,html[data-season="tet"]:root[data-theme="dark"] #t-hist>h2{color:#ffe3a0!important;text-shadow:0 1px 2px rgba(0,0,0,.6)}
-@media (prefers-color-scheme:dark){html[data-season="tet"]:root:not([data-theme="light"]):not([data-theme="dark"]) #t-pred>h2,html[data-season="tet"]:root:not([data-theme="light"]):not([data-theme="dark"]) #t-hist>h2{color:#ffe3a0!important;text-shadow:0 1px 2px rgba(0,0,0,.6)}}
 </style>
 </head>
 <body>
