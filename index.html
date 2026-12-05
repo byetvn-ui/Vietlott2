@@ -1538,6 +1538,9 @@ const BT = {};
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pad = n => String(n).padStart(2, "0");
+// Copy nhanh: "655 K1 S 05 11 13 33 54 55 S 15 21 ..." (655/645: chỉ số chính; 535: thêm -số đặc biệt, vd 01 02 03 04 05-09)
+const quickText = (g, list) => g + " K1 " + list.map(s => "S " + s.n.slice().sort((a, b) => a - b).map(pad).join(" ") + (g === "535" && s.b ? "-" + pad(s.b) : "")).join(" ");
+const quickBtn = (g, list) => list && list.length ? `<div class="flex" style="margin-top:8px"><button class="copy" data-nums="${quickText(g, list)}">⚡ Copy nhanh ${list.length} dãy</button></div>` : "";
 const fmtDate = iso => { const [y,m,d] = iso.split("-"); return `${d}/${m}/${y}`; };
 const wdOf = iso => { const [y,m,d] = iso.split("-").map(Number); return WD[new Date(Date.UTC(y,m-1,d)).getUTCDay()]; };
 const rowsOf = g => DATA.games[g] ? DATA.games[g].rows : [];
@@ -2056,6 +2059,7 @@ function renderCage() {
     const acts = done ? `<div class="flex"><button class="copy" data-nums="${s.n.map(pad).join(" ")}">📋 Copy</button><button class="copy" data-cgchk="${i}">🔍 Dò</button><button class="copy" data-cgfav="${i}">💾 Lưu</button></div>` : "";
     return `<div class="cgl"><div class="lt">🎲 Dãy ${i + 1}</div><div class="balls${L.mode === "tt" ? " ttrow" : ""}" style="margin:6px 0 8px">${balls}</div>${acts}</div>`;
   }).join("");
+  if (done) $("#cgLines").insertAdjacentHTML("beforeend", quickBtn(g, cur));
   { const nt = nextDraw(g, nowVN()); $("#cgNote").textContent = done ? `🔎 Bộ số này sẽ tự đối chiếu với kết quả kỳ ${WD[nt.getDay()]}, ${pad(nt.getDate())}/${pad(nt.getMonth() + 1)} ${pad(nt.getHours())}:00 (xem ở Lịch sử bên dưới).` : ""; }
   $("#cgBless").innerHTML = L.mode === "tt" && done && L.sets.bless ? `<div class="ttbless">🧧 ${L.sets.bless}<br><span style="font-weight:600;color:var(--mute)">Giải trí thôi — Thần Tài cũng bốc ngẫu nhiên như mọi dãy khác.</span></div>` : "";
   $("#cgGo").textContent = L.mode === "tt" ? "🧧 THẦN TÀI BAN 5 DÃY" : L.mode === "full" ? "🎰 QUAY 5 DÃY" : (!cur || done ? "🎯 QUAY QUẢ ĐẦU TIÊN" : `🎯 QUAY QUẢ ${L.shown + 1}/${per}`);
@@ -2070,7 +2074,7 @@ function renderCage() {
     const head = rv ? `${when} · kỳ ${fmtDraw(rv.r)} · cao nhất ${rv.best}/${G[g].k}${rv.best >= HIT_MIN ? " 🎯" : ""}` : `${when} · ⏳ chờ kết quả kỳ tiếp theo`;
     const res = rv ? `<div class="hint" style="margin:6px 0 4px">Kết quả ${fmtDraw(rv.r)}:</div><div class="flex" style="gap:5px">${ballsHtml(rv.r, "sm")}</div><div class="hint" style="margin:4px 0 8px">${setInfo(rv.r.n)}</div>` : "";
     const lines = x.s.map((s, k) => `<div class="flex${x.tt ? " ttrow" : ""}" style="gap:5px;margin-top:6px">${s.n.map(v => ball(v, (x.tt ? "tt " : "") + "sm" + (rv ? (rv.act.has(v) ? " hit" : " miss") : ""))).join("")}${s.b ? '<span class="plus">+</span>' + ball(s.b, (x.tt ? "tt " : "") + "gold sm" + (rv && rv.r.b ? (s.b === rv.r.b ? " hit" : " miss") : "")) : ""}</div><div class="pc" style="font-size:13.5px">Dãy ${k + 1}${rv ? " · trúng " + rv.hits[k] + "/" + G[g].k + (rv.hits[k] >= HIT_MIN ? " 🎯" : "") : ""} · ${setInfo(s.n)}</div>`).join("");
-    return histRow("lc", x, `<details${i === 0 ? " open" : ""}><summary>${head}</summary>${res}${lines}</details>`);
+    return histRow("lc", x, `<details${i === 0 ? " open" : ""}><summary>${head}</summary>${res}${lines}${quickBtn(g, x.s)}</details>`);
   }).join("") : '<div class="hint">Chưa có lịch sử quay</div>';
   histSelBtn("lc", h);
 }
@@ -2171,6 +2175,7 @@ function renderCageH() {
     const acts = done ? `<div class="flex"><button class="copy" data-nums="${s.n.map(pad).join(" ")}">📋 Copy</button><button class="copy" data-chchk="${i}">🔍 Dò</button><button class="copy" data-chfav="${i}">💾 Lưu</button></div>` : "";
     return `<div class="cgl"><div class="lt">${e} Dãy ${i + 1} · ${t}</div><div class="balls${LH.mode === "tt" ? " ttrow" : ""}" style="margin:6px 0 8px">${balls}</div>${acts}</div>`;
   }).join("");
+  if (done) $("#chLines").insertAdjacentHTML("beforeend", quickBtn(g, cur));
   { const nt = nextDraw(g, nowVN()); $("#chNote").textContent = done ? `🔎 Bộ số này sẽ tự đối chiếu với kết quả kỳ ${WD[nt.getDay()]}, ${pad(nt.getDate())}/${pad(nt.getMonth() + 1)} ${pad(nt.getHours())}:00 (xem ở Lịch sử bên dưới).` : ""; }
   $("#chBless").innerHTML = LH.mode === "tt" && done && LH.sets.bless ? `<div class="ttbless">🧧 ${LH.sets.bless}<br><span style="font-weight:600;color:var(--mute)">Giải trí thôi — Thần Tài cũng bốc ngẫu nhiên như mọi dãy khác.</span></div>` : "";
   $("#chGo").textContent = LH.mode === "tt" ? "🧧 THẦN TÀI BAN 5 DÃY" : LH.mode === "full" ? "🎰 QUAY 5 DÃY" : (!cur || done ? "🎯 QUAY QUẢ ĐẦU TIÊN" : `🎯 QUAY QUẢ ${LH.shown + 1}/${per}`);
@@ -2185,7 +2190,7 @@ function renderCageH() {
     const head = rv ? `${when} · kỳ ${fmtDraw(rv.r)} · cao nhất ${rv.best}/${G[g].k}${rv.best >= HIT_MIN ? " 🎯" : ""}` : `${when} · ⏳ chờ kết quả kỳ tiếp theo`;
     const res = rv ? `<div class="hint" style="margin:6px 0 4px">Kết quả ${fmtDraw(rv.r)}:</div><div class="flex" style="gap:5px">${ballsHtml(rv.r, "sm")}</div><div class="hint" style="margin:4px 0 8px">${setInfo(rv.r.n)}</div>` : "";
     const lines = x.s.map((s, k) => `<div class="flex${x.tt ? " ttrow" : ""}" style="gap:5px;margin-top:6px">${s.n.map(v => ball(v, (x.tt ? "tt " : "") + "sm" + (rv ? (rv.act.has(v) ? " hit" : " miss") : ""))).join("")}${s.b ? '<span class="plus">+</span>' + ball(s.b, (x.tt ? "tt " : "") + "gold sm" + (rv && rv.r.b ? (s.b === rv.r.b ? " hit" : " miss") : "")) : ""}</div><div class="pc" style="font-size:13.5px">Dãy ${k + 1}${rv ? " · trúng " + rv.hits[k] + "/" + G[g].k + (rv.hits[k] >= HIT_MIN ? " 🎯" : "") : ""} · ${setInfo(s.n)}</div>`).join("");
-    return histRow("lh", x, `<details${i === 0 ? " open" : ""}><summary>${head}</summary>${res}${lines}</details>`);
+    return histRow("lh", x, `<details${i === 0 ? " open" : ""}><summary>${head}</summary>${res}${lines}${quickBtn(g, x.s)}</details>`);
   }).join("") : '<div class="hint">Chưa có lịch sử quay</div>';
   histSelBtn("lh", h);
 }
