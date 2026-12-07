@@ -53,3 +53,19 @@ Full historical evaluation and candidate-pool sensitivity (64/320/640/1000) rema
 The full-history walk-forward and pool sensitivity runs have completed successfully. See [Phase 3 backtest results](BIGUPDATE_3.0_PHASE3_BACKTEST_RESULTS.md) and [GitHub Actions run #5](https://github.com/byetvn-ui/Vietlott2/actions/runs/47815754959). The full-history portfolio metric did not establish a main-number advantage over the exact-coverage random control in any of the three games. The nominal Power 6/55 bonus result does not pass the joint Benjamini–Hochberg correction. Pool 640 showed a one-window Power 6/55 lift that did not reproduce at pool 1000 and did not survive correction across the sensitivity family; therefore the compatibility default remains 320.
 
 The v3 evaluator now applies Benjamini–Hochberg to the primary cross-game main-number and bonus/special hypotheses. Full evaluation and candidate-pool sensitivity are manual-dispatch steps; ordinary pushes run the unit, data-contract, preview and bounded smoke checks without rerunning the expensive full-history jobs.
+
+## Phase 4 — side-by-side v3 Lab UI
+
+- The existing six primary tabs and v2 Lab renderers remain in place.
+- A separate collapsible v3 panel was added for Analytics v3, Evaluation v3 and five Prediction v3 previews.
+- The five tickets are explicitly labelled as previews; they are not locked tickets and are not written to either prediction history.
+- The v3 browser code is isolated in v3_lab.js. The PWA cache was advanced to v9 and includes this new script.
+- The panel reads only analytics_v3.json, evaluation_v3.json and predictions_v3_preview.json. Missing snapshots produce an explanatory status rather than changing or replacing v2 content.
+
+## Phase 5 — guarded snapshot publishing
+
+- The branch-only workflow publish-v3-snapshots.yml runs when v3 engine or Lab UI files change on bigupdate-3.0.
+- It runs the complete test suite, checks JavaScript syntax and gates output generation on the read-only Phase 0 ODS/data.js exact-history audit.
+- It generates three independent v3 snapshots and validates schemas, target games, five-ticket previews, multiple-testing family size and exact coverage-matched baseline.
+- Git staging is limited to analytics_v3.json, evaluation_v3.json and predictions_v3_preview.json. The push destination is explicitly bigupdate-3.0; no main, PR or Pages deployment is performed.
+- Successful publication: commit fb863ab399a482ce2898facbf1abc639a6640039. The committed snapshots contain 1,433 Power 6/55, 1,598 Mega 6/45 and 1,052 Lotto 5/35 source draws.
