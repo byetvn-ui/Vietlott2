@@ -69,3 +69,18 @@ The v3 evaluator now applies Benjamini–Hochberg to the primary cross-game main
 - It generates three independent v3 snapshots and validates schemas, target games, five-ticket previews, multiple-testing family size and exact coverage-matched baseline.
 - Git staging is limited to analytics_v3.json, evaluation_v3.json and predictions_v3_preview.json. The push destination is explicitly bigupdate-3.0; no main, PR or Pages deployment is performed.
 - Successful publication: commit fb863ab399a482ce2898facbf1abc639a6640039. The committed snapshots contain 1,433 Power 6/55, 1,598 Mega 6/45 and 1,052 Lotto 5/35 source draws.
+
+## Phase 6 — production workflow safety
+
+- The production updater now rejects refs other than refs/heads/main before tests, sync or mutation.
+- Analytics and Evaluation only run after successful sync and validation.
+- Prediction additionally requires both Analytics and Evaluation to have succeeded.
+- Post-sync validation runs the data-integrity unittest suite and a read-only row-for-row ODS/data.js audit for all three games.
+- Persistence runs only if branch guard, sync, validation and all three engines succeeded.
+- git add -A has been replaced with an explicit 11-path allowlist, checked by a second staged-path validator. sync.log, ODS backups and unknown files are excluded.
+- The final failure reporter runs with always() so continue-on-error cannot hide a failed critical engine.
+- A runtime regression test verifies the branch guard rejects bigupdate-3.0 and accepts main; another test verifies that shell and Python allowlists are identical.
+- Phase 6 validation: [GitHub Actions run #28](https://github.com/byetvn-ui/Vietlott2/actions/runs/47820452442), 50 tests passed.
+- Full report: [BIGUPDATE_3.0_PHASE6_SAFETY.md](BIGUPDATE_3.0_PHASE6_SAFETY.md).
+
+The hardened production workflow has not been run against live production data, merged or deployed. Its branch guard is deliberately configured to reject manual dispatch from bigupdate-3.0.
