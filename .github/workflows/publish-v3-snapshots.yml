@@ -10,12 +10,10 @@ on:
       - "scripts/phase0_audit.py"
       - "tests/test_engines_v3.py"
       - "tests/test_ui_structure.py"
-      - "tests/test_workflow_guards.py"
       - ".github/workflows/bigupdate-v3-validation.yml"
       - "index.html"
       - "sw.js"
       - "v3_lab.js"
-      - ".github/workflows/publish-v3-snapshots.yml"
 
 permissions:
   contents: write
