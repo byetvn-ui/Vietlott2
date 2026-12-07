@@ -278,13 +278,13 @@
     },
     "535": {
       "event_type": "prediction_preview_v3",
-      "prediction_id": "c4e6dcb9bf1996f0f203",
+      "prediction_id": "414293e096244f1f2eb8",
       "game": "535",
-      "target_draw": "2026-12-07T21",
-      "target_time": "2026-12-07T21:00+07:00",
-      "source_latest_draw": "2026-12-07T13",
+      "target_draw": "2026-12-08T13",
+      "target_time": "2026-12-08T13:00+07:00",
+      "source_latest_draw": "2026-12-07T21",
       "algorithm_version": "portfolio-v3.0",
-      "seed": 13825864564516558547,
+      "seed": 9727867218616115253,
       "parameters": {
         "ticket_count": 5,
         "candidate_pool_per_strategy": 320,
@@ -341,7 +341,7 @@
         "strategy_pool_sizes": {
           "random_control": 320,
           "recent_weighted": 320,
-          "hot_rank": 319,
+          "hot_rank": 318,
           "composite": 321,
           "coverage": 321
         }
@@ -351,61 +351,61 @@
           "strategy": "random_control",
           "label": "Random control",
           "numbers": [
-            9,
-            16,
+            10,
+            14,
+            19,
             20,
-            27,
             28
           ],
-          "bonus": 7
+          "bonus": 11
         },
         {
           "strategy": "recent_weighted",
           "label": "Recent weighted",
           "numbers": [
-            15,
-            19,
-            22,
-            26,
-            35
+            8,
+            11,
+            13,
+            23,
+            30
           ],
-          "bonus": 10
+          "bonus": 7
         },
         {
           "strategy": "hot_rank",
           "label": "Recent frequency rank",
           "numbers": [
-            8,
-            10,
+            15,
             25,
-            32,
+            26,
+            33,
             34
           ],
-          "bonus": 1
+          "bonus": 5
         },
         {
           "strategy": "composite",
           "label": "Composite historical score",
           "numbers": [
-            4,
-            13,
-            14,
-            18,
-            31
+            1,
+            9,
+            22,
+            27,
+            29
           ],
-          "bonus": 6
+          "bonus": 8
         },
         {
           "strategy": "coverage",
           "label": "Coverage-oriented diversification",
           "numbers": [
-            2,
             3,
+            4,
             6,
-            11,
-            12
+            7,
+            17
           ],
-          "bonus": 1
+          "bonus": 8
         }
       ],
       "disclaimer": "Preview nghiên cứu. Các kỳ quay độc lập; lịch sử và đa dạng hóa không chứng minh xác suất trúng cao hơn."
