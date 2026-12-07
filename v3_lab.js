@@ -141,7 +141,7 @@
         if (!metric) return "";
         return '<p class="hint"><b>' + esc(label) + ':</b> ' +
           pp(metric.rate_diff) + ' · CI95 ' + range(metric.ci95_normal) +
-          ' · p=' + esc(metric.one_sided_p_approx) +
+          ' · p hai phía=' + esc(metric.two_sided_p_approx ?? "—") +
           ' · BH q=' + esc(metric.bh_q_value ?? "—") + '</p>';
       };
       return '<section id="labV3LegacyEvaluation" class="note"><b>Backtest Lồng cầu cũ — cùng 5 vé mỗi kỳ</b>' +

@@ -55,6 +55,7 @@ class UIStructureTests(unittest.TestCase):
         self.assertIn("any_ticket_ge2_bh_q_value", v3_lab)
         self.assertIn("legacy_methods", v3_lab)
         self.assertIn("legacy_method_comparison", v3_lab)
+        self.assertIn("two_sided_p_approx", v3_lab)
         self.assertIn("labV3LegacyEvaluation", v3_lab)
         self.assertIn("legacy-method--cage", v3_lab)
         self.assertIn("legacy-method--hard", v3_lab)
