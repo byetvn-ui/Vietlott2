@@ -84,7 +84,7 @@ jobs:
 
       - name: Prediction Engine — khóa 5 bộ và đối chiếu lịch sử
         id: prediction
-        if: steps.sync.outcome == 'success' && steps.validate_data.outcome == 'success' && steps.analytics.outcome == 'success' && steps.evaluation.outcome == 'success'
+        if: steps.sync.outcome == 'success' && steps.validate_data.outcome == 'success'
         continue-on-error: true
         run: python3 prediction.py
 
