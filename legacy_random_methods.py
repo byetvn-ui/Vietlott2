@@ -101,7 +101,8 @@ def _weighted_pick_without_replacement(
 
     Prefix sums plus binary search preserve the exact inverse-CDF selection
     for each rng.random() value while reducing the per-pick scan from O(maxn)
-    to O(log(maxn)).
+    to O(log(maxn)). Regression tests compare the optimized picker to the
+    legacy linear scan over 250 deterministic seeds.
     """
     current = list(weights)
     for number in excluded or ():
