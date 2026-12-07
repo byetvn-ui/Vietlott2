@@ -18,7 +18,7 @@ Manifest: `BIGUPDATE_3.0_PHASE0_MANIFEST.json`
 
 - Default branch: `main`
 - Baseline commit: `5b621610ca42776659262a943885486246bf9cfd`
-- Baseline tree SHA: `5b621610ca42776659262a943885486246bf9cfd`
+- Baseline tree SHA: `f27054b0fed1579f758b60f4bb605261a3fbc3fd`
 - Tracked blobs in recursive tree: 100; tree response was not truncated.
 - Repository language metadata: HTML.
 - Existing branches at inspection: `main` only; `bigupdate-3.0` was then created from the baseline SHA.
