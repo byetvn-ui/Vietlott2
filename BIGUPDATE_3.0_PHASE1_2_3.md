@@ -84,3 +84,15 @@ The v3 evaluator now applies Benjamini–Hochberg to the primary cross-game main
 - Full report: [BIGUPDATE_3.0_PHASE6_SAFETY.md](BIGUPDATE_3.0_PHASE6_SAFETY.md).
 
 The hardened production workflow has not been run against live production data, merged or deployed. Its branch guard is deliberately configured to reject manual dispatch from bigupdate-3.0.
+
+## Phase 7 — release readiness and failure injection
+
+- Added failure-injection tests that read the actual production workflow gates and simulate failures at sync, validation, Analytics, Evaluation and Prediction.
+- Added an explicit `save` step ID and included save/push failures in the always-run critical failure reporter.
+- Verified the v3 snapshot publisher can recover from a real non-fast-forward rejection using fetch/rebase, then push successfully without force.
+- Verified a repeat snapshot run has no generated changes.
+- Narrowed snapshot rebuild triggers to v3 engine files, the Phase 0 audit script and actual source inputs (`535.ods`, `645.ods`, `655.ods`, `data.js`); UI/test edits no longer trigger expensive full-history recomputation.
+- Phase 7 validation: [V3 validation #35](https://github.com/byetvn-ui/Vietlott2/actions/runs/47822973615), 56 tests passed. Publisher: [#15](https://github.com/byetvn-ui/Vietlott2/actions/runs/47821909899) and [#16](https://github.com/byetvn-ui/Vietlott2/actions/runs/47821919102), both succeeded.
+- Full report: [BIGUPDATE_3.0_PHASE7_RELEASE_READINESS.md](BIGUPDATE_3.0_PHASE7_RELEASE_READINESS.md).
+
+Browser end-to-end validation remains a release gate. No merge or deployment to main has been performed.
