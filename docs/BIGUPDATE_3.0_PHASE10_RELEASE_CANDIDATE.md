@@ -193,3 +193,13 @@ The published legacy comparison is a paired, two-sided comparison of the five-ti
 | 655 | +0.1238 percentage points | 0.6835 | 0.6835 | No statistically significant difference |
 
 This is retrospective evidence for the specified metric and protocol only. It does not imply future outcomes are predictable or that either method changes the mathematical probability of a draw. The 645 result is a reason not to claim Hard outperforms uniform Lồng cầu.
+
+
+### Localization and regression refresh — 8 December 2026
+
+- Remaining user-facing English labels in the Vietlott2 3.0 prediction panel were translated: five strategy labels, the preview disclaimer, the active-game status, and terminology in the section introduction.
+- Added a unit regression test for the Vietnamese strategy labels and disclaimer. The current v3 validation run completed **73/73 tests successfully**: [Validation #47911797344](https://github.com/byetvn-ui/Vietlott2/actions/runs/47911797344).
+- Updated browser assertion for the Vietnamese game-status label. The latest browser run completed **7/7 Chromium and 7/7 WebKit successfully**: [Phase 8 #47911804382](https://github.com/byetvn-ui/Vietlott2/actions/runs/47911804382).
+- Snapshot Publisher #47911789013 is still building refreshed v3 snapshots from the translated strategy labels. Its complete legacy/v3 unit suite and source-history integrity gate have passed; build/validate/publish steps have not yet completed: [Publisher run](https://github.com/byetvn-ui/Vietlott2/actions/runs/47911789013).
+- Candidate-pool sensitivity remains the only planned quantitative validation not yet executed. It requires manual `workflow_dispatch`; no such dispatch capability is exposed by the connected GitHub tools in this session.
+- The source workflow still uses concurrency group `bigupdate-v3-snapshot-publish-release-candidate`, and the regression test matches that exact live workflow. The earlier requested name `bigupdate-v3-snapshot-publish-final-two-sided` is not the current workflow value. The workflow was deliberately not changed.
