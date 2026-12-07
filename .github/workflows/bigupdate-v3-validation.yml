@@ -11,6 +11,7 @@ on:
       - "tests/test_ui_structure.py"
       - "tests/test_workflow_guards.py"
       - ".github/workflows/publish-v3-snapshots.yml"
+      - ".github/workflows/update.yml"
       - "index.html"
       - "sw.js"
       - "v3_lab.js"
