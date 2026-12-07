@@ -97,7 +97,7 @@
       return '<div class="legacy-method ' + className + '"><div class="tl"><b>' +
         esc(title) + '</b><span class="badge">' + esc(subtitle) +
         '</span></div><p class="hint">' + detail +
-        ' Mặc định distinct=false.</p>' + items + '</div>';
+        ' Mặc định không bắt buộc các dãy khác nhau.</p>' + items + '</div>';
     };
     const legacyHtml = legacy.lottery_cage && legacy.lottery_cage_hard
       ? '<section id="labV3LegacyPreview" class="xt"><b>Hai phương pháp Lồng cầu cũ</b>' +
@@ -151,25 +151,25 @@
           ' · p hai phía=' + esc(metric.two_sided_p_approx ?? "—") +
           ' · BH q=' + esc(metric.bh_q_value ?? "—") + '</p>';
       };
-      return '<section id="labV3LegacyEvaluation" class="note"><b>Backtest Lồng cầu cũ — cùng 5 vé mỗi kỳ</b>' +
+      return '<section id="labV3LegacyEvaluation" class="note"><b>Kiểm định hồi cứu Lồng cầu cũ — cùng 5 vé mỗi kỳ</b>' +
         '<p class="hint">Kiểm định cuốn chiếu ' + esc(legacy.draws_evaluated) +
         ' kỳ · ' + esc(legacy.protocol?.simulations_per_target) +
         ' mô phỏng/ngày mục tiêu · Hard dùng cửa sổ ' +
         esc(legacy.protocol?.legacy_hard_window ?? 20) + ' kỳ.</p>' +
-        methodSummary("Lồng cầu — random đều", legacy.lottery_cage) +
-        methodSummary("Lồng cầu Hard — random có trọng số", legacy.lottery_cage_hard) +
+        methodSummary("Lồng cầu — ngẫu nhiên đều", legacy.lottery_cage) +
+        methodSummary("Lồng cầu Hard — ngẫu nhiên có trọng số", legacy.lottery_cage_hard) +
         methodSummary("Bộ máy dự đoán v3", legacy.v3_current) +
         '<b>So sánh khả năng có ít nhất một vé trúng từ 2 số chính</b>' +
         line("Hard − Lồng cầu (p hai phía)", "hard_minus_cage") +
         '<p class="hint">V3 có độ phủ số và giới hạn trùng khác hai phương pháp cũ, nên tỷ lệ V3 ở trên chỉ mang tính mô tả trong bảng này. V3 được kiểm định bằng random ghép đúng độ phủ ở phần trên.</p>' +
         '<p class="hint">Q-value đã hiệu chỉnh Benjamini–Hochberg trên 3 phép so sánh Hard-vs-Lồng-cầu (mỗi game một phép). Python dùng PRNG có seed để tái lập phân phối lấy mẫu, không tái tạo đúng chuỗi crypto ngẫu nhiên từng lần bấm trên trình duyệt.</p></section>';
-    })() : '<section id="labV3LegacyEvaluation" class="note"><b>Backtest Lồng cầu cũ</b><p class="hint">Bản chụp dữ liệu p hai phía / nhóm BH gồm 3 giả thuyết đang chờ publisher cập nhật. Tạm ẩn q-value của bản chụp cũ để tránh diễn giải sai; các dãy preview vẫn hoạt động.</p></section>';
+    })() : '<section id="labV3LegacyEvaluation" class="note"><b>Kiểm định hồi cứu Lồng cầu cũ</b><p class="hint">Bản chụp dữ liệu p hai phía / nhóm BH gồm 3 giả thuyết đang chờ bộ xuất bản cập nhật. Tạm ẩn q-value của bản chụp cũ để tránh diễn giải sai; các dãy bản xem trước vẫn hoạt động.</p></section>';
     return [
       '<p class="hint">Kiểm định cuốn chiếu ' + esc(data.draws_evaluated) +
         ' kỳ · tập ứng viên ' + esc(data.candidate_pool_per_strategy) + ' ứng viên/chiến lược.</p>',
       '<div class="note"><b>Danh mục v3 — 5 vé</b><br>',
       'Có ít nhất một vé đạt ≥2 số chính: <b>' + pct(production.any_ticket_ge2_rate) + '</b><br>',
-      'Random ghép chính xác độ phủ số: <b>' + pct(random.any_ticket_ge2_rate) + '</b><br>',
+      'Đối chứng ngẫu nhiên ghép chính xác độ phủ số: <b>' + pct(random.any_ticket_ge2_rate) + '</b><br>',
       'Chênh lệch v3 − random: <b>' + pp(paired.any_ticket_ge2_rate_diff) + '</b><br>',
       'CI95 xấp xỉ: ' + range(paired.any_ticket_ge2_rate_diff_ci95_normal) +
         ' · p=' + esc(paired.any_ticket_ge2_one_sided_p_approx) + ' · BH q=' + esc(mainQ ?? "—") + '</div>',
@@ -194,7 +194,7 @@
     const results = await Promise.allSettled([
       readJson("analytics_v3.json"),
       readJson("evaluation_v3.json"),
-      readJson("predictions_v3_preview.json")
+      readJson("predictions_v3_bản xem trước.json")
     ]);
     if (results[0].status === "fulfilled") {
       analyticsNode.innerHTML = renderAnalytics(results[0].value, game);
@@ -209,7 +209,7 @@
     if (predictionNode) {
       predictionNode.innerHTML = results[2].status === "fulfilled"
         ? renderPrediction(results[2].value, game)
-        : "Chưa có predictions_v3_preview.json. Đây chỉ là bản xem trước, không phải vé đã khóa.";
+        : "Chưa có predictions_v3_bản xem trước.json. Đây chỉ là bản xem trước, không phải vé đã khóa.";
     }
     status.textContent = "Game " + game + " · " + new Date().toLocaleString("vi-VN");
   }
