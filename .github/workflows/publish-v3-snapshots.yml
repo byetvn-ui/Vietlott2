@@ -8,15 +8,10 @@ on:
       - "prediction_engine_v3.py"
       - "evaluation_engine_v3.py"
       - "scripts/phase0_audit.py"
-      - "tests/test_engines_v3.py"
-      - "tests/test_ui_structure.py"
-      - ".github/workflows/publish-v3-snapshots.yml"
-      - "tests/test_workflow_failure_injection.py"
-      - "tests/test_workflow_guards.py"
-      - ".github/workflows/bigupdate-v3-validation.yml"
-      - "index.html"
-      - "sw.js"
-      - "v3_lab.js"
+      - "655.ods"
+      - "645.ods"
+      - "535.ods"
+      - "data.js"
 
 permissions:
   contents: write
