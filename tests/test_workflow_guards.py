@@ -117,6 +117,15 @@ class WorkflowGuardTests(unittest.TestCase):
         self.assertIn("git push origin HEAD:bigupdate-3.0", workflow)
         self.assertNotIn("git push origin HEAD:main", workflow)
         self.assertNotIn("git add -A", workflow)
+        trigger_paths = workflow.split("    paths:\\n", 1)[1].split("\\n\\npermissions:", 1)[0]
+        for source in ("analytics_engine_v3.py", "prediction_engine_v3.py",
+                       "evaluation_engine_v3.py", "scripts/phase0_audit.py",
+                       "655.ods", "645.ods", "535.ods", "data.js"):
+            self.assertIn(source, trigger_paths)
+        # Editing tests or presentation must not recompute full-history snapshots.
+        for unrelated in ("tests/", "index.html", "sw.js", "v3_lab.js",
+                          "publish-v3-snapshots.yml"):
+            self.assertNotIn(unrelated, trigger_paths)
 
     def test_five_existing_continue_on_error_directives_are_preserved(self):
         # The current workflow has five: sync, optional AI, analytics, evaluation,
