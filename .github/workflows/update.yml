@@ -90,8 +90,12 @@ jobs:
 
       - name: Lưu thay đổi
         id: save
-        if: steps.branch_guard.outcome == 'success' && steps.sync.outcome == 'success' && steps.validate_data.outcome == 'success' && steps.analytics.outcome == 'success' && steps.evaluation.outcome == 'success' && steps.prediction.outcome == 'success'
+        if: steps.branch_guard.outcome == 'success' && steps.sync.outcome == 'success' && steps.validate_data.outcome == 'success'
         shell: bash
+        env:
+          ANALYTICS_OUTCOME: ${{ steps.analytics.outcome }}
+          EVALUATION_OUTCOME: ${{ steps.evaluation.outcome }}
+          PREDICTION_OUTCOME: ${{ steps.prediction.outcome }}
         run: |
           set -euo pipefail
           git config user.name "vietlott-bot"
@@ -101,11 +105,7 @@ jobs:
             535.ods
             645.ods
             655.ods
-            analytics.json
             data.js
-            evaluation.json
-            prediction_metadata_audit.jsonl
-            predictions_log.jsonl
             sync_audit.jsonl
             winners.json
           )
@@ -114,6 +114,26 @@ jobs:
               git add -- "$path"
             fi
           done
+
+          # Chỉ đưa đầu ra của từng bộ máy vào commit khi chính bước đó thành công.
+          if [[ "$ANALYTICS_OUTCOME" == "success" && -f analytics.json ]]; then
+            git add -- analytics.json
+          else
+            echo "Bỏ qua analytics.json vì Analytics Engine không thành công."
+          fi
+          if [[ "$EVALUATION_OUTCOME" == "success" && -f evaluation.json ]]; then
+            git add -- evaluation.json
+          else
+            echo "Bỏ qua evaluation.json vì Evaluation Engine không thành công."
+          fi
+          if [[ "$PREDICTION_OUTCOME" == "success" ]]; then
+            for path in predictions_log.jsonl prediction_metadata_audit.jsonl; do
+              if [[ -f "$path" ]]; then git add -- "$path"; fi
+            done
+          else
+            echo "Bỏ qua lịch sử dự đoán vì Prediction Engine không thành công."
+          fi
+
           python3 - <<'PY'
           import subprocess
           allowed = {
