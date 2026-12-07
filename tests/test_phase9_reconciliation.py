@@ -123,10 +123,9 @@ class Phase9ReconciliationTests(unittest.TestCase):
         analytics = json.loads((ROOT / "analytics_v3.json").read_text(encoding="utf-8"))
         evaluation = json.loads((ROOT / "evaluation_v3.json").read_text(encoding="utf-8"))
         prediction = json.loads((ROOT / "predictions_v3_preview.json").read_text(encoding="utf-8"))
-        minimum_training = evaluation["parameters"]["minimum_training_draws"]
-
         for game in ("535", "645", "655"):
             rows = data["games"][game]["rows"]
+            minimum_training = evaluation["games"][game]["minimum_training_draws"]
             latest = rows[0]
             latest_key = f'{latest["d"]}T{latest["h"]}' if game == "535" else latest["d"]
 
