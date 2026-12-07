@@ -141,3 +141,17 @@ At this recheck:
 - No merge, rebase, production updater run, or Pages deployment was performed.
 
 **Final disposition:** Phase 9 data reconciliation and integrity regression work are complete and passing. The freshness-aware browser run remains an open gate; overall release remains **HOLD**.
+## 11. Freshness-aware E2E follow-up
+
+The first freshness-aware Chromium attempt exposed a test-only schema path error: the walk-forward training threshold is stored at `evaluation_v3.json.games[game].minimum_training_draws`, not under the shared `parameters` object. The assertion was corrected.
+
+The browser workflow has been split into isolated Chromium and WebKit jobs so one browser's download does not block the other.
+
+- Run #9: https://github.com/byetvn-ui/Vietlott2/actions/runs/47889947536
+- Chromium job: **6/6 passed**, including all three game selectors, six legacy tabs, V3 Lab, snapshot freshness/schema checks, Service Worker cache and responsive layouts.
+- WebKit job: browser installation is still in progress; no WebKit test result is available yet.
+- The earlier single-run E2E #7 and matrix run #8 are intermediate attempts and are not used as the final browser gate.
+
+At the latest code comparison before this documentation-only amendment, `bigupdate-3.0` was 98 commits ahead and 3 behind `main`, with 38 changed paths and 0 deleted paths. The seven reconciled data/history blobs remain byte-identical to `main`. The branch still has not integrated the three production commits into its ancestry.
+
+**Current disposition:** data reconciliation PASS; Phase 9 regression suite PASS (61/61); Chromium freshness E2E PASS (6/6); WebKit freshness E2E PENDING. Overall release remains **HOLD**.

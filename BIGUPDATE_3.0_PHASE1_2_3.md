@@ -122,3 +122,8 @@ Browser end-to-end validation remains a release gate. No merge or deployment to 
 - Full report: [BIGUPDATE_3.0_PHASE9_RECONCILIATION.md](BIGUPDATE_3.0_PHASE9_RECONCILIATION.md).
 
 **Phase 9 data reconciliation: PASS. Overall release remains HOLD** until freshness-aware E2E is green and Git ancestry is reconciled with explicit owner approval. At the last comparison the feature branch was 94 commits ahead / 3 behind main, with 38 changed paths and no deleted paths. No merge, rebase, updater execution or Pages deployment was performed.
+### Phase 9 browser follow-up
+
+- Freshness-aware Playwright suite split into isolated Chromium and WebKit jobs. Chromium job in run #9 passed 6/6 including snapshot-vs-data.js freshness checks; WebKit browser installation remains in progress at this update.
+- Run #9: https://github.com/byetvn-ui/Vietlott2/actions/runs/47889947536.
+- Do not close the release browser gate until the WebKit job also completes successfully. The data reconciliation/61-test Phase 9 regression suite is already green.
