@@ -16,7 +16,6 @@ on:
       - "sw.js"
       - "v3_lab.js"
       - ".github/workflows/publish-v3-snapshots.yml"
-      - ".github/workflows/update.yml"
 
 permissions:
   contents: write
