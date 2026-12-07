@@ -712,5 +712,37 @@
       "size_bytes": 20901,
       "git_blob_sha": "f524e6254bafd2536d4e498417d7d7c6a7698748"
     }
-  ]
+  ],
+  "phase0_artifacts": [
+    {
+      "path": "BIGUPDATE_3.0_PHASE0_MANIFEST.json",
+      "purpose": "Baseline manifest of 100 pre-existing tracked files"
+    },
+    {
+      "path": "BIGUPDATE_3.0_PHASE0_BASELINE.md",
+      "purpose": "Phase 0 baseline and regression report"
+    },
+    {
+      "path": "scripts/phase0_audit.py",
+      "purpose": "Read-only ODS/data.js exact-history comparison and SHA-256 audit"
+    },
+    {
+      "path": ".github/workflows/phase0-audit.yml",
+      "purpose": "Isolated read-only baseline CI workflow"
+    }
+  ],
+  "ods_sha256": {
+    "535.ods": "aad8687f983067a89ab39264ded0796856924e83799347c09811553ee0a0ff0a",
+    "655.ods": "4dc4ac73c530697defc82d97ad51c6b861019b47bf176e489fd8081080e73fe3",
+    "645.ods": "f45d4e90ca8806143368460a747a30c04001c8c7b204ebbdd1b5248e88497ba3"
+  },
+  "validation": {
+    "workflow_run_id": 47813770686,
+    "workflow_url": "https://github.com/byetvn-ui/Vietlott2/actions/runs/47813770686",
+    "result": "success",
+    "unittest": "37 passed",
+    "ods_vs_data_js": "exact match for all rows in all 3 games",
+    "duplicate_draw_keys": 0,
+    "invalid_rows": 0
+  }
 }
