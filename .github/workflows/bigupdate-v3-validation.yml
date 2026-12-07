@@ -8,6 +8,10 @@ on:
       - "prediction_engine_v3.py"
       - "evaluation_engine_v3.py"
       - "tests/test_engines_v3.py"
+      - "tests/test_ui_structure.py"
+      - "index.html"
+      - "sw.js"
+      - "v3_lab.js"
       - ".github/workflows/bigupdate-v3-validation.yml"
   workflow_dispatch:
 
@@ -29,6 +33,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Check v3 Lab JavaScript syntax
+        run: node --check v3_lab.js
       - name: Run full legacy and v3 unittest suites
         run: |
           set -euo pipefail
