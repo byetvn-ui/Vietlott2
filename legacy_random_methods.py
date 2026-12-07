@@ -192,7 +192,12 @@ def build_lottery_cage_hard_from_weights(
     bonus_weights: list[float] | None,
     distinct: bool = False,
 ) -> list[dict]:
-    """Draw five Hard lines using precomputed history weights."""
+    """Draw five Hard lines using precomputed history weights.
+
+    Callers evaluating many random replicates for the same walk-forward target
+    should compute the five history vectors and auxiliary-ball weights once,
+    then reuse them here. The probability distribution is unchanged.
+    """
     if game not in server.GAMES:
         raise ValueError("Unknown game: %s" % game)
     cfg = server.GAMES[game]
