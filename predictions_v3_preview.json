@@ -74,7 +74,7 @@
       "tickets": [
         {
           "strategy": "random_control",
-          "label": "Random control",
+          "label": "Đối chứng ngẫu nhiên",
           "numbers": [
             9,
             32,
@@ -87,7 +87,7 @@
         },
         {
           "strategy": "recent_weighted",
-          "label": "Recent weighted",
+          "label": "Ưu tiên tần suất gần đây",
           "numbers": [
             1,
             11,
@@ -100,7 +100,7 @@
         },
         {
           "strategy": "hot_rank",
-          "label": "Recent frequency rank",
+          "label": "Xếp hạng theo tần suất gần đây",
           "numbers": [
             5,
             7,
@@ -113,7 +113,7 @@
         },
         {
           "strategy": "composite",
-          "label": "Composite historical score",
+          "label": "Điểm tổng hợp lịch sử",
           "numbers": [
             8,
             12,
@@ -126,7 +126,7 @@
         },
         {
           "strategy": "coverage",
-          "label": "Coverage-oriented diversification",
+          "label": "Đa dạng hóa độ phủ",
           "numbers": [
             4,
             30,
@@ -285,7 +285,7 @@
         },
         "disclaimer": "Preview nghiên cứu, không phải vé đã khóa. Lồng cầu bốc đều; Lồng cầu Hard dùng năm bộ trọng số lịch sử. Các kỳ quay độc lập."
       },
-      "disclaimer": "Preview nghiên cứu. Các kỳ quay độc lập; lịch sử và đa dạng hóa không chứng minh xác suất trúng cao hơn."
+      "disclaimer": "Bản xem trước phục vụ nghiên cứu. Các kỳ quay độc lập; dữ liệu lịch sử và việc đa dạng hóa không chứng minh xác suất trúng cao hơn."
     },
     "645": {
       "event_type": "prediction_preview_v3",
@@ -357,7 +357,7 @@
       "tickets": [
         {
           "strategy": "random_control",
-          "label": "Random control",
+          "label": "Đối chứng ngẫu nhiên",
           "numbers": [
             6,
             10,
@@ -370,7 +370,7 @@
         },
         {
           "strategy": "recent_weighted",
-          "label": "Recent weighted",
+          "label": "Ưu tiên tần suất gần đây",
           "numbers": [
             20,
             23,
@@ -383,7 +383,7 @@
         },
         {
           "strategy": "hot_rank",
-          "label": "Recent frequency rank",
+          "label": "Xếp hạng theo tần suất gần đây",
           "numbers": [
             7,
             13,
@@ -396,7 +396,7 @@
         },
         {
           "strategy": "composite",
-          "label": "Composite historical score",
+          "label": "Điểm tổng hợp lịch sử",
           "numbers": [
             1,
             9,
@@ -409,7 +409,7 @@
         },
         {
           "strategy": "coverage",
-          "label": "Coverage-oriented diversification",
+          "label": "Đa dạng hóa độ phủ",
           "numbers": [
             4,
             5,
@@ -568,7 +568,7 @@
         },
         "disclaimer": "Preview nghiên cứu, không phải vé đã khóa. Lồng cầu bốc đều; Lồng cầu Hard dùng năm bộ trọng số lịch sử. Các kỳ quay độc lập."
       },
-      "disclaimer": "Preview nghiên cứu. Các kỳ quay độc lập; lịch sử và đa dạng hóa không chứng minh xác suất trúng cao hơn."
+      "disclaimer": "Bản xem trước phục vụ nghiên cứu. Các kỳ quay độc lập; dữ liệu lịch sử và việc đa dạng hóa không chứng minh xác suất trúng cao hơn."
     },
     "535": {
       "event_type": "prediction_preview_v3",
@@ -643,7 +643,7 @@
       "tickets": [
         {
           "strategy": "random_control",
-          "label": "Random control",
+          "label": "Đối chứng ngẫu nhiên",
           "numbers": [
             10,
             14,
@@ -655,7 +655,7 @@
         },
         {
           "strategy": "recent_weighted",
-          "label": "Recent weighted",
+          "label": "Ưu tiên tần suất gần đây",
           "numbers": [
             8,
             11,
@@ -667,7 +667,7 @@
         },
         {
           "strategy": "hot_rank",
-          "label": "Recent frequency rank",
+          "label": "Xếp hạng theo tần suất gần đây",
           "numbers": [
             15,
             25,
@@ -679,7 +679,7 @@
         },
         {
           "strategy": "composite",
-          "label": "Composite historical score",
+          "label": "Điểm tổng hợp lịch sử",
           "numbers": [
             1,
             9,
@@ -691,7 +691,7 @@
         },
         {
           "strategy": "coverage",
-          "label": "Coverage-oriented diversification",
+          "label": "Đa dạng hóa độ phủ",
           "numbers": [
             3,
             4,
@@ -839,7 +839,7 @@
         },
         "disclaimer": "Preview nghiên cứu, không phải vé đã khóa. Lồng cầu bốc đều; Lồng cầu Hard dùng năm bộ trọng số lịch sử. Các kỳ quay độc lập."
       },
-      "disclaimer": "Preview nghiên cứu. Các kỳ quay độc lập; lịch sử và đa dạng hóa không chứng minh xác suất trúng cao hơn."
+      "disclaimer": "Bản xem trước phục vụ nghiên cứu. Các kỳ quay độc lập; dữ liệu lịch sử và việc đa dạng hóa không chứng minh xác suất trúng cao hơn."
     }
   }
 }
