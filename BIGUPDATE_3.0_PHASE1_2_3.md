@@ -47,3 +47,9 @@ The dedicated workflow bigupdate-v3-validation.yml:
 4. Runs a bounded 12-target walk-forward smoke evaluation for all three games.
 
 Full historical evaluation and candidate-pool sensitivity (64/320/640/1000) remain release gates before connecting v3 to the UI or live prediction workflow.
+
+## Phase 3 completed backtest
+
+The full-history walk-forward and pool sensitivity runs have completed successfully. See [Phase 3 backtest results](BIGUPDATE_3.0_PHASE3_BACKTEST_RESULTS.md) and [GitHub Actions run #5](https://github.com/byetvn-ui/Vietlott2/actions/runs/47815754959). The full-history portfolio metric did not establish a main-number advantage over the exact-coverage random control in any of the three games. The nominal Power 6/55 bonus result does not pass the joint Benjamini–Hochberg correction. Pool 640 showed a one-window Power 6/55 lift that did not reproduce at pool 1000 and did not survive correction across the sensitivity family; therefore the compatibility default remains 320.
+
+The v3 evaluator now applies Benjamini–Hochberg to the primary cross-game main-number and bonus/special hypotheses. Full evaluation and candidate-pool sensitivity are manual-dispatch steps; ordinary pushes run the unit, data-contract, preview and bounded smoke checks without rerunning the expensive full-history jobs.
