@@ -133,6 +133,18 @@ def _normal_one_sided_p(values):
     return round(max(0.0, min(1.0, 0.5 * math.erfc(zscore / math.sqrt(2.0)))), 8)
 
 
+def bh_adjust(pvalues):
+    """Benjamini-Hochberg FDR correction over a declared family of hypotheses."""
+    ordered = sorted(pvalues.items(), key=lambda item: item[1])
+    total = len(ordered)
+    adjusted, running = {}, 1.0
+    for rank in range(total, 0, -1):
+        key, pvalue = ordered[rank - 1]
+        running = min(running, pvalue * total / rank)
+        adjusted[key] = min(1.0, running)
+    return adjusted
+
+
 def evaluate_game(game, rows, candidate_count=64, random_reps=120,
                   max_targets=None, seed_namespace="evaluation-v3"):
     if random_reps < 1:
@@ -278,12 +290,35 @@ def build_payload(candidate_count=64, random_reps=120, max_targets=None):
         signatures[game] = digest.hexdigest()
     combined = hashlib.sha256(
         "".join(signatures[game] for game in GAMES).encode("ascii")).hexdigest()
+    # One pre-declared primary family across the three games and available bonus tests.
+    primary_pvalues = {}
+    for game, data in games.items():
+        primary_pvalues[game + ".main.any_ticket_ge2"] = data["paired_comparison"]["any_ticket_ge2_one_sided_p_approx"]
+        if "bonus_evaluation" in data:
+            primary_pvalues[game + ".bonus.any_ticket_bonus_hit"] = data["bonus_evaluation"]["any_ticket_bonus_hit_one_sided_p_approx"]
+    primary_qvalues = bh_adjust(primary_pvalues)
+    for game, data in games.items():
+        main_key = game + ".main.any_ticket_ge2"
+        data["paired_comparison"]["any_ticket_ge2_bh_q_value"] = primary_qvalues[main_key]
+        data["paired_comparison"]["any_ticket_ge2_significant_after_bh_0_05"] = primary_qvalues[main_key] < 0.05
+        bonus_key = game + ".bonus.any_ticket_bonus_hit"
+        if bonus_key in primary_qvalues:
+            data["bonus_evaluation"]["any_ticket_bonus_hit_bh_q_value"] = primary_qvalues[bonus_key]
+            data["bonus_evaluation"]["any_ticket_bonus_hit_significant_after_bh_0_05"] = primary_qvalues[bonus_key] < 0.05
     return {
         "schema_version": 3, "engine_version": 3,
         "source_signature": combined, "source_sha256_by_game": signatures,
         "generated_at": server.now_vn().isoformat(timespec="seconds"),
         "parameters": {"candidate_count": candidate_count, "random_reps": random_reps,
                        "max_targets": max_targets},
+        "multiple_testing": {
+            "method": "Benjamini-Hochberg",
+            "family": sorted(primary_pvalues),
+            "family_size": len(primary_pvalues),
+            "alpha": 0.05,
+            "q_values": primary_qvalues,
+            "interpretation": "Primary one-sided tests across games and bonus outcomes are corrected jointly; approximate p-values remain exploratory."
+        },
         "games": games
     }
 
