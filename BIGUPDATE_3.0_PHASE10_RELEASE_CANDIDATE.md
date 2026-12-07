@@ -139,3 +139,19 @@ The current committed `evaluation_v3.json` is still the earlier family-size-9 sn
 - Main head after restoration: `f11e1997680fa628ab3e55ce263d53eace2bee86`. Its tree has 0 changed paths versus the pre-incident parent `18e660dcfd09b66f5fa77d36d0a5eda7f465cc19`.
 - Pages run for the temporary add commit `47900244064` remains queued; Pages run for the revert commit `47900414190` ended with `startup_failure` before building. The current main tree is restored; no successful Pages deployment for the temporary file is recorded.
 - Publisher #18 remains in progress without log progress; Publisher #27 pending and #28 queued. The corrected family-size-3 snapshot has not yet been published. Final release remains HOLD.
+
+## 10. Current status audit — 2026-12-08 02:24 ICT
+
+- Feature head: \`468c32290d2aabdb3d0e36a19a32b7b91f9f1ece\`.
+- Main head after restoration: \`f11e1997680fa628ab3e55ce263d53eace2bee86\`.
+- Current comparison: **132 commits ahead / 7 behind**, 41 changed paths, **0 deleted paths**.
+- Rechecked the nine production data/history files against \`main\`; all nine blob SHAs are identical: \`535.ods\`, \`645.ods\`, \`655.ods\`, \`data.js\`, \`analytics.json\`, \`evaluation.json\`, \`predictions_log.jsonl\`, \`sync_audit.jsonl\`, and \`winners.json\`. No further source-data copy is needed.
+- Current \`evaluation_v3.json\` SHA: \`b5c3c96262ad8b784aba676de661b2154bc25968\`; generated \`2026-12-08T02:13:22+07:00\`. It is still the old nine-hypothesis snapshot and has no \`two_sided_p_approx\`; this is the remaining stale generated artifact.
+- The current engine code now emits only the fair Hard-versus-uniform-Lồng-cầu contrast, with two-sided p-values and BH correction across exactly three game-level hypotheses. V3-versus-legacy hit rates remain descriptive because the portfolio coverage/overlap policies differ.
+- V3 Lab now suppresses the legacy inferential panel until the final three-hypothesis/two-sided-p/q snapshot is available; both legacy five-ticket previews remain available. Playwright has the same readiness contract.
+- Latest completed green checks on the preceding schema: Validation #55 passed 71 tests; E2E #12 passed 7/7 Chromium and 7/7 WebKit. They are not evidence that the final two-sided snapshot has passed browser testing.
+- Snapshot Publisher #26 succeeded but wrote the prior nine-hypothesis snapshot. The isolated final publisher run **#47900706101** is queued without a job allocation; older publisher #47900088015 is also queued and #47899397753 is pending. No completed final family-size-3 publisher run is recorded.
+- The latest attempt to run the browser suite on the final UI returned \`startup_failure\` before a job was created (#47900136810); validation startup also failed before job creation (#47899960026). These are runner startup conditions, not failed assertions.
+- The nine data/history blobs remain identical to \`main\`. No merge, rebase onto \`main\`, production updater execution, or Pages deployment has occurred.
+
+**Current disposition:** Feature implementation is Release-Candidate ready; source-data reconciliation is pass; the final generated two-sided legacy snapshot and post-snapshot Chromium/WebKit E2E are still open. **Production release remains HOLD.**
