@@ -59,7 +59,7 @@ class WorkflowGuardTests(unittest.TestCase):
         workflow = self.workflow
         strict_gate = "if: steps.sync.outcome == 'success' && steps.validate_data.outcome == 'success'"
         self.assertGreaterEqual(workflow.count(strict_gate), 2)
-        prediction_block = workflow.split("- name: Prediction Engine", 1)[1].split("\\n      - name:", 1)[0]
+        prediction_block = workflow.split("- name: Prediction Engine", 1)[1].split("\n      - name:", 1)[0]
         self.assertIn(strict_gate, prediction_block)
         self.assertNotIn("steps.analytics.outcome == 'success'", prediction_block)
         self.assertNotIn("steps.evaluation.outcome == 'success'", prediction_block)
