@@ -50,6 +50,8 @@ class UIStructureTests(unittest.TestCase):
         v3_lab = (ROOT / "v3_lab.js").read_text(encoding="utf-8")
         self.assertIn("analytics_v3.json", v3_lab)
         self.assertIn("evaluation_v3.json", v3_lab)
+        self.assertIn("predictions_v3_preview.json", v3_lab)
+        self.assertIn("labV3Prediction", html)
         self.assertIn("any_ticket_ge2_bh_q_value", v3_lab)
         sw = (ROOT / "sw.js").read_text(encoding="utf-8")
         self.assertIn('const C = "vietlott-v8"', sw)
