@@ -13,6 +13,7 @@ on:
       - "645.ods"
       - "535.ods"
       - "data.js"
+      - ".github/workflows/publish-v3-snapshots.yml"
 
 permissions:
   contents: write
