@@ -211,7 +211,7 @@
         ? renderPrediction(results[2].value, game)
         : "Chưa có predictions_v3_preview.json. Đây chỉ là bản xem trước, không phải vé đã khóa.";
     }
-    status.textContent = "Game " + game + " · " + new Date().toLocaleString("vi-VN");
+    status.textContent = "Trò chơi " + game + " · " + new Date().toLocaleString("vi-VN");
   }
   document.addEventListener("toggle", event => {
     if (event.target?.id === "labV3" && event.target.open) refresh();
