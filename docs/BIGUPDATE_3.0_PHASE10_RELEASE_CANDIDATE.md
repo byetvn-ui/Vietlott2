@@ -178,5 +178,18 @@ The release candidate is therefore **not yet approved for production**. Close th
 - Full validation: **72/72 unit tests passed**, JavaScript syntax passed, and Analytics v3, Prediction v3 and bounded Evaluation v3 smoke validation passed: [Validation run](https://github.com/byetvn-ui/Vietlott2/actions/runs/47910270896).
 - Browser gate: **7/7 Chromium and 7/7 WebKit passed**, with successful artifact uploads: [Browser E2E run](https://github.com/byetvn-ui/Vietlott2/actions/runs/47910270878).
 - The current published `evaluation_v3.json` has family size **3** and two-sided Hard-versus-uniform-Lồng-cầu p-values with BH q-values for all three games. It was generated at `2026-12-08T03:03:55+07:00`. These are retrospective comparisons, not evidence that lottery outcomes are predictable.
-- Full-history walk-forward at candidate pool 320 and sensitivity at pools 64/320/640/1000 remain unexecuted. The validation workflow gates those two jobs behind manual `workflow_dispatch`; ordinary push validation intentionally runs only the bounded smoke test. The available GitHub connection can inspect runs and rerun failed jobs, but cannot dispatch a new workflow run. Do not mark those checks PASS until an authorized manual dispatch completes.
+- Full-history walk-forward **has completed** in Snapshot Publisher #31 using candidate pool 320, 120 coverage-matched random portfolios per target and 60 legacy Monte Carlo repetitions. It evaluated 993 targets for 535, 1,538 for 645 and 1,373 for 655. The separate candidate-pool sensitivity sweep at pools 64/320/640/1000 remains unexecuted; the validation workflow gates that sweep behind manual `workflow_dispatch`. The available GitHub connection can inspect runs and rerun failed jobs, but cannot dispatch a new workflow run. Do not mark sensitivity PASS until an authorized manual dispatch completes.
 - The latest E2E and validation runs tested the code/test commit immediately before this documentation-only commit. The current in-progress work now adds Vietnamese labels and assertions, which will require a fresh CI run.
+
+
+### Methodology result note — current family-size-3 snapshot
+
+The published legacy comparison is a paired, two-sided comparison of the five-ticket Hard method against uniform Lồng cầu for the event “at least one ticket hits two or more main numbers”, with Benjamini–Hochberg correction across the three games:
+
+| Game | Hard − Lồng cầu rate difference | Two-sided p | BH q | Interpretation |
+|---|---:|---:|---:|---|
+| 535 | Not material to release gate | 0.5919 | 0.6835 | No statistically significant difference |
+| 645 | −0.7792 percentage points | 0.00719 | 0.02157 | Hard is lower in this historical comparison after BH correction |
+| 655 | Not material to release gate | 0.6835 | 0.6835 | No statistically significant difference |
+
+This is retrospective evidence for the specified metric and protocol only. It does not imply future outcomes are predictable or that either method changes the mathematical probability of a draw. The 645 result is a reason not to claim Hard outperforms uniform Lồng cầu.
