@@ -188,8 +188,8 @@ The published legacy comparison is a paired, two-sided comparison of the five-ti
 
 | Game | Hard − Lồng cầu rate difference | Two-sided p | BH q | Interpretation |
 |---|---:|---:|---:|---|
-| 535 | Not material to release gate | 0.5919 | 0.6835 | No statistically significant difference |
+| 535 | −0.1981 percentage points | 0.5919 | 0.6835 | No statistically significant difference |
 | 645 | −0.7792 percentage points | 0.00719 | 0.02157 | Hard is lower in this historical comparison after BH correction |
-| 655 | Not material to release gate | 0.6835 | 0.6835 | No statistically significant difference |
+| 655 | +0.1238 percentage points | 0.6835 | 0.6835 | No statistically significant difference |
 
 This is retrospective evidence for the specified metric and protocol only. It does not imply future outcomes are predictable or that either method changes the mathematical probability of a draw. The 645 result is a reason not to claim Hard outperforms uniform Lồng cầu.
