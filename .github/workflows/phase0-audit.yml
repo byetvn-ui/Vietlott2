@@ -11,7 +11,7 @@ on:
       - "535.ods"
       - "data.js"
       - "server.py"
-      - "tests/**"
+      - "tests/test_data_integrity.py"
   workflow_dispatch:
 
 permissions:
