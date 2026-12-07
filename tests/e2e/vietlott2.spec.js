@@ -52,7 +52,7 @@ test("v3 Lab loads analytics, evaluation and five previews for every game", asyn
     if (game !== "655") await page.locator(`#gp button[data-g="${game}"]`).click();
     await expect(page.locator("#labV3Status")).toContainText(`Game ${game}`);
     await expect(page.locator("#labV3Analytics")).toContainText("Nguồn:");
-    await expect(page.locator("#labV3Evaluation")).toContainText("Walk-forward");
+    await expect(page.locator("#labV3Evaluation")).toContainText("Kiểm định cuốn chiếu");
     await expect(page.locator("#labV3Prediction .v3-ticket")).toHaveCount(5);
     await expect(page.locator("#labV3Prediction .legacy-method--cage .legacy-ticket")).toHaveCount(5);
     await expect(page.locator("#labV3Prediction .legacy-method--hard .legacy-ticket")).toHaveCount(5);
@@ -88,7 +88,7 @@ test("legacy Lồng cầu and Hard backtest displays after snapshot publication"
   await page.locator('.tab[data-t="lab"]').click();
   await page.locator("#labV3 > summary").click();
   await expect(page.locator("#labV3LegacyEvaluation")).toContainText("Hard − Lồng cầu");
-  await expect(page.locator("#labV3LegacyEvaluation")).toContainText("V3 được kiểm định bằng random ghép đúng độ phủ");
+  await expect(page.locator("#labV3LegacyEvaluation")).toContainText("V3 được kiểm định bằng đối chứng ngẫu nhiên ghép đúng độ phủ");
   await expect(page.locator("#labV3LegacyEvaluation")).toContainText("p hai phía=");
   await expect(page.locator("#labV3LegacyEvaluation")).toContainText("BH q=");
   await expect(page.locator("#labV3LegacyEvaluation")).toContainText("Q-value");
