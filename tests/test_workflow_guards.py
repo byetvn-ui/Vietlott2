@@ -52,6 +52,15 @@ class WorkflowGuardTests(unittest.TestCase):
         )
         self.assertLess(validator_index, save_index)
 
+    def test_v3_snapshot_publish_is_branch_only_and_allowlisted(self):
+        workflow = (ROOT / ".github" / "workflows" / "publish-v3-snapshots.yml").read_text(encoding="utf-8")
+        self.assertIn("branches: [bigupdate-3.0]", workflow)
+        self.assertIn("contents: write", workflow)
+        self.assertIn("git add -- analytics_v3.json evaluation_v3.json predictions_v3_preview.json", workflow)
+        self.assertIn("git push origin HEAD:bigupdate-3.0", workflow)
+        self.assertNotIn("git push origin HEAD:main", workflow)
+        self.assertNotIn("git add -A", workflow)
+
     def test_five_existing_continue_on_error_directives_are_preserved(self):
         # The current workflow has five: sync, optional AI, analytics, evaluation,
         # and prediction. Do not add one to the validator or alter this contract.
