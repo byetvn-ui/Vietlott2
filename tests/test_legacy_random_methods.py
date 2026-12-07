@@ -149,7 +149,7 @@ class LegacyLottoTests(unittest.TestCase):
                 "645", rows, random_reps=3, max_targets=4, legacy_window=20)
         self.assertEqual(hard_weight_builder.call_count, 4)
         self.assertEqual(result["draws_evaluated"], 4)
-        self.assertEqual(seen_training_lengths, [74] * 12)
+        self.assertEqual(seen_training_lengths, [74] * 3 + [73] * 3 + [72] * 3 + [71] * 3)
         self.assertFalse(result["protocol"]["distinct_default"])
         self.assertEqual(result["lottery_cage"]["ticket_count"], 5)
         self.assertEqual(result["lottery_cage_hard"]["ticket_count"], 5)
