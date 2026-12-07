@@ -77,7 +77,7 @@ jobs:
           assert set(evaluation["games"]) == expected
           assert set(predictions["games"]) == expected
           assert len(evaluation["multiple_testing"]["family"]) == 5
-          assert evaluation["legacy_multiple_testing"]["family_size"] == 3
+          assert evaluation["legacy_multiple_testing"]["family_size"] == 9
           for game in expected:
               assert len(predictions["games"][game]["tickets"]) == 5
               legacy_preview = predictions["games"][game]["legacy_methods"]

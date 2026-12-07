@@ -82,7 +82,7 @@ jobs:
           assert data["schema_version"] == 3
           assert set(data["games"]) == {"655", "645", "535"}
           assert all(value["draws_evaluated"] == 12 for value in data["games"].values())
-          assert data["legacy_multiple_testing"]["family_size"] == 3
+          assert data["legacy_multiple_testing"]["family_size"] == 9
           assert all(value["legacy_method_comparison"]["lottery_cage"]["ticket_count"] == 5
                      and value["legacy_method_comparison"]["lottery_cage_hard"]["ticket_count"] == 5
                      for value in data["games"].values())
