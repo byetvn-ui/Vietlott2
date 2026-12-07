@@ -212,3 +212,28 @@ This is retrospective evidence for the specified metric and protocol only. It do
 - Independently compared blob SHAs for all nine production history/data files between `main` and `bigupdate-3.0`: `535.ods`, `645.ods`, `655.ods`, `data.js`, `analytics.json`, `evaluation.json`, `predictions_log.jsonl`, `sync_audit.jsonl` and `winners.json`. **All nine are byte-identical.** The feature branch has not modified production source history.
 - `main` remains at `f11e1997680fa628ab3e55ce263d53eace2bee86`; no merge or Pages deployment was performed.
 - Added a browser regression asserting that all five Vietnamese strategy labels are rendered from the published preview JSON. The fresh Chromium/WebKit run is [Phase 8 #47912469002](https://github.com/byetvn-ui/Vietlott2/actions/runs/47912469002) and is pending at this documentation update.
+
+### Final verification update — 8 December 2026
+
+This section supersedes the earlier candidate-pool pending statements and refreshes the release-gate disposition.
+
+- **Browser E2E #47912469002: PASS.** Chromium and WebKit both completed successfully against the current UI/test inputs. The current feature branch has identical blob SHAs for `index.html`, `v3_lab.js`, `tests/e2e/vietlott2.spec.js`, `.github/workflows/phase8-browser-e2e.yml`, `analytics_v3.json`, `evaluation_v3.json` and `predictions_v3_preview.json` compared with the tested commit.
+- **V3 validation + candidate-pool sensitivity #47915128075: PASS.** Full legacy/v3 unittest suite, JavaScript syntax, analytics schema, prediction previews and bounded walk-forward smoke test passed. The sensitivity step evaluated 200 newest target draws for each of 535/645/655 at candidate pools 64, 320, 640 and 1000, with 40 coverage-matched random portfolios per target. All four outputs reported exact unique-number-coverage matching (1.0).
+- **Full-history evaluation:** the production candidate pool 320, 120 coverage-matched random repetitions and 60 legacy repetitions completed successfully in the earlier Snapshot Publisher #47911789013 run.
+- **Source-history parity:** the SHA-256 source signatures and per-game source hashes in all four sensitivity outputs are identical. Production source files `535.ods`, `645.ods`, `655.ods`, `data.js`, plus production snapshots/logs `analytics.json`, `evaluation.json`, `predictions_log.jsonl`, `sync_audit.jsonl`, `winners.json` and `.notify_state.json` were checked against `main`; all listed files are byte-identical between branches.
+- The sensitivity workflow gate was temporarily opened for a push on this feature branch only, run #47915128075 completed successfully, and the condition was then restored to manual-only. The production updater workflow was not changed.
+
+#### Candidate-pool sensitivity — main hit metric
+
+Metric: production five-ticket portfolio minus its coverage-matched random portfolio for “at least one ticket has two or more main-number hits”. Positive values favour the production portfolio for this retrospective metric; negative values favour the matched random baseline.
+
+| Candidate pool | 535 difference | 535 BH q | 645 difference | 645 BH q | 655 difference | 655 BH q |
+|---:|---:|---:|---:|---:|---:|---:|
+| 64 | +0.238 pp | 0.8813 | −1.788 pp | 0.8813 | −0.300 pp | 0.8813 |
+| 320 | −1.913 pp | 0.9372 | +0.063 pp | 0.9372 | −3.150 pp | 0.9372 |
+| 640 | −5.300 pp | 0.9443 | +0.438 pp | 0.9116 | +7.400 pp | 0.0812 |
+| 1000 | +3.650 pp | 0.7063 | −0.500 pp | 0.9431 | −1.100 pp | 0.9431 |
+
+No game/pool comparison is significant after Benjamini-Hochberg correction at 0.05. Pool 640 produces a nominal one-sided p≈0.016 for 655, but its adjusted q≈0.081 does not cross the threshold. The direction and magnitude also vary across pools, so this sweep does not establish a stable predictive advantage. It is a robustness check, not a way to increase the mathematical odds of a lottery draw.
+
+**Current release-gate status:** full-history evaluation PASS; candidate-pool sensitivity PASS; Chromium PASS; WebKit PASS; data parity PASS; full test suite PASS. Remaining action is production promotion via PR/merge and confirmation of the GitHub Pages deployment. No merge has been performed in this update.
