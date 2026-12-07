@@ -69,3 +69,17 @@ The final diagnostic step uses always() and checks branch guard, sync, validatio
 ## Remaining release gate
 
 After a separately approved merge to main, verify one normal scheduled run and one controlled failure-path run using non-production fixtures. Do not dispatch the production updater from bigupdate-3.0; the branch guard is intentionally designed to reject it. Retain the existing v2 production engines until a separately reviewed and statistically justified v3 activation is approved.
+
+## Post-validation incident review (2026-12-07)
+
+Several failure notifications were generated during iterative Phase 6 edits. They were not evidence of a live production sync failure; they were CI failures on the feature branch:
+
+1. An early v3 evaluation test expected the obsolete field within_tolerance_match_rate; the engine output used the current coverage-matched random control structure. The failing assertion was corrected and subsequent v3 validation runs passed.
+2. The new shell/Python allowlist parity test initially had a parser mismatch, then an indentation error in the test file. The test was corrected. The latest validation run reports 50 tests and OK.
+3. The snapshot publisher hit a non-fast-forward rejection because overlapping workflow runs attempted to push to the same feature branch. No force push was used. The publisher now serializes runs (cancel-in-progress: false) and retries via fetch/rebase, failing closed on conflicts.
+4. The Phase 0 audit previously ran on every tests/** edit, including workflow-only regression tests. Its trigger is now narrowed to tests/test_data_integrity.py plus actual ODS/data/source audit inputs.
+
+Latest verification after these fixes:
+- v3 validation Run #29: https://github.com/byetvn-ui/Vietlott2/actions/runs/47821184022 — success, 50 tests passed.
+- Phase 0 audit Run #19: https://github.com/byetvn-ui/Vietlott2/actions/runs/47821175860 — success.
+- The historical failed-run emails cannot be recalled by a later successful run. They refer to the failed attempts listed above.
