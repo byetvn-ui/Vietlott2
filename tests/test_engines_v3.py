@@ -94,6 +94,19 @@ class PredictionV3Tests(unittest.TestCase):
 
 
 class EvaluationV3Tests(unittest.TestCase):
+    def test_random_portfolio_matches_exact_coverage_and_overlap_cap(self):
+        import random
+        for game in ("655", "645", "535"):
+            cfg = server.GAMES[game]
+            target_coverage = 24 if cfg["main"] == 6 else 20
+            portfolio = evaluation_engine_v3.coverage_matched_random_portfolio(
+                game, random.Random(20261207), target_coverage, 5)
+            self.assertEqual(len(set(n for ticket in portfolio for n in ticket)), target_coverage)
+            cap = max(1, cfg["main"] - 3)
+            for i in range(5):
+                for j in range(i):
+                    self.assertLessEqual(len(set(portfolio[i]).intersection(portfolio[j])), cap)
+
     def test_walk_forward_and_coverage_matched_random_baseline(self):
         for game in ("655", "645", "535"):
             result = evaluation_engine_v3.evaluate_game(
@@ -103,9 +116,12 @@ class EvaluationV3Tests(unittest.TestCase):
             self.assertEqual(result["production_portfolio"]["ticket_count"], 5)
             baseline = result["coverage_matched_random_control"]
             self.assertEqual(baseline["simulations_per_target"], 8)
-            self.assertGreaterEqual(baseline["within_tolerance_match_rate"], 0)
-            self.assertLessEqual(baseline["within_tolerance_match_rate"], 1)
+            self.assertEqual(baseline["coverage_match_rate"], 1.0)
+            self.assertTrue(baseline["exact_unique_number_coverage"])
             self.assertEqual(len(result["paired_comparison"]["any_ticket_ge2_rate_diff_ci95_normal"]), 2)
+            if server.GAMES[game]["bonus"]:
+                self.assertIn("bonus_evaluation", result)
+                self.assertIn("matched_random_any_ticket_bonus_hit_rate", result["bonus_evaluation"])
 
     def test_target_is_excluded_from_training_history(self):
         rows = fake_rows("645", 75)
