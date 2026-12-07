@@ -579,7 +579,11 @@ def build_payload(candidate_count=64, random_reps=120, max_targets=None,
         signatures[game] = digest.hexdigest()
     combined = hashlib.sha256(
         "".join(signatures[game] for game in GAMES).encode("ascii")).hexdigest()
-    # One pre-declared primary family across the three games and available bonus tests.
+    # V3's primary family includes the game-level V3-versus-matched-random tests
+    # and its available bonus tests. Keep legacy inference separate: Hard versus
+    # uniform Lồng cầu is the only directly comparable legacy contrast because
+    # both portfolios use five lines and the same distinct=False policy.
+    # Use two-sided p-values and exactly one legacy hypothesis per game.
     primary_pvalues = {}
     legacy_primary_pvalues = {}
     for game, data in games.items():
