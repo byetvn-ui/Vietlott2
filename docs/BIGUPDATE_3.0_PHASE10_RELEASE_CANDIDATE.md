@@ -237,3 +237,11 @@ Metric: production five-ticket portfolio minus its coverage-matched random portf
 No game/pool comparison is significant after Benjamini-Hochberg correction at 0.05. Pool 640 produces a nominal one-sided p≈0.016 for 655, but its adjusted q≈0.081 does not cross the threshold. The direction and magnitude also vary across pools, so this sweep does not establish a stable predictive advantage. It is a robustness check, not a way to increase the mathematical odds of a lottery draw.
 
 **Current release-gate status:** full-history evaluation PASS; candidate-pool sensitivity PASS; Chromium PASS; WebKit PASS; data parity PASS; full test suite PASS. Remaining action is production promotion via PR/merge and confirmation of the GitHub Pages deployment. No merge has been performed in this update.
+
+### Production promotion completed — 8 December 2026
+
+- PR [#1](https://github.com/byetvn-ui/Vietlott2/pull/1) was merged into `main` using merge commit `3873847c6816ef1b4f19ba23848ac10ba252e9c2`.
+- GitHub Pages build and deployment run [#47915810681](https://github.com/byetvn-ui/Vietlott2/actions/runs/47915810681) completed with **success**. The deploy action reported success for the exact merge commit and environment URL `https://byetvn-ui.github.io/Vietlott2/`.
+- Final gates: Chromium PASS; WebKit PASS; full unittest and integrity/engine validation PASS; full-history walk-forward PASS; candidate-pool sensitivity PASS for 64/320/640/1000.
+- Production history/data blob SHAs were rechecked on `main` after deployment and match the previously reconciled values. No draw history, locked prediction log, sync audit or winner data was overwritten by the feature merge.
+- The earlier HOLD disposition and pending-promotion language in this historical RC report are superseded by this production-promotion record.
