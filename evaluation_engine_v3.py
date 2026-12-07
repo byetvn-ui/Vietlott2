@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Evaluation Engine v3: strict walk-forward with coverage-matched random portfolios."""
+"""Evaluation Engine v3: strict walk-forward with exact-coverage random portfolios."""
 import argparse
 import hashlib
 import json
@@ -16,6 +16,7 @@ MIN_TRAIN = 60
 
 
 def random_portfolio(game, rng, ticket_count=5):
+    """Unconditioned random portfolio under the same pairwise overlap cap."""
     cfg = server.GAMES[game]
     maximum, main_count = cfg["maxn"], cfg["main"]
     cap = max(1, main_count - 3) if main_count >= 5 else main_count - 1
@@ -24,9 +25,8 @@ def random_portfolio(game, rng, ticket_count=5):
         chosen = None
         for _attempt in range(300):
             candidate = tuple(sorted(rng.sample(range(1, maximum + 1), main_count)))
-            if candidate in selected:
-                continue
-            if all(len(set(candidate).intersection(old)) <= cap for old in selected):
+            if candidate not in selected and all(
+                    len(set(candidate).intersection(old)) <= cap for old in selected):
                 chosen = candidate
                 break
         if chosen is None:
@@ -39,6 +39,51 @@ def random_portfolio(game, rng, ticket_count=5):
     return selected
 
 
+def coverage_matched_random_portfolio(game, rng, target_coverage, ticket_count=5):
+    """Build a randomized portfolio with exact union size and the production overlap cap."""
+    cfg = server.GAMES[game]
+    maximum, main_count = cfg["maxn"], cfg["main"]
+    cap = max(1, main_count - 3) if main_count >= 5 else main_count - 1
+    if not main_count <= target_coverage <= min(maximum, main_count * ticket_count):
+        raise ValueError("Target coverage is outside the feasible bounds")
+    for _restart in range(100):
+        universe = set(rng.sample(range(1, maximum + 1), target_coverage))
+        used, selected = set(), []
+        failed = False
+        for _ticket_index in range(ticket_count):
+            new_pool = sorted(universe - used)
+            new_count = min(main_count, len(new_pool))
+            new_numbers = rng.sample(new_pool, new_count)
+            reuse_count = main_count - new_count
+            reused = None
+            if reuse_count == 0:
+                reused = []
+            elif len(used) >= reuse_count:
+                old_pool = sorted(used)
+                for _attempt in range(1000):
+                    candidate_reuse = rng.sample(old_pool, reuse_count)
+                    candidate = set(new_numbers + candidate_reuse)
+                    if all(len(candidate.intersection(old)) <= cap for old in selected):
+                        reused = candidate_reuse
+                        break
+            if reused is None:
+                failed = True
+                break
+            ticket = tuple(sorted(new_numbers + reused))
+            if len(ticket) != main_count or len(set(ticket)) != main_count:
+                failed = True
+                break
+            selected.append(ticket)
+            used.update(ticket)
+        if not failed and len(used) == target_coverage:
+            if any(len(set(selected[i]).intersection(selected[j])) > cap
+                   for i in range(ticket_count) for j in range(i)):
+                continue
+            return selected
+    raise RuntimeError("Could not construct exact-coverage random portfolio for %s (coverage=%d)"
+                       % (game, target_coverage))
+
+
 def _portfolio_metrics(portfolio, actual):
     hits = [len(set(ticket).intersection(actual)) for ticket in portfolio]
     return {
@@ -47,6 +92,24 @@ def _portfolio_metrics(portfolio, actual):
         "mean_hits_per_ticket": statistics.mean(hits),
         "best_ticket_hits": max(hits)
     }
+
+
+def _bonus_values(game, portfolio, rng):
+    cfg = server.GAMES[game]
+    if not cfg["bonus"]:
+        return []
+    bmax = cfg.get("bmax", cfg["maxn"])
+    values = []
+    for ticket in portfolio:
+        eligible = [number for number in range(1, bmax + 1)
+                    if game != "655" or number not in ticket]
+        values.append(rng.choice(eligible))
+    return values
+
+
+def _bonus_metrics(values, actual_bonus):
+    hits = sum(value == actual_bonus for value in values)
+    return {"any_ticket_bonus_hit": int(hits > 0), "bonus_hit_count": hits}
 
 
 def _normal_ci(values):
@@ -71,15 +134,17 @@ def _normal_one_sided_p(values):
 
 
 def evaluate_game(game, rows, candidate_count=64, random_reps=120,
-                  max_targets=None, match_tolerance=1, seed_namespace="evaluation-v3"):
-    if random_reps < 1 or match_tolerance < 0:
-        raise ValueError("random_reps must be positive and match_tolerance nonnegative")
+                  max_targets=None, seed_namespace="evaluation-v3"):
+    if random_reps < 1:
+        raise ValueError("random_reps must be positive")
+    cfg = server.GAMES[game]
     target_count = max(0, len(rows) - MIN_TRAIN)
     if max_targets is not None:
         target_count = min(target_count, max_targets)
     production, random_matched = [], []
     paired_any_diff, paired_best_diff = [], []
-    match_exact = match_within = total_distance = 0
+    production_bonus, random_bonus = [], []
+    paired_bonus_any_diff = []
 
     # For target index t, only strictly older rows[t+1:] are passed to the predictor.
     for target_index in range(target_count):
@@ -93,34 +158,37 @@ def evaluate_game(game, rows, candidate_count=64, random_reps=120,
         prod = _portfolio_metrics(portfolio, actual)
         production.append(prod)
 
-        target_coverage = diversity["unique_main_numbers_covered"]
         rng = random.Random(stable_seed("coverage-matched-random-v3", game, target_key))
-        sampled = []
-        budget = max(random_reps * 12, 120)
-        for _ in range(budget):
-            random_set = random_portfolio(game, rng, 5)
-            coverage = len(set(number for ticket in random_set for number in ticket))
+        target_coverage = diversity["unique_main_numbers_covered"]
+        per_target_random, per_target_bonus = [], []
+        for _ in range(random_reps):
+            random_set = coverage_matched_random_portfolio(
+                game, rng, target_coverage, ticket_count=5)
             metrics = _portfolio_metrics(random_set, actual)
-            metrics["coverage"] = coverage
-            metrics["coverage_distance"] = abs(coverage - target_coverage)
-            sampled.append(metrics)
-        within = [item for item in sampled if item["coverage_distance"] <= match_tolerance]
-        if len(within) >= random_reps:
-            chosen = within[:random_reps]
-        else:
-            chosen = sorted(sampled, key=lambda item: (
-                item["coverage_distance"], item["coverage"]))[:random_reps]
-        match_exact += sum(item["coverage_distance"] == 0 for item in chosen)
-        match_within += sum(item["coverage_distance"] <= match_tolerance for item in chosen)
-        total_distance += sum(item["coverage_distance"] for item in chosen)
+            per_target_random.append(metrics)
+            if cfg["bonus"]:
+                bonus_values = _bonus_values(game, random_set, rng)
+                per_target_bonus.append(_bonus_metrics(bonus_values, target.get("b")))
         random_avg = {
-            key: statistics.mean(item[key] for item in chosen)
+            key: statistics.mean(item[key] for item in per_target_random)
             for key in ("any_ticket_ge2", "ge2_ticket_count",
                         "mean_hits_per_ticket", "best_ticket_hits")
         }
         random_matched.append(random_avg)
         paired_any_diff.append(prod["any_ticket_ge2"] - random_avg["any_ticket_ge2"])
         paired_best_diff.append(prod["best_ticket_hits"] - random_avg["best_ticket_hits"])
+
+        if cfg["bonus"]:
+            prod_bonus = _bonus_metrics(
+                [ticket.get("bonus") for ticket in tickets], target.get("b"))
+            random_bonus_avg = {
+                key: statistics.mean(item[key] for item in per_target_bonus)
+                for key in ("any_ticket_bonus_hit", "bonus_hit_count")
+            }
+            production_bonus.append(prod_bonus)
+            random_bonus.append(random_bonus_avg)
+            paired_bonus_any_diff.append(
+                prod_bonus["any_ticket_bonus_hit"] - random_bonus_avg["any_ticket_bonus_hit"])
 
     n = len(production)
     if not n:
@@ -139,9 +207,8 @@ def evaluate_game(game, rows, candidate_count=64, random_reps=120,
             "production_any_ticket_ge2_rate": aggregate(prod_part, "any_ticket_ge2"),
             "matched_random_any_ticket_ge2_rate": aggregate(rand_part, "any_ticket_ge2")
         })
-    total_simulations = n * random_reps
-    return {
-        "name": server.GAMES[game]["name"], "draws_evaluated": n,
+    result = {
+        "name": cfg["name"], "draws_evaluated": n,
         "minimum_training_draws": MIN_TRAIN,
         "candidate_pool_per_strategy": candidate_count,
         "production_portfolio": {
@@ -155,10 +222,9 @@ def evaluate_game(game, rows, candidate_count=64, random_reps=120,
             "simulations_per_target": random_reps,
             "ticket_count_per_portfolio": 5,
             "same_pairwise_overlap_cap": True,
-            "target_coverage_tolerance": match_tolerance,
-            "exact_coverage_match_rate": round(match_exact / total_simulations, 6),
-            "within_tolerance_match_rate": round(match_within / total_simulations, 6),
-            "mean_absolute_coverage_difference": round(total_distance / total_simulations, 6),
+            "exact_unique_number_coverage": True,
+            "coverage_match_rate": 1.0,
+            "unique_number_coverage": "exactly matched to production portfolio on each target draw",
             "any_ticket_ge2_rate": aggregate(random_matched, "any_ticket_ge2"),
             "mean_ge2_ticket_count": aggregate(random_matched, "ge2_ticket_count"),
             "mean_hits_per_ticket": aggregate(random_matched, "mean_hits_per_ticket"),
@@ -175,20 +241,37 @@ def evaluate_game(game, rows, candidate_count=64, random_reps=120,
         "segments": segments,
         "methodology": {
             "walk_forward": "Target at index t sees rows[t+1:] only.",
-            "random_baseline": "Uniform random five-ticket portfolios obey the same pairwise overlap cap; closest unique-number coverage to production is selected.",
-            "matching": "Sample budget is max(12x requested, 120). If too few portfolios are within tolerance, closest available portfolios are used; match rates and mean coverage distance are reported.",
+            "random_baseline": "Randomized constrained five-ticket portfolios use the same pairwise overlap cap and exactly the same unique-main-number coverage as the v3 production portfolio for each target.",
+            "sampling": "The random baseline is randomized under explicit constraints; it is not claimed to be a uniform sample over every feasible portfolio arrangement.",
             "uncertainty": "Normal-approximation CI and one-sided p-values on per-target paired differences; exploratory, not confirmatory.",
             "limits": "Historical backtests do not establish future predictive advantage."
         }
     }
+    if cfg["bonus"]:
+        result["bonus_evaluation"] = {
+            "production_any_ticket_bonus_hit_rate": aggregate(
+                production_bonus, "any_ticket_bonus_hit"),
+            "production_mean_bonus_hits_per_draw": aggregate(
+                production_bonus, "bonus_hit_count"),
+            "matched_random_any_ticket_bonus_hit_rate": aggregate(
+                random_bonus, "any_ticket_bonus_hit"),
+            "matched_random_mean_bonus_hits_per_draw": aggregate(
+                random_bonus, "bonus_hit_count"),
+            "any_ticket_bonus_hit_rate_diff": round(statistics.mean(paired_bonus_any_diff), 6),
+            "any_ticket_bonus_hit_rate_diff_ci95_normal": _normal_ci(paired_bonus_any_diff),
+            "any_ticket_bonus_hit_one_sided_p_approx": _normal_one_sided_p(
+                paired_bonus_any_diff),
+            "bonus_rule": "655 random bonus excludes its six main numbers; 535 special number may overlap main numbers."
+        }
+    return result
 
 
-def build_payload(candidate_count=64, random_reps=120, max_targets=None, match_tolerance=1):
+def build_payload(candidate_count=64, random_reps=120, max_targets=None):
     games, signatures = {}, {}
     for game in GAMES:
         rows = server.read_ods(game)
         games[game] = evaluate_game(
-            game, rows, candidate_count, random_reps, max_targets, match_tolerance)
+            game, rows, candidate_count, random_reps, max_targets)
         digest = hashlib.sha256()
         with open(server.ods_path(game), "rb") as handle:
             digest.update(handle.read())
@@ -200,7 +283,7 @@ def build_payload(candidate_count=64, random_reps=120, max_targets=None, match_t
         "source_signature": combined, "source_sha256_by_game": signatures,
         "generated_at": server.now_vn().isoformat(timespec="seconds"),
         "parameters": {"candidate_count": candidate_count, "random_reps": random_reps,
-                       "max_targets": max_targets, "coverage_match_tolerance": match_tolerance},
+                       "max_targets": max_targets},
         "games": games
     }
 
@@ -212,14 +295,12 @@ def main():
     parser.add_argument("--candidate-count", type=int, default=64)
     parser.add_argument("--random-reps", type=int, default=120)
     parser.add_argument("--max-targets", type=int)
-    parser.add_argument("--match-tolerance", type=int, default=1)
     args = parser.parse_args()
     if args.candidate_count < 32 or args.random_reps < 1:
         parser.error("candidate-count must be >=32 and random-reps must be positive")
     if args.max_targets is not None and args.max_targets < 1:
         parser.error("max-targets must be positive")
-    payload = build_payload(args.candidate_count, args.random_reps,
-                            args.max_targets, args.match_tolerance)
+    payload = build_payload(args.candidate_count, args.random_reps, args.max_targets)
     target = os.path.abspath(args.output)
     if os.path.basename(target) == "evaluation.json":
         raise SystemExit("Refusing to overwrite protected v2 evaluation.json")
@@ -233,7 +314,9 @@ def main():
         "draws": data["draws_evaluated"],
         "production_any_ge2": data["production_portfolio"]["any_ticket_ge2_rate"],
         "matched_random_any_ge2": data["coverage_matched_random_control"]["any_ticket_ge2_rate"],
-        "coverage_match_rate": data["coverage_matched_random_control"]["within_tolerance_match_rate"]
+        "coverage_match_rate": data["coverage_matched_random_control"]["coverage_match_rate"],
+        "production_bonus_any_hit": data.get("bonus_evaluation", {}).get(
+            "production_any_ticket_bonus_hit_rate")
     } for game, data in payload["games"].items()}, ensure_ascii=False))
 
 
