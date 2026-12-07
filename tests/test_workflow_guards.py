@@ -117,7 +117,7 @@ class WorkflowGuardTests(unittest.TestCase):
         self.assertIn("git push origin HEAD:bigupdate-3.0", workflow)
         self.assertNotIn("git push origin HEAD:main", workflow)
         self.assertNotIn("git add -A", workflow)
-        trigger_paths = workflow.split("    paths:\\n", 1)[1].split("\\n\\npermissions:", 1)[0]
+        trigger_paths = workflow.split("    paths:\n", 1)[1].split("\n\npermissions:", 1)[0]
         for source in ("analytics_engine_v3.py", "prediction_engine_v3.py",
                        "evaluation_engine_v3.py", "scripts/phase0_audit.py",
                        "655.ods", "645.ods", "535.ods", "data.js"):
