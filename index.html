@@ -1460,12 +1460,12 @@ html:not([data-season="tet"]) th{font-weight:800;letter-spacing:.03em}
 
   <!-- AI PREDICTION LAB: tách riêng khỏi trang Dự đoán -->
   <div class="card" id="t-lab" hidden>
-    <h2>🧪 AI Prediction Lab</h2>
+    <h2>🧪 Phòng thí nghiệm dự đoán AI</h2>
     <p class="hint">Nơi xem 5 bộ đã khóa, phân tích dữ liệu và kiểm định hiệu quả. Dữ liệu nặng được tính ở GitHub Actions; điện thoại chỉ đọc JSON.</p>
     <div class="hint" id="labStatus">Đang tải dữ liệu Lab…</div>
     <div id="labPrediction"></div>
     <section class="fold secondary-detail" id="labAssistant" aria-labelledby="labAssistantTitle" style="margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:12px">
-      <h3 id="labAssistantTitle" style="margin:0 0 6px">🤖 AI Analyst · Hỏi về dữ liệu</h3>
+      <h3 id="labAssistantTitle" style="margin:0 0 6px">🤖 Chuyên gia phân tích AI · Hỏi về dữ liệu</h3>
       <p class="hint">Trợ lý chỉ đọc thống kê và kiểm định của game đang chọn. Gọi API bên ngoài chỉ khi máy chủ đã cấu hình key; mỗi câu hỏi có thể phát sinh phí token.</p>
       <div class="hint" id="assistantStatus" role="status">Đang kiểm tra khả năng AI…</div>
       <label class="hint" for="assistantQuestion">Câu hỏi của bạn</label>
@@ -1473,22 +1473,22 @@ html:not([data-season="tet"]) th{font-weight:800;letter-spacing:.03em}
       <button class="btn" id="assistantSend" type="button" disabled>Gửi câu hỏi tới AI</button>
       <div id="assistantAnswer" class="hint" aria-live="polite" style="white-space:pre-wrap;margin-top:10px"></div>
     </section>
-    <details class="fold secondary-detail"><summary>📊 Analytics Engine · Phân tích dữ liệu</summary><div id="labAnalytics" class="hint">Chưa có analytics.json.</div></details>
-    <details class="fold secondary-detail"><summary>🧮 Evaluation Engine · Kiểm định</summary><div id="labEvaluation" class="hint">Chưa có evaluation.json.</div></details>
+    <details class="fold secondary-detail"><summary>📊 Bộ máy phân tích · Phân tích dữ liệu</summary><div id="labAnalytics" class="hint">Chưa có analytics.json.</div></details>
+    <details class="fold secondary-detail"><summary>🧮 Bộ máy kiểm định · Đánh giá hiệu quả</summary><div id="labEvaluation" class="hint">Chưa có evaluation.json.</div></details>
     <details class="fold secondary-detail" id="labV3">
-      <summary>🧪 Vietlott2 3.0 · Analytics/Evaluation song song</summary>
+      <summary>🧪 Vietlott2 3.0 · Phân tích và kiểm định song song</summary>
       <p class="hint">Bản v3 chỉ đọc snapshot riêng, không thay thế dữ liệu v2 và không tự khóa dự đoán. Kết quả kiểm định là mô tả lịch sử, không phải cam kết xác suất.</p>
       <div id="labV3Status" class="hint" role="status">Mở mục này để tải dữ liệu v3.</div>
       <section aria-labelledby="labV3AnalyticsTitle">
-        <h3 id="labV3AnalyticsTitle">📊 Analytics Engine v3</h3>
+        <h3 id="labV3AnalyticsTitle">📊 Bộ máy phân tích v3</h3>
         <div id="labV3Analytics" class="hint">Chưa tải analytics_v3.json.</div>
       </section>
       <section aria-labelledby="labV3EvaluationTitle">
-        <h3 id="labV3EvaluationTitle">🧮 Evaluation Engine v3</h3>
+        <h3 id="labV3EvaluationTitle">🧮 Bộ máy kiểm định v3</h3>
         <div id="labV3Evaluation" class="hint">Chưa tải evaluation_v3.json.</div>
       </section>
       <section aria-labelledby="labV3PredictionTitle">
-        <h3 id="labV3PredictionTitle">🎟️ Prediction Engine v3 · Preview 5 bộ</h3>
+        <h3 id="labV3PredictionTitle">🎟️ Bộ máy dự đoán v3 · Xem trước 5 bộ</h3>
         <div id="labV3Prediction" class="hint">Chưa tải predictions_v3_preview.json.</div>
       </section>
       <p class="hint">Các kỳ quay độc lập. Không chọn pool hay chiến lược chỉ vì một đoạn backtest thuận lợi; cần kiểm định ngoài mẫu và hiệu chỉnh đa kiểm định.</p>
