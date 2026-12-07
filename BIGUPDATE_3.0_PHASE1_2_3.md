@@ -108,3 +108,17 @@ Browser end-to-end validation remains a release gate. No merge or deployment to 
 - Full report: [BIGUPDATE_3.0_PHASE8_BROWSER_E2E.md](BIGUPDATE_3.0_PHASE8_BROWSER_E2E.md).
 
 **Phase 8 browser gate: PASS. Overall release remains HOLD** until latest production draw data is reconciled, backend integration is tested, and the owner authorizes promotion. No merge, rebase onto main, or Pages deployment was performed.
+
+## Phase 9 — data reconciliation and release-candidate integrity
+
+- Reviewed and reconciled the three bot-generated 2026-12-07 result commits from main without merging main or changing branch ancestry.
+- Copied the exact seven production data/history blobs to bigupdate-3.0: 535.ods, analytics.json, data.js, evaluation.json, predictions_log.jsonl, sync_audit.jsonl and winners.json. A final check confirmed all seven blob SHAs exactly match main.
+- Added Lotto 5/35 draw 2026-12-07 21h: 13, 19, 21, 26, 34 + special 11 (draw ID 01054). 535 now has 1,053 rows; 645 and 655 histories remain unchanged at 1,598 and 1,433 rows.
+- Phase 0 audit #20 passed: ODS/data.js exact history matches for all three games, with zero duplicates or invalid rows. [Audit #20](https://github.com/byetvn-ui/Vietlott2/actions/runs/47886753733).
+- Rebuilt and validated the v3 snapshots from the reconciled data. [Snapshot publisher #17](https://github.com/byetvn-ui/Vietlott2/actions/runs/47886753852). Evaluation v3 covers 993 targets for 535, 1,538 for 645 and 1,373 for 655; the matched-random comparison does not demonstrate predictive advantage.
+- Added PHASE9_RECONCILIATION_BASELINE.json and tests/test_phase9_reconciliation.py to protect the byte-identical 77-line prediction-log prefix and 51-line sync-audit prefix, and to verify the new draw, v2 outputs and v3 snapshot freshness.
+- Phase 9 validation #38 passed 61/61 tests: [Validation #38](https://github.com/byetvn-ui/Vietlott2/actions/runs/47888224507).
+- Extended Playwright E2E to compare v3 snapshot latest draws/counts and walk-forward target counts against data.js. The freshness-aware browser run #7 is still the open browser gate at the time of this summary: [E2E #7](https://github.com/byetvn-ui/Vietlott2/actions/runs/47887996605).
+- Full report: [BIGUPDATE_3.0_PHASE9_RECONCILIATION.md](BIGUPDATE_3.0_PHASE9_RECONCILIATION.md).
+
+**Phase 9 data reconciliation: PASS. Overall release remains HOLD** until freshness-aware E2E is green and Git ancestry is reconciled with explicit owner approval. At the last comparison the feature branch was 94 commits ahead / 3 behind main, with 38 changed paths and no deleted paths. No merge, rebase, updater execution or Pages deployment was performed.
