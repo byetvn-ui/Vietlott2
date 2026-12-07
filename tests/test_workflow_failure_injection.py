@@ -1,7 +1,7 @@
 """Failure-injection checks for the production updater's actual GitHub step gates.
 
 This suite reads the workflow conditions rather than testing an unrelated copy.
-It injects a failure into each critical stage and confirms persistence is denied.
+It injects failures and verifies validated draw data remains independently persistable.
 """
 from pathlib import Path
 import re
@@ -66,7 +66,7 @@ class WorkflowFailureInjectionTests(unittest.TestCase):
                 outcomes[stage] = "success"
         return outcomes
 
-    def test_happy_path_allows_persistence_only_after_all_gates(self):
+    def test_happy_path_allows_all_outputs_to_be_persisted(self):
         outcomes = self.simulate("no_failure")
         self.assertEqual(outcomes["validate_data"], "success")
         self.assertEqual(outcomes["analytics"], "success")
@@ -116,7 +116,7 @@ class WorkflowFailureInjectionTests(unittest.TestCase):
         outcomes = self.simulate("analytics")
         self.assertEqual(outcomes["analytics"], "failure")
         self.assertEqual(outcomes["evaluation"], "success")
-        self.assertEqual(outcomes["prediction"], "skipped")
+        self.assertEqual(outcomes["prediction"], "success")
         self.assertEqual(outcomes["save"], "success")
 
     def test_save_failure_is_reported_by_the_final_failure_handler(self):
@@ -133,7 +133,7 @@ class WorkflowFailureInjectionTests(unittest.TestCase):
     def test_publisher_serializes_runs_and_uses_non_force_rebase_retry(self):
         publisher = (ROOT / ".github" / "workflows" / "publish-v3-snapshots.yml").read_text(encoding="utf-8")
         self.assertIn("cancel-in-progress: false", publisher)
-        self.assertIn("group: bigupdate-v3-snapshot-publish-final-two-sided", publisher)
+        self.assertIn("group: bigupdate-v3-snapshot-publish-release-candidate", publisher)
         self.assertNotIn("group: bigupdate-v3-snapshot-publish-${{ github.sha }}", publisher)
         self.assertIn("git fetch origin bigupdate-3.0", publisher)
         self.assertIn("git rebase origin/bigupdate-3.0", publisher)
