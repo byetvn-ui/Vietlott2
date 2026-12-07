@@ -170,11 +170,11 @@
       '<div class="note"><b>Danh mục v3 — 5 vé</b><br>',
       'Có ít nhất một vé đạt ≥2 số chính: <b>' + pct(production.any_ticket_ge2_rate) + '</b><br>',
       'Đối chứng ngẫu nhiên ghép chính xác độ phủ số: <b>' + pct(random.any_ticket_ge2_rate) + '</b><br>',
-      'Chênh lệch v3 − random: <b>' + pp(paired.any_ticket_ge2_rate_diff) + '</b><br>',
+      'Chênh lệch v3 − đối chứng ngẫu nhiên: <b>' + pp(paired.any_ticket_ge2_rate_diff) + '</b><br>',
       'CI95 xấp xỉ: ' + range(paired.any_ticket_ge2_rate_diff_ci95_normal) +
         ' · p=' + esc(paired.any_ticket_ge2_one_sided_p_approx) + ' · BH q=' + esc(mainQ ?? "—") + '</div>',
       bonus ? '<div class="note"><b>Số phụ / số đặc biệt</b><br>V3: ' +
-        pct(bonus.production_any_ticket_bonus_hit_rate) + ' · random cùng điều kiện: ' +
+        pct(bonus.production_any_ticket_bonus_hit_rate) + ' · đối chứng ngẫu nhiên cùng điều kiện: ' +
         pct(bonus.matched_random_any_ticket_bonus_hit_rate) + '<br>Chênh lệch: ' +
         pp(bonus.any_ticket_bonus_hit_rate_diff) + ' · BH q=' +
         esc(bonus.any_ticket_bonus_hit_bh_q_value ?? "—") + '</div>' : "",
