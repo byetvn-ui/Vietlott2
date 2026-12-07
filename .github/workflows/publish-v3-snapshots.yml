@@ -87,6 +87,8 @@ jobs:
               assert legacy_eval["draws_evaluated"] == evaluation["games"][game]["draws_evaluated"]
               assert legacy_eval["lottery_cage"]["ticket_count"] == 5
               assert legacy_eval["lottery_cage_hard"]["ticket_count"] == 5
+              assert legacy_eval["v3_current"]["ticket_count"] == 5
+              assert set(legacy_eval["paired_comparisons"]) == {"hard_minus_cage", "v3_minus_cage", "v3_minus_hard"}
               assert legacy_eval["protocol"]["legacy_hard_window"] == 20
               assert analytics["games"][game]["draw_count"] == analytics["history_validation"][game]["draw_count"]
               assert evaluation["games"][game]["draws_evaluated"] > 0

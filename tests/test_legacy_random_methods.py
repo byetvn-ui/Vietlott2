@@ -155,6 +155,10 @@ class LegacyLottoTests(unittest.TestCase):
         self.assertEqual(result["lottery_cage_hard"]["ticket_count"], 5)
         self.assertIn("first_prize_or_better_rate", result["lottery_cage"])
         self.assertIn("ci95_normal", result["paired_hard_minus_cage"]["any_ticket_ge2"])
+        self.assertEqual(result["v3_current"]["ticket_count"], 5)
+        self.assertEqual(set(result["paired_comparisons"]), {
+            "hard_minus_cage", "v3_minus_cage", "v3_minus_hard"
+        })
 
 
 if __name__ == "__main__":
