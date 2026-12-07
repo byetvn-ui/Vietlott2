@@ -20,7 +20,7 @@ permissions:
 
 concurrency:
   group: bigupdate-v3-snapshot-publish
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   publish-v3-snapshots:
@@ -109,7 +109,22 @@ jobs:
             exit 0
           fi
           git commit -m "Publish additive Vietlott2 v3 snapshots"
-          git push origin HEAD:bigupdate-3.0
+          for attempt in 1 2 3; do
+            if git push origin HEAD:bigupdate-3.0; then
+              echo "Published v3 snapshots successfully."
+              exit 0
+            fi
+            if [[ "$attempt" -eq 3 ]]; then
+              echo "::error::Could not publish v3 snapshots after 3 attempts."
+              exit 1
+            fi
+            git fetch origin bigupdate-3.0
+            if ! git rebase origin/bigupdate-3.0; then
+              git rebase --abort || true
+              echo "::error::Rebase conflict while publishing v3 snapshots; stopped without force-push."
+              exit 1
+            fi
+          done
       - name: Upload source audit and published v3 snapshots
         if: always()
         uses: actions/upload-artifact@v4
