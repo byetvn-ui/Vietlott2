@@ -1299,6 +1299,51 @@ html[data-season="tet"][data-theme="dark"] .nbox {
 html[data-season="tet"] .live .ball.tetimg{width:38px!important;height:32px!important;border-radius:0!important;border:0!important;outline:0!important;box-shadow:none!important;font-size:0!important;color:transparent!important;text-shadow:none!important;background:var(--tb) center/100% 100% no-repeat!important;filter:drop-shadow(0 2px 2px rgba(120,20,10,.35))}
 html[data-season="tet"] .live .balls{gap:3px!important}
 </style>
+<style id="fit-v8">
+/* Vừa khung hình điện thoại: không phải vuốt ngang */
+.hd{display:block}
+@media(max-width:680px){
+  .table-scroll{overflow-x:visible!important}
+  .table-scroll--wide table,.table-scroll--medium table{min-width:0!important}
+  .table-scroll-hint{display:none!important}
+  .table-scroll .flex{flex-wrap:wrap}
+  .stk,.stk tbody{display:block;width:100%}
+  .stk thead{display:none}
+  .stk tr{display:block;padding:8px 0;border-bottom:1.5px solid rgba(190,150,80,.28)}
+  .stk td{display:block;border:0!important;padding:2px 2px;text-align:left!important;width:auto!important;white-space:normal!important}
+  /* lịch sử kết quả: dòng 1 = thứ ngày giờ kỳ + jackpot, dòng 2 = bóng */
+  .stk.hs tr:not(.wrow){display:grid;grid-template-columns:1fr auto;align-items:baseline;column-gap:8px}
+  .stk.hs tr:not(.wrow)>td:nth-child(1){grid-column:1;grid-row:1}
+  .stk.hs tr:not(.wrow)>td:nth-child(3){grid-column:2;grid-row:1;text-align:right!important;white-space:nowrap!important}
+  .stk.hs tr:not(.wrow)>td:nth-child(2){grid-column:1/-1;grid-row:2;padding-top:6px}
+  .stk.hs .hd{display:inline;font-size:13.5px}.stk.hs .hd+.hd::before{content:" · ";font-weight:600;color:var(--mute)}
+  .stk.hs .ball.sm{width:40px;height:40px;font-size:16px}
+  .stk.hs .flex{gap:4px!important}
+  .stk.hs tr.wrow{padding-top:0}
+  /* backtest: tên phương pháp một dòng, 6 chỉ số xếp lưới 3 cột có nhãn */
+  .table-scroll td,.table-scroll th{white-space:normal}
+  .table-scroll table{width:100%!important;max-width:100%;min-width:0!important}
+  .table-scroll th:first-child,.table-scroll td:first-child{min-width:0!important}
+  .jp th,.jp td{padding:8px 4px;font-size:13.5px}
+  /* tần suất: hạng + bóng + số lần, thanh tỷ lệ nằm dòng dưới */
+  .stk.fq tr{display:grid;grid-template-columns:30px 48px 1fr;align-items:center;column-gap:6px}
+  .stk.fq td:nth-child(4){grid-column:1/-1;padding-top:4px}
+  /* bảng nhiều cột có nhãn: tổng hợp đối chiếu + kiểm định (Lab) */
+  .stk.sm tr{display:grid;grid-template-columns:repeat(4,1fr);gap:4px 6px}
+  .stk.sm td:first-child,.stk.lb td:first-child{grid-column:1/-1}
+  .stk.sm td.c,.stk.lb td:not(:first-child){font-size:14px}
+  .stk.sm td.c::before,.stk.lb td:not(:first-child)::before{display:block;font-size:11px;font-weight:700;color:var(--mute);margin-bottom:1px}
+  .stk.sm td:nth-child(2)::before{content:"Tổng"}.stk.sm td:nth-child(3)::before{content:"TB/kỳ"}.stk.sm td:nth-child(4)::before{content:"Cao nhất"}.stk.sm td:nth-child(5)::before{content:"Số phụ/ĐB"}
+  .stk.lb tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px}
+  .stk.lb td:nth-child(2)::before{content:"≥2 số"}.stk.lb td:nth-child(3)::before{content:"CI95"}.stk.lb td:nth-child(4)::before{content:"Δ vs ngẫu nhiên"}.stk.lb td:nth-child(5)::before{content:"BH q"}.stk.lb td:nth-child(6)::before{content:"Ý nghĩa*"}
+  .stk.bt tr{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 6px}
+  .stk.bt td:first-child{grid-column:1/-1;padding-bottom:2px}
+  .stk.bt td.c{font-size:15px;text-align:left!important}
+  .stk.bt td.c::before{display:block;font-size:11px;font-weight:700;color:var(--mute);margin-bottom:1px}
+  .stk.bt td:nth-child(2)::before{content:"TB số chính"}.stk.bt td:nth-child(3)::before{content:"≥2 số"}.stk.bt td:nth-child(4)::before{content:"≥3 số"}
+  .stk.bt td:nth-child(5)::before{content:"≥4 số"}.stk.bt td:nth-child(6)::before{content:"Số phụ/ĐB"}.stk.bt td:nth-child(7)::before{content:"Cao nhất"}
+}
+</style>
 </head>
 <body>
 <canvas id="tetFxCanvas" aria-hidden="true"></canvas>
@@ -1378,7 +1423,7 @@ html[data-season="tet"] .live .balls{gap:3px!important}
     <div class="hint" id="stSum"></div>
     <div class="modes" id="modes"></div>
     <div id="hls"></div><div id="extra"></div>
-    <div class="table-scroll table-scroll--medium" role="region" aria-label="Bảng tần suất số" tabindex="0"><table><thead><tr><th>#</th><th>Số</th><th>Số lần ra</th><th>Tỷ lệ</th></tr></thead><tbody id="stBody"></tbody></table></div>
+    <div class="table-scroll table-scroll--medium" role="region" aria-label="Bảng tần suất số" tabindex="0"><table class="stk fq"><thead><tr><th>#</th><th>Số</th><th>Số lần ra</th><th>Tỷ lệ</th></tr></thead><tbody id="stBody"></tbody></table></div>
   </div>
 
   <!-- DỰ ĐOÁN -->
@@ -1392,11 +1437,11 @@ html[data-season="tet"] .live .balls{gap:3px!important}
     <div class="hint" id="predDesc" style="margin-top:12px"></div>
     <div class="res" id="predRes"></div>
     <details class="fold"><summary>📋 Bảng dự đoán đủ phương pháp</summary>
-    <div class="table-scroll table-scroll--medium" role="region" aria-label="Bảng dự đoán theo phương pháp" tabindex="0"><table><thead><tr><th>Phương pháp</th><th>Bộ số</th></tr></thead><tbody id="predAll"></tbody></table></div></details>
+    <div class="table-scroll table-scroll--medium" role="region" aria-label="Bảng dự đoán theo phương pháp" tabindex="0"><table class="stk"><thead><tr><th>Phương pháp</th><th>Bộ số</th></tr></thead><tbody id="predAll"></tbody></table></div></details>
     <details class="fold"><summary>✅ Đối chiếu với kết quả</summary><div id="predRev"></div></details>
     <details class="fold secondary-detail"><summary>🧮 Kiểm chứng ngược / backtest cũ</summary>
       <p class="hint" id="btSub"></p>
-      <p class="table-scroll-hint">↔ Vuốt ngang để xem đầy đủ các cột</p><div class="table-scroll table-scroll--wide" role="region" aria-label="Bảng kết quả backtest" tabindex="0"><table><thead><tr><th>Phương pháp</th><th>TB số chính</th><th>≥2 số</th><th>≥3 số</th><th>≥4 số</th><th>Số phụ/ĐB</th><th>Cao nhất</th></tr></thead><tbody id="bt"></tbody></table></div>
+      <p class="table-scroll-hint">↔ Vuốt ngang để xem đầy đủ các cột</p><div class="table-scroll table-scroll--wide" role="region" aria-label="Bảng kết quả backtest" tabindex="0"><table class="stk bt"><thead><tr><th>Phương pháp</th><th>TB số chính</th><th>≥2 số</th><th>≥3 số</th><th>≥4 số</th><th>Số phụ/ĐB</th><th>Cao nhất</th></tr></thead><tbody id="bt"></tbody></table></div>
     </details>
     <details class="info-fold"><summary aria-label="Giải thích về xác suất">ⓘ</summary><div class="info-copy">Mỗi kỳ quay độc lập; các phương pháp thống kê không làm tăng xác suất toán học của một vé.</div></details>
     </details>
@@ -1430,7 +1475,7 @@ html[data-season="tet"] .live .balls{gap:3px!important}
     <div class="row"><label for="hsYear">Hoặc lọc:</label><select id="hsYear"></select><select id="hsMonth"></select></div>
     <div class="hint" id="hsInfo"></div>
     <div class="flex" style="margin:0 0 8px"><button class="chip" id="hsNewer" type="button" hidden>⬆ 50 kỳ mới hơn</button></div>
-    <div class="table-scroll" role="region" aria-label="Bảng lịch sử kết quả" tabindex="0"><table><tbody id="hsBody"></tbody></table></div>
+    <div class="table-scroll" role="region" aria-label="Bảng lịch sử kết quả" tabindex="0"><table class="stk hs"><tbody id="hsBody"></tbody></table></div>
     <div class="flex" style="margin-top:12px"><button class="chip" id="hsMore" type="button">⬇ Xem thêm 50 kỳ</button><button class="chip" id="hsAll" type="button">Hiện tất cả</button></div>
   </div>
   <div class="card" id="t-tools" hidden>
@@ -1683,7 +1728,7 @@ function jackpotCard(g) {
   }).join("");
   const th = store("jpTh" + g) || "";
   return `<div class="xt"><b>Chi tiết Jackpot và số người trúng</b>
-    <div class="table-scroll" role="region" aria-label="Chi tiết Jackpot" tabindex="0"><table style="margin-top:8px"><thead><tr><th>Kỳ</th><th>Jackpot</th><th>Trúng</th></tr></thead><tbody>${body}</tbody></table></div>
+    <div class="table-scroll" role="region" aria-label="Chi tiết Jackpot" tabindex="0"><table class="jp" style="margin-top:8px"><thead><tr><th>Kỳ</th><th>Jackpot</th><th>Trúng</th></tr></thead><tbody>${body}</tbody></table></div>
     <div class="row" style="margin-top:8px"><label for="jpTh">🔔 Báo khi jackpot ≥</label><input id="jpTh" type="number" min="0" inputmode="numeric" value="${th}" placeholder="tỷ đồng" style="width:90px"> tỷ</div></div>`;
 }
 async function aiCard(g) {
@@ -1824,9 +1869,9 @@ function renderReview(g) {
   const sumH = METHODS.map(([k]) => { const tot = rv.reduce((a, x) => a + x.hits[k].length, 0), best = Math.max(...rv.map(x => x.hits[k].length));
     return `<tr><td>${pname(k)}</td><td class="c">${tot}</td><td class="c">${(tot / rv.length).toFixed(2)}</td><td class="c">${best}</td>${pB ? `<td class="c">${rv.filter(x => x.bhit[k]).length}</td>` : ""}</tr>`; }).join("");
   el.innerHTML = `<div class="hint" style="margin:0 0 6px">Kết quả ${fmtDraw(r)}:</div><div class="flex" style="gap:5px">${res}</div><div class="hint" style="margin:4px 0 10px">${setInfo(r.n)}</div>
-  <div class="table-scroll table-scroll--medium" role="region" aria-label="Bộ dự đoán đã đối chiếu" tabindex="0"><table><thead><tr><th>Phương pháp</th><th>Bộ đã dự đoán trước kỳ này</th></tr></thead><tbody>${rowsH}</tbody></table></div>
+  <div class="table-scroll table-scroll--medium" role="region" aria-label="Bộ dự đoán đã đối chiếu" tabindex="0"><table class="stk"><thead><tr><th>Phương pháp</th><th>Bộ đã dự đoán trước kỳ này</th></tr></thead><tbody>${rowsH}</tbody></table></div>
   <div class="hint">Tổng hợp ${rv.length} kỳ gần nhất (chọn ngẫu nhiên kỳ vọng ≈ ${base.toFixed(2)} số/kỳ):</div>
-  <div class="table-scroll table-scroll--medium" role="region" aria-label="Tổng hợp đối chiếu dự đoán" tabindex="0"><table><thead><tr><th>Phương pháp</th><th>Tổng</th><th>TB/kỳ</th><th>Cao nhất</th>${pB ? `<th>${BL} trúng</th>` : ""}</tr></thead><tbody>${sumH}</tbody></table></div>${pB ? `<div class="hint">${BL} trúng = số kỳ (trong ${rv.length} kỳ) dự đoán đúng ${G[g].pickB ? "số đặc biệt" : "số phụ"}; ngẫu nhiên kỳ vọng ≈ ${(rv.length / (G[g].bmax - (G[g].bdist ? K : 0))).toFixed(1)} kỳ.</div>` : ""}`;
+  <div class="table-scroll table-scroll--medium" role="region" aria-label="Tổng hợp đối chiếu dự đoán" tabindex="0"><table class="stk sm"><thead><tr><th>Phương pháp</th><th>Tổng</th><th>TB/kỳ</th><th>Cao nhất</th>${pB ? `<th>${BL} trúng</th>` : ""}</tr></thead><tbody>${sumH}</tbody></table></div>${pB ? `<div class="hint">${BL} trúng = số kỳ (trong ${rv.length} kỳ) dự đoán đúng ${G[g].pickB ? "số đặc biệt" : "số phụ"}; ngẫu nhiên kỳ vọng ≈ ${(rv.length / (G[g].bmax - (G[g].bdist ? K : 0))).toFixed(1)} kỳ.</div>` : ""}`;
 }
 // Xác suất ngẫu nhiên chính xác theo phân phối siêu bội (không dùng xấp xỉ chuẩn).
 function hypergeomTail(max, k, threshold) {
@@ -1946,7 +1991,7 @@ function parsePaste(txt) {
 
 /* ───────── Kết quả ───────── */
 const hsDefault = g => ({g, from: 0, n: 50, y: "", m: "", d: ""});
-const histRowHtml = (r, hl, no) => `<tr${hl ? ' class="hlrow"' : ""}><td style="white-space:nowrap;font-weight:800;font-size:14px">${wdOf(r.d)}<br>${fmtDate(r.d)}${r.h ? "<br>" + r.h + "h" : ""}<br><span style="color:var(--mute);font-weight:700">Kỳ #${no}</span></td>
+const histRowHtml = (r, hl, no) => `<tr${hl ? ' class="hlrow"' : ""}><td style="white-space:nowrap;font-weight:800;font-size:14px"><span class="hd">${wdOf(r.d)}</span><span class="hd">${fmtDate(r.d)}</span>${r.h ? `<span class="hd">${r.h}h</span>` : ""}<span class="hd" style="color:var(--mute);font-weight:700">Kỳ #${no}</span></td>
     <td><div class="flex" style="gap:5px">${ballsHtml(r, "sm")}</div><div class="pc" style="font-size:13.5px">${setInfo(r.n)}</div></td><td style="text-align:right;font-weight:800;font-size:14px;white-space:nowrap">${esc(r.j)}</td></tr>`
   + (r.w ? `<tr class="wrow${hl ? " hlrow" : ""}"><td colspan="3" style="padding-top:0">${winnersBlock(S.game, r, true)}</td></tr>` : "");
 function renderHist() {
