@@ -20,37 +20,41 @@ on:
 permissions:
   contents: read
 
+# Each browser gets an isolated runner. A slow WebKit download must not hold
+# Chromium validation hostage, and different commits may be tested in parallel.
 concurrency:
-  group: phase8-browser-e2e
+  group: phase8-browser-e2e-${{ github.sha }}
   cancel-in-progress: false
 
 jobs:
   browser-e2e:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    name: Browser E2E — ${{ matrix.browser }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
       - name: Install pinned Playwright test runner
         run: npm install --no-save --no-package-lock @playwright/test@1.55.0
-      - name: Install Chromium, WebKit and OS dependencies
-        run: npx playwright install --with-deps chromium webkit
+      - name: Install browser and OS dependencies
+        run: npx playwright install --with-deps ${{ matrix.browser }}
       - name: Run browser end-to-end and regression suite
         env:
           CI: "true"
-        run: npx playwright test
+        run: npx playwright test --project=${{ matrix.browser }}
       - name: Upload Playwright report and diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: vietlott2-phase8-browser-e2e
+          name: vietlott2-phase8-${{ matrix.browser }}
           path: |
             playwright-report/
             test-results/
