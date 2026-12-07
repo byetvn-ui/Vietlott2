@@ -54,6 +54,15 @@ test("v3 Lab loads analytics, evaluation and five previews for every game", asyn
     await expect(page.locator("#labV3Analytics")).toContainText("Nguồn:");
     await expect(page.locator("#labV3Evaluation")).toContainText("Kiểm định cuốn chiếu");
     await expect(page.locator("#labV3Prediction .v3-ticket")).toHaveCount(5);
+    for (const label of [
+      "Đối chứng ngẫu nhiên",
+      "Ưu tiên tần suất gần đây",
+      "Xếp hạng theo tần suất gần đây",
+      "Điểm tổng hợp lịch sử",
+      "Đa dạng hóa độ phủ"
+    ]) {
+      await expect(page.locator("#labV3Prediction")).toContainText(label);
+    }
     await expect(page.locator("#labV3Prediction .legacy-method--cage .legacy-ticket")).toHaveCount(5);
     await expect(page.locator("#labV3Prediction .legacy-method--hard .legacy-ticket")).toHaveCount(5);
     await expect(page.locator("#labV3Prediction #labV3LegacyPreview")).toBeVisible();
