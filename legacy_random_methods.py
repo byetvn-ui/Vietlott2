@@ -18,6 +18,7 @@ import random
 
 import server
 
+# Keep the legacy Hard window aligned with the browser PRED_N/getN() default.
 DEFAULT_WINDOW = 20
 TICKET_COUNT = 5
 HARD_METHODS = (
