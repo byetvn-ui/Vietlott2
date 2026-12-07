@@ -69,6 +69,7 @@ jobs:
           assert data["schema_version"] == 3
           assert set(data["games"]) == {"655", "645", "535"}
           assert all(value["draws_evaluated"] == 12 for value in data["games"].values())
+          PY
       - name: Run full-history walk-forward at the production candidate pool
         run: |
           set -euo pipefail
@@ -96,4 +97,3 @@ jobs:
             ${{ runner.temp }}/evaluation_v3_sensitivity_*.json
           if-no-files-found: ignore
           retention-days: 30
-          PY
