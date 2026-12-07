@@ -40,8 +40,8 @@ jobs:
           node-version: "22"
       - name: Install pinned Playwright test runner
         run: npm install --no-save --no-package-lock @playwright/test@1.55.0
-      - name: Install Chromium and OS dependencies
-        run: npx playwright install --with-deps chromium
+      - name: Install Chromium, WebKit and OS dependencies
+        run: npx playwright install --with-deps chromium webkit
       - name: Run browser end-to-end and regression suite
         env:
           CI: "true"
