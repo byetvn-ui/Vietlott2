@@ -89,6 +89,7 @@ jobs:
         run: python3 prediction.py
 
       - name: Lưu thay đổi
+        id: save
         if: steps.branch_guard.outcome == 'success' && steps.sync.outcome == 'success' && steps.validate_data.outcome == 'success' && steps.analytics.outcome == 'success' && steps.evaluation.outcome == 'success' && steps.prediction.outcome == 'success'
         shell: bash
         run: |
@@ -154,5 +155,5 @@ jobs:
           done
 
       - name: Báo lỗi nếu thất bại
-        if: always() && (steps.branch_guard.outcome == 'failure' || steps.sync.outcome == 'failure' || steps.validate_data.outcome == 'failure' || steps.analytics.outcome == 'failure' || steps.evaluation.outcome == 'failure' || steps.prediction.outcome == 'failure')
+        if: always() && (steps.branch_guard.outcome == 'failure' || steps.sync.outcome == 'failure' || steps.validate_data.outcome == 'failure' || steps.analytics.outcome == 'failure' || steps.evaluation.outcome == 'failure' || steps.prediction.outcome == 'failure' || steps.save.outcome == 'failure')
         run: exit 1
