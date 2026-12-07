@@ -213,6 +213,7 @@ def _legacy_portfolio_metrics(game, portfolio, target):
     }
 
 
+# Inferential legacy family: two-sided Hard-versus-uniform-Lồng-cầu only; V3 uses a separate coverage-matched random control.
 def evaluate_legacy_game(game, rows, random_reps=60, max_targets=None,
                          legacy_window=LEGACY_DEFAULT_WINDOW, candidate_count=320,
                          v3_target_metrics=None,
