@@ -1,11 +1,8 @@
-
 name: Cập nhật kết quả
 
 on:
   schedule:
-    # 12:00-14:59 và 17:00-22:59 giờ VN (= 05-07 và 10-15 UTC), gồm chạy trước giờ quay để khóa dự đoán
     - cron: "*/5 5-7,10-15 * * *"
-    # kiểm tra bù 2 lần mỗi ngày
     - cron: "30 2,15 * * *"
   workflow_dispatch:
 
@@ -22,9 +19,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Workflow production chỉ được phép ghi dữ liệu lên main.
+      - name: Bảo vệ nhánh production
+        id: branch_guard
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_REF" != "refs/heads/main" ]]; then
+            echo "::error::Workflow cập nhật production chỉ được chạy trên refs/heads/main."
+            exit 1
+          fi
+
       - name: Kiểm tra bộ đọc dữ liệu và cấu trúc
         if: hashFiles('tests/**') != ''
-        run: python3 -m unittest discover -s tests -t . -v
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s tests -t . -v
 
       - name: Lấy kết quả mới
         id: sync
@@ -34,15 +44,27 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python3 server.py --sync-once
 
-      # Kiểm tra lại dữ liệu SAU khi đồng bộ.
-      # Không cho Analytics/Evaluation/Prediction chạy nếu dữ liệu không hợp lệ.
       - name: Kiểm tra toàn vẹn dữ liệu sau đồng bộ
         id: validate_data
         if: steps.sync.outcome == 'success'
-        run: python3 -m unittest tests.test_data_integrity -v
+        run: |
+          set -euo pipefail
+          python3 -m unittest tests.test_data_integrity -v
+          python3 scripts/phase0_audit.py > "$RUNNER_TEMP/ods_data_audit.json"
+          python3 - "$RUNNER_TEMP/ods_data_audit.json" <<'PY'
+          import json, sys
+          with open(sys.argv[1], encoding="utf-8") as handle:
+              audit = json.load(handle)
+          assert audit.get("passed") is True, audit.get("failures")
+          assert set(audit.get("games", {})) == {"655", "645", "535"}
+          for game, result in audit["games"].items():
+              assert result.get("exact_history_match") is True, game
+              assert result.get("duplicate_draw_keys") == 0, game
+              assert result.get("invalid_rows") == [], game
+          PY
 
       - name: Phân tích AI (tuỳ chọn)
-        if: hashFiles('analyze.py') != ''
+        if: hashFiles('analyze.py') != '' && steps.sync.outcome == 'success' && steps.validate_data.outcome == 'success'
         continue-on-error: true
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -50,49 +72,78 @@ jobs:
 
       - name: Analytics Engine — thống kê ba game
         id: analytics
-        if: steps.sync.outcome != 'success' || steps.validate_data.outcome == 'success'
+        if: steps.sync.outcome == 'success' && steps.validate_data.outcome == 'success'
         continue-on-error: true
         run: python3 analytics.py
 
       - name: Evaluation Engine — walk-forward và đối chứng ngẫu nhiên
         id: evaluation
-        if: steps.sync.outcome != 'success' || steps.validate_data.outcome == 'success'
+        if: steps.sync.outcome == 'success' && steps.validate_data.outcome == 'success'
         continue-on-error: true
         run: python3 evaluation.py
 
       - name: Prediction Engine — khóa 5 bộ và đối chiếu lịch sử
         id: prediction
-        if: steps.sync.outcome == 'success' && steps.validate_data.outcome == 'success'
+        if: steps.sync.outcome == 'success' && steps.validate_data.outcome == 'success' && steps.analytics.outcome == 'success' && steps.evaluation.outcome == 'success'
         continue-on-error: true
         run: python3 prediction.py
 
       - name: Lưu thay đổi
+        if: steps.branch_guard.outcome == 'success' && steps.sync.outcome == 'success' && steps.validate_data.outcome == 'success' && steps.analytics.outcome == 'success' && steps.evaluation.outcome == 'success' && steps.prediction.outcome == 'success'
+        shell: bash
         run: |
-          set -e
+          set -euo pipefail
           git config user.name "vietlott-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add -A
+          ALLOWLIST=(
+            .notify_state.json
+            535.ods
+            645.ods
+            655.ods
+            analytics.json
+            data.js
+            evaluation.json
+            prediction_metadata_audit.jsonl
+            predictions_log.jsonl
+            sync_audit.jsonl
+            winners.json
+          )
+          for path in "${ALLOWLIST[@]}"; do
+            if [[ -f "$path" ]]; then
+              git add -- "$path"
+            fi
+          done
+          python3 - <<'PY'
+          import subprocess
+          allowed = {
+              ".notify_state.json", "535.ods", "645.ods", "655.ods",
+              "analytics.json", "data.js", "evaluation.json",
+              "prediction_metadata_audit.jsonl", "predictions_log.jsonl",
+              "sync_audit.jsonl", "winners.json",
+          }
+          staged = set(subprocess.check_output(
+              ["git", "diff", "--cached", "--name-only"], text=True
+          ).splitlines())
+          unexpected = staged - allowed
+          if unexpected:
+              raise SystemExit("Staged paths outside allowlist: " + repr(sorted(unexpected)))
+          print("Staged allowlisted paths:", sorted(staged))
+          PY
           if git diff --cached --quiet; then
-            echo "Không có thay đổi để lưu."
+            echo "Không có thay đổi trong allowlist để lưu."
             exit 0
           fi
-
           git commit -m "Cập nhật kết quả $(date -u +%F)"
-
-          # Push có retry để xử lý trường hợp bot/commit khác cập nhật main cùng lúc.
-          # Không force-push; nếu cùng sửa một tệp gây conflict thì dừng an toàn.
           for attempt in 1 2 3; do
             if git push origin HEAD:main; then
               echo "Đã push thành công ở lần thử ${attempt}."
               exit 0
             fi
-
-            if [ "$attempt" -eq 3 ]; then
+            if [[ "$attempt" -eq 3 ]]; then
               echo "::error::Push thất bại sau 3 lần thử."
               exit 1
             fi
-
-            echo "Remote main đã thay đổi hoặc push tạm thời thất bại; fetch/rebase rồi thử lại (${attempt}/3)."
+            echo "Remote main đã thay đổi hoặc push tạm thời thất bại; fetch/rebase rồi thử lại ((${attempt}/3))."
             git fetch origin main
             if ! git rebase origin/main; then
               git rebase --abort || true
@@ -103,5 +154,5 @@ jobs:
           done
 
       - name: Báo lỗi nếu thất bại
-        if: steps.sync.outcome == 'failure' || steps.validate_data.outcome == 'failure' || steps.analytics.outcome == 'failure' || steps.evaluation.outcome == 'failure' || steps.prediction.outcome == 'failure'
+        if: always() && (steps.branch_guard.outcome == 'failure' || steps.sync.outcome == 'failure' || steps.validate_data.outcome == 'failure' || steps.analytics.outcome == 'failure' || steps.evaluation.outcome == 'failure' || steps.prediction.outcome == 'failure')
         run: exit 1
