@@ -35,6 +35,7 @@ jobs:
         run: python3 -m unittest discover -s tests -t . -v
       - name: Audit ODS files and compare full histories to data.js
         run: |
+          set -euo pipefail
           mkdir -p phase0-artifacts
           python3 scripts/phase0_audit.py | tee phase0-artifacts/ods-data-audit.json
       - name: Capture baseline checksums and runtime
