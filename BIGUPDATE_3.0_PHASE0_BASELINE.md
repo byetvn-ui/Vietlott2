@@ -9,7 +9,7 @@ Manifest: `BIGUPDATE_3.0_PHASE0_MANIFEST.json`
 ## 1. Safety boundary
 
 - Phase 0 created a separate branch from the current `main`.
-- Only two new Phase 0 documentation artifacts are added on that branch: this report and the machine-readable manifest.
+- Four new Phase 0 artifacts are added on that branch: this report, machine-readable manifest, read-only audit script, and isolated read-only audit workflow.
 - No existing source code, ODS, generated JSON, JSONL audit/history, UI asset, or workflow file was edited, deleted, renamed, or overwritten.
 - No merge, pull request, Pages deployment, or push to `main` was performed.
 - The manifest records all 100 pre-existing tracked files, their byte sizes, and Git blob SHAs at the baseline commit. Git blob SHA is an object identifier, not a raw-file SHA-256 checksum.
@@ -34,7 +34,7 @@ Manifest: `BIGUPDATE_3.0_PHASE0_MANIFEST.json`
 | `645.ods` | 38,423 | `85986e5a09932856a27ad1fc5b4ec29836ea33ce` |
 | `655.ods` | 41,133 | `94a544481abe69dbd1fa12c4a5d72ae53697f64c` |
 
-The ODS blobs are present and are not Git LFS pointers. Their bytes were retrievable as base64 from GitHub, but this Phase 0 inspection did not unzip/parse the ODS workbook internals. Therefore workbook sheet/row-level validation and a raw SHA-256 checksum are explicitly **pending**, not claimed as passed.
+The ODS workbooks were parsed read-only in GitHub Actions using the repository's own ODS reader. All rows were normalized and compared exactly against the published `data.js` history. All three games matched row-for-row, with no duplicate draw keys or invalid rows. Raw SHA-256 checksums were captured: 535 = `aad8687f983067a89ab39264ded0796856924e83799347c09811553ee0a0ff0a`; 655 = `4dc4ac73c530697defc82d97ad51c6b861019b47bf176e489fd8081080e73fe3`; 645 = `f45d4e90ca8806143368460a747a30c04001c8c7b204ebbdd1b5248e88497ba3`.
 
 ### Published `data.js` history
 
@@ -125,10 +125,10 @@ The current portfolio random control matches ticket count and maximum pairwise o
 - [x] Identify regression risks and protected compatibility surfaces.
 - [x] Create `bigupdate-3.0` from the exact `main` baseline commit.
 - [x] Add Phase 0 report and machine-readable manifest only.
-- [ ] Parse ODS workbook internals read-only and record raw SHA-256 / sheet-level checks.
-- [ ] Run the complete existing test suite against a local checkout of the exact baseline commit and save the results.
-- [ ] Confirm the branch diff contains only the two new Phase 0 files.
+- [x] Parse ODS workbook internals read-only, compare all rows against data.js, and record raw SHA-256.
+- [x] Run the complete existing unittest suite on the exact baseline commit in isolated GitHub Actions: 37 tests passed.
+- [x] Confirm the branch diff contains only four new Phase 0 artifacts; no existing files are modified or deleted.
 
-## 7. Next safe step
+## 7. Baseline validation execution\n\nThe isolated workflow `.github/workflows/phase0-audit.yml` completed successfully on the Phase 0 branch. Run: [47813770686](https://github.com/byetvn-ui/Vietlott2/actions/runs/47813770686). The full suite reported `Ran 37 tests` and `OK`. The ODS audit reported exact row-for-row matches for 1,052 Lotto 5/35 draws, 1,433 Power 6/55 draws, and 1,598 Mega 6/45 draws; zero duplicate keys, zero invalid rows, and no mismatches. SHA-256 values are stored in the manifest and in the run artifact `vietlott2-phase0-baseline`.\n\n## 8. Next safe step
 
-Complete the pending ODS workbook audit and baseline test run in an isolated checkout of commit `5b621610ca42776659262a943885486246bf9cfd`. No existing file should be changed. Phase 1 must not begin until the protected-file hashes and test baseline are recorded.
+Phase 0 validation is complete. Before Phase 1, retain the run artifact and treat the recorded hashes as immutable baseline fingerprints. Phase 1 must add new v3 outputs and avoid modifying the protected v2 data/history until compatibility and regression gates pass.
