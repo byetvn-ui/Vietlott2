@@ -165,8 +165,18 @@ The earlier queue and family-size-9 statements above are historical and have bee
 
 - Publisher #31 completed successfully and published the refreshed v3 snapshots. The current `evaluation_v3.json` reports a legacy comparison family size of 3, with two-sided p-values for 535, 645 and 655. See [Publisher #31](https://github.com/byetvn-ui/Vietlott2/actions/runs/47906028908).
 - The full legacy and v3 unit-test suite now passes **72/72 tests** on the current feature branch validation run. See [V3 validation](https://github.com/byetvn-ui/Vietlott2/actions/runs/47910270896).
-- Chromium and WebKit browser E2E are running against the current UI revision. They must both pass before the browser release gate is considered closed: [Phase 8 E2E](https://github.com/byetvn-ui/Vietlott2/actions/runs/47910270878).
+- Chromium and WebKit browser E2E both completed successfully: **7/7 Chromium and 7/7 WebKit**. The run is green: [Phase 8 E2E](https://github.com/byetvn-ui/Vietlott2/actions/runs/47910270878).
 - Production `main` remains unchanged by this feature-branch work. No merge or GitHub Pages deployment has been performed.
 - The publisher workflow concurrency group remains `bigupdate-v3-snapshot-publish-release-candidate`; it was intentionally not changed. The regression test now asserts the live workflow value.
 
-The release candidate is therefore **not yet approved for production**. Close the release gate only after both browser projects pass against the current revision and the owner authorizes promotion.
+The release candidate is therefore **not yet approved for production**. Close the release gate only after the full-history walk-forward and candidate-pool sensitivity checks are completed, the browser projects pass against the current revision, and the owner authorizes promotion.
+
+
+### Verification refresh — 8 December 2026, 03:xx +07:00
+
+- Current feature branch head: `2d5bbc05db9f1ad0fe0df61f63706561b44eeb41`. The successful validation and browser runs tested `104a62194add34b47db18af1c7ebf4337d99ecf4`; comparison confirms the only later commit was this documentation status update, with no code or test changes.
+- Full validation: **72/72 unit tests passed**, JavaScript syntax passed, and Analytics v3, Prediction v3 and bounded Evaluation v3 smoke validation passed: [Validation run](https://github.com/byetvn-ui/Vietlott2/actions/runs/47910270896).
+- Browser gate: **7/7 Chromium and 7/7 WebKit passed**, with successful artifact uploads: [Browser E2E run](https://github.com/byetvn-ui/Vietlott2/actions/runs/47910270878).
+- The current published `evaluation_v3.json` has family size **3** and two-sided Hard-versus-uniform-Lồng-cầu p-values with BH q-values for all three games. It was generated at `2026-12-08T03:03:55+07:00`. These are retrospective comparisons, not evidence that lottery outcomes are predictable.
+- Full-history walk-forward at candidate pool 320 and sensitivity at pools 64/320/640/1000 remain unexecuted. The validation workflow gates those two jobs behind manual `workflow_dispatch`; ordinary push validation intentionally runs only the bounded smoke test. The available GitHub connection can inspect runs and rerun failed jobs, but cannot dispatch a new workflow run. Do not mark those checks PASS until an authorized manual dispatch completes.
+- The latest E2E and validation runs tested the code/test commit immediately before this documentation-only commit. The current in-progress work now adds Vietnamese labels and assertions, which will require a fresh CI run.
