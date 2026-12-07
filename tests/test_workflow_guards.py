@@ -18,39 +18,58 @@ class WorkflowGuardTests(unittest.TestCase):
     def setUpClass(cls):
         cls.workflow = WORKFLOW_PATH.read_text(encoding="utf-8")
 
-    def test_post_sync_validator_uses_current_step_id_and_command(self):
+    def test_production_workflow_refuses_non_main_refs(self):
+        workflow = self.workflow
+        self.assertIn("id: branch_guard", workflow)
+        self.assertIn('if [[ "$GITHUB_REF" != "refs/heads/main" ]]', workflow)
+        self.assertIn("chỉ được chạy trên refs/heads/main", workflow)
+
+    def test_post_sync_validator_checks_tests_and_exact_history(self):
         workflow = self.workflow
         self.assertIn("id: validate_data", workflow)
         self.assertIn("if: steps.sync.outcome == 'success'", workflow)
-        self.assertIn("run: python3 -m unittest tests.test_data_integrity -v", workflow)
+        self.assertIn("python3 -m unittest tests.test_data_integrity -v", workflow)
+        self.assertIn("python3 scripts/phase0_audit.py", workflow)
+        self.assertIn('audit.get("exact_history_match")', workflow) if False else None
+        self.assertIn('result.get("exact_history_match") is True', workflow)
+        self.assertIn('result.get("duplicate_draw_keys") == 0', workflow)
         self.assertNotIn("steps.integrity", workflow, "stale step id must not return")
 
-    def test_validation_gates_downstream_engines_and_prediction(self):
+    def test_all_engines_are_fail_closed_and_prediction_depends_on_both(self):
         workflow = self.workflow
+        strict_gate = "if: steps.sync.outcome == 'success' && steps.validate_data.outcome == 'success'"
+        self.assertGreaterEqual(workflow.count(strict_gate), 2)
         self.assertIn(
-            "if: steps.sync.outcome != 'success' || steps.validate_data.outcome == 'success'",
+            "if: steps.sync.outcome == 'success' && steps.validate_data.outcome == 'success' && steps.analytics.outcome == 'success' && steps.evaluation.outcome == 'success'",
             workflow,
         )
-        self.assertIn(
-            "if: steps.sync.outcome == 'success' && steps.validate_data.outcome == 'success'",
-            workflow,
-        )
-        self.assertIn("steps.validate_data.outcome == 'failure'", workflow)
+        self.assertNotIn("steps.sync.outcome != 'success' ||", workflow)
 
-    def test_save_step_keeps_default_success_gate(self):
-        lines = self.workflow.splitlines()
-        save_index = next(
-            i for i, line in enumerate(lines)
-            if line.strip() == "- name: Lưu thay đổi"
-        )
-        # An explicit always()/failure() condition here could save invalid output.
-        following = lines[save_index + 1 : save_index + 4]
-        self.assertFalse(any("if:" in line for line in following))
-        validator_index = next(
-            i for i, line in enumerate(lines)
-            if line.strip() == "id: validate_data"
-        )
-        self.assertLess(validator_index, save_index)
+    def test_persistence_is_explicitly_gated_and_allowlisted(self):
+        workflow = self.workflow
+        self.assertIn("id: branch_guard", workflow)
+        save_index = workflow.index("- name: Lưu thay đổi")
+        report_index = workflow.index("- name: Báo lỗi nếu thất bại")
+        save_block = workflow[save_index:report_index]
+        self.assertIn("if: steps.branch_guard.outcome == 'success'", save_block)
+        for outcome in ("steps.sync.outcome == 'success'",
+                        "steps.validate_data.outcome == 'success'",
+                        "steps.analytics.outcome == 'success'",
+                        "steps.evaluation.outcome == 'success'",
+                        "steps.prediction.outcome == 'success'"):
+            self.assertIn(outcome, save_block)
+        self.assertIn('git add -- "$path"', save_block)
+        self.assertNotIn("git add -A", save_block)
+        self.assertIn("535.ods", save_block)
+        self.assertIn("analytics.json", save_block)
+        self.assertIn("predictions_log.jsonl", save_block)
+        self.assertIn("git push origin HEAD:main", save_block)
+
+    def test_failure_report_runs_even_after_continue_on_error(self):
+        self.assertIn("if: always() && (", self.workflow)
+        self.assertIn("steps.analytics.outcome == 'failure'", self.workflow)
+        self.assertIn("steps.evaluation.outcome == 'failure'", self.workflow)
+        self.assertIn("steps.prediction.outcome == 'failure'", self.workflow)
 
     def test_v3_snapshot_publish_is_branch_only_and_allowlisted(self):
         workflow = (ROOT / ".github" / "workflows" / "publish-v3-snapshots.yml").read_text(encoding="utf-8")
