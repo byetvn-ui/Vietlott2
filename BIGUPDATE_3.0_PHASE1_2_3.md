@@ -127,3 +127,12 @@ Browser end-to-end validation remains a release gate. No merge or deployment to 
 - Freshness-aware Playwright suite split into isolated Chromium and WebKit jobs. Chromium job in run #9 passed 6/6 including snapshot-vs-data.js freshness checks; WebKit browser installation remains in progress at this update.
 - Run #9: https://github.com/byetvn-ui/Vietlott2/actions/runs/47889947536.
 - Do not close the release browser gate until the WebKit job also completes successfully. The data reconciliation/61-test Phase 9 regression suite is already green.
+## Phase 10 — Release Candidate checkpoint
+
+- Original Lồng cầu and Lồng cầu Hard algorithms are ported into a separate preview/backtest module; original UI tools and saved browser history remain intact.
+- Hard-versus-Lồng-cầu is the only direct legacy inference (two-sided p, BH across 3 games). V3 raw rates against legacy are descriptive because V3 has a different number-coverage policy; V3 inference remains coverage-matched random.
+- Validation #55 passed 71/71 tests: https://github.com/byetvn-ui/Vietlott2/actions/runs/47899398022.
+- E2E #12 passed 7/7 Chromium and 7/7 WebKit tests: https://github.com/byetvn-ui/Vietlott2/actions/runs/47899397862.
+- Snapshot Publisher #26 succeeded: https://github.com/byetvn-ui/Vietlott2/actions/runs/47899130217. Final corrected two-sided legacy snapshot remains queued under Publisher #28; old Publisher #18 still occupies the older queue.
+- Full status: [Phase 10 Release Candidate](BIGUPDATE_3.0_PHASE10_RELEASE_CANDIDATE.md).
+- Production remains HOLD. No merge, updater run or deployment to main was performed.

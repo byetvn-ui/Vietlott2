@@ -1,0 +1,114 @@
+# Vietlott2 Big Update 3.0 — Phase 10 Release Candidate
+
+Date: 2026-12-08  
+Branch: `bigupdate-3.0`  
+Disposition: **RC code ready · final generated snapshot gate pending · production release HOLD**
+
+## 1. Product scope now present on the feature branch
+
+Big Update 3.0 retains the legacy Vietlott2 interface and adds the v3 research layer:
+
+- Analytics Engine v3: frequency windows, gap/cycle profiles, pairs/triples, distribution checks and game-specific 535 hour split.
+- Prediction Engine v3: five reproducible preview strategies and diversity/overlap metadata; preview does not append to the locked prediction log.
+- Evaluation Engine v3: strict walk-forward, five-ticket coverage-matched random control, separate bonus evaluation, and multiple-testing adjustment.
+- V3 Lab: reads separate versioned snapshots and presents analytics, evaluation and previews beside the old UI.
+- Legacy random methods: the original browser Lồng cầu and Lồng cầu Hard generators were inspected in `index.html` and ported into `legacy_random_methods.py`; both are available as separate five-ticket preview sets and are evaluated walk-forward.
+- Operational safety: updater is branch-guarded, downstream stages fail closed, save/push is covered by failure reporting, and publisher uses a restricted three-file snapshot allowlist.
+- Browser testing: Playwright Chromium and WebKit matrix, mobile/desktop layout, service worker and snapshot freshness checks.
+
+## 2. Legacy Lồng cầu parity
+
+The port follows the original browser implementation:
+
+- **Lồng cầu:** five lines; uniform selection without replacement within each line; default `distinct=false`, so lines may overlap each other.
+- **Lồng cầu Hard:** five weighted lines, in order: recent hot, longest gap, all-time frequency, the 40/30/30 composite z-score, and normalized hot-plus-gap.
+- **Hard window:** 20 draws, matching the original UI default.
+- **Bonus rules:** Power 6/55 auxiliary number excludes that line's six main numbers; Lotto 5/35 special number may overlap the five main numbers; Mega 6/45 has no bonus.
+- Python uses a seeded PRNG for repeatable Monte Carlo sampling. It reproduces the sampling distributions, not the exact entropy sequence produced by browser `crypto.getRandomValues`.
+- Existing localStorage spin history on a user's browser is not accessible from this repository and has not been overwritten or migrated.
+
+## 3. Fair statistical interpretation
+
+The direct legacy inferential comparison is **Hard versus uniform Lồng cầu only**. Both use five lines and the legacy `distinct=false` rule.
+
+V3 has a different portfolio policy: a pairwise-overlap cap and higher unique-number coverage. Therefore raw V3-versus-legacy hit rates are descriptive only; V3's inferential comparison remains its separate random control matched to V3's exact coverage and overlap rules.
+
+Legacy Hard-versus-Lồng-cầu inference now uses two-sided normal-approximation p-values and Benjamini-Hochberg correction across three game-level hypotheses. The updated UI reads `two_sided_p_approx`; the refreshed `evaluation_v3.json` must carry the corresponding three-hypothesis family and q-values before the final browser gate can close.
+
+Previously published full-history exploratory rates (60 Monte Carlo replicates per target, Hard window 20) were:
+
+| Game | Lồng cầu: ≥1 line with ≥2 main hits | Hard: same metric | Hard − Lồng cầu |
+|---|---:|---:|---:|
+| 535 | 52.813% | 52.615% | −0.198 pp |
+| 645 | 62.070% | 61.291% | −0.779 pp |
+| 655 | 47.864% | 47.987% | +0.124 pp |
+
+The prior CI for 645 was entirely below zero; the 535 and 655 intervals included zero. The next publisher run will regenerate the canonical two-sided p/q fields. Do not interpret the above as evidence that Hard improves winning odds; this metric is portfolio-level historical hit frequency, not a jackpot guarantee.
+
+V3 versus its own coverage-matched random control in the reconciled full-history snapshot:
+- 535: −2.09 percentage points
+- 645: +0.11 percentage points
+- 655: −0.84 percentage points
+
+No stable V3 advantage over its matched random control has been established.
+
+## 4. Latest successful verification
+
+- **V3 Validation #55:** 71 unit/regression tests passed; Analytics, preview generation and bounded walk-forward smoke checks passed.  
+  https://github.com/byetvn-ui/Vietlott2/actions/runs/47899398022
+- **Phase 8 E2E #12:** 7/7 Chromium and 7/7 WebKit tests passed, including the legacy method preview and backtest display on the preceding snapshot schema.  
+  https://github.com/byetvn-ui/Vietlott2/actions/runs/47899397862
+- **Snapshot Publisher #26:** succeeded, including complete tests, source audit, snapshot generation, validation and allowlisted push.  
+  https://github.com/byetvn-ui/Vietlott2/actions/runs/47899130217
+
+## 5. Final snapshot and runner status
+
+The latest engine/UI code now expects:
+- three Hard-versus-Lồng-cầu hypotheses in the BH family;
+- a two-sided p-value for each game;
+- a matching q-value;
+- V3-versus-legacy rates shown descriptively only.
+
+The currently committed `evaluation_v3.json` is still from the prior nine-hypothesis snapshot. It does not yet contain the final two-sided p/q family. The release-candidate publisher is waiting for an Actions runner:
+
+- **Publisher #28:** queued in the isolated release-candidate concurrency group.  
+  https://github.com/byetvn-ui/Vietlott2/actions/runs/47900088015
+- **Publisher #27:** pending behind a stale publisher run.  
+  https://github.com/byetvn-ui/Vietlott2/actions/runs/47899397753
+- **Publisher #18:** old run still reports in progress at its full test step, without new log progress.  
+  https://github.com/byetvn-ui/Vietlott2/actions/runs/47894231742
+
+GitHub also returned startup failures before jobs were created for one validation and one E2E attempt:
+- https://github.com/byetvn-ui/Vietlott2/actions/runs/47899960026
+- https://github.com/byetvn-ui/Vietlott2/actions/runs/47900136810
+
+These are runner startup/queue conditions, not failed assertions. No workflow was force-pushed or bypassed.
+
+## 6. Data and repository safety
+
+The seven reconciled production data/history files have been checked byte-for-byte against `main`:
+- `535.ods`, `645.ods`, `655.ods`
+- `data.js`, `analytics.json`, `evaluation.json`
+- `predictions_log.jsonl`, `sync_audit.jsonl`, `winners.json`
+
+The earlier append-only guard proves the historical prefix of the locked prediction log and sync audit remains byte-identical. The latest source audit #20 passed with all three ODS histories matching `data.js`, no duplicate keys and no invalid rows:
+https://github.com/byetvn-ui/Vietlott2/actions/runs/47886753733
+
+At the last comparison:
+- `main`: `18e660dcfd09b66f5fa77d36d0a5eda7f465cc19`
+- feature branch before this report commit: `ecb74fc1c960905be00fac604c099d00615c7dd0`
+- feature was 123 commits ahead / 5 behind, 40 changed paths, 0 deleted paths.
+- all nine data/history blobs listed in the final reconciliation check were identical between branches.
+
+No merge, rebase onto `main`, production updater run or Pages deployment was performed. The main-branch ancestry gap remains an explicit release step requiring owner approval.
+
+## 7. Release decision
+
+**Feature implementation: ready for release-candidate review.**  
+**Data reconciliation: pass.**  
+**Unit/regression: pass.**  
+**Chromium/WebKit baseline: pass.**  
+**Final two-sided legacy snapshot + post-snapshot E2E: pending.**  
+**Production release: HOLD.**
+
+Do not merge or deploy until Publisher #28/#27 has produced the final snapshot with family size 3 and two-sided p/q values, a subsequent E2E run confirms that exact snapshot on Chromium and WebKit, and the owner explicitly authorizes release.
