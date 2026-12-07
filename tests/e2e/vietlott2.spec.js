@@ -70,6 +70,15 @@ test("v3 snapshot files are reachable and schema-consistent", async ({ app }) =>
       const response = await fetch(path, { cache: "no-store" });
       output[path] = { status: response.status, body: response.ok ? await response.json() : null };
     }
+    const datasets = window.LOTTO_DATA?.games || {};
+    output.__data = Object.fromEntries(Object.entries(datasets).map(([game, value]) => {
+      const rows = value.rows || [];
+      const latest = rows[0] || null;
+      return [game, {
+        count: rows.length,
+        latest: latest ? (game === "535" ? latest.d + "T" + latest.h : latest.d) : null
+      }];
+    }));
     return output;
   });
 
@@ -81,9 +90,15 @@ test("v3 snapshot files are reachable and schema-consistent", async ({ app }) =>
   expect(result["predictions_v3_preview.json"].body.engine_version).toBe(3);
 
   for (const game of ["655", "645", "535"]) {
-    expect(result["analytics_v3.json"].body.games[game].draw_count).toBeGreaterThan(0);
-    expect(result["evaluation_v3.json"].body.games[game].draws_evaluated).toBeGreaterThan(0);
-    const tickets = result["predictions_v3_preview.json"].body.games[game].tickets;
+    const source = result.__data[game];
+    expect(source.count, game + " source row count").toBeGreaterThan(0);
+    expect(result["analytics_v3.json"].body.games[game].draw_count).toBe(source.count);
+    expect(result["analytics_v3.json"].body.games[game].latest_draw).toBe(source.latest);
+    const minTraining = result["evaluation_v3.json"].body.parameters.minimum_training_draws;
+    expect(result["evaluation_v3.json"].body.games[game].draws_evaluated).toBe(source.count - minTraining);
+    const preview = result["predictions_v3_preview.json"].body.games[game];
+    expect(preview.source_latest_draw).toBe(source.latest);
+    const tickets = preview.tickets;
     expect(tickets).toHaveLength(5);
     const mainCount = game === "535" ? 5 : 6;
     for (const ticket of tickets) {

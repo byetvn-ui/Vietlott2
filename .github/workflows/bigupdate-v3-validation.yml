@@ -11,6 +11,7 @@ on:
       - "tests/test_ui_structure.py"
       - "tests/test_workflow_guards.py"
       - "tests/test_workflow_failure_injection.py"
+      - "tests/test_phase9_reconciliation.py"
       - ".github/workflows/publish-v3-snapshots.yml"
       - ".github/workflows/update.yml"
       - "index.html"
