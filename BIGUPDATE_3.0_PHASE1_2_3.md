@@ -96,3 +96,15 @@ The hardened production workflow has not been run against live production data, 
 - Full report: [BIGUPDATE_3.0_PHASE7_RELEASE_READINESS.md](BIGUPDATE_3.0_PHASE7_RELEASE_READINESS.md).
 
 Browser end-to-end validation remains a release gate. No merge or deployment to main has been performed.
+
+## Phase 8 — browser E2E and regression
+
+- Added Playwright browser tests and a dedicated GitHub Actions workflow using a local static HTTP server.
+- Ran six end-to-end/regression cases on Chromium and the same six on WebKit: **12/12 passed**.
+- Coverage: six legacy tabs, all three game selectors, V3 Lab for 655/645/535, five preview tickets per game, v3 snapshot HTTP/schema and ticket constraints, Service Worker cache `vietlott-v9` plus `v3_lab.js`, and mobile/desktop layouts.
+- The successful run checked out the exact triggering commit and uploaded the HTML report/diagnostics: [Phase 8 run #5](https://github.com/byetvn-ui/Vietlott2/actions/runs/47884974505).
+- Browser engine coverage does not equal physical iPhone Safari testing; backend APIs are outside this local static-site run.
+- A comparison found three bot result-update commits on `main` after the original Phase 0 baseline. Feature branch is 86 ahead / 3 behind, with 0 deleted paths. These new data updates require reconciliation before promotion; do not overwrite them.
+- Full report: [BIGUPDATE_3.0_PHASE8_BROWSER_E2E.md](BIGUPDATE_3.0_PHASE8_BROWSER_E2E.md).
+
+**Phase 8 browser gate: PASS. Overall release remains HOLD** until latest production draw data is reconciled, backend integration is tested, and the owner authorizes promotion. No merge, rebase onto main, or Pages deployment was performed.
