@@ -123,6 +123,12 @@
     const bonus = data.bonus_evaluation;
     const mainQ = paired.any_ticket_ge2_bh_q_value;
     const legacy = data.legacy_method_comparison;
+    const legacySnapshotReady = payload.legacy_multiple_testing?.family_size === 3 &&
+      ["655", "645", "535"].every(code => {
+        const metric = payload.games?.[code]?.legacy_method_comparison
+          ?.paired_comparisons?.hard_minus_cage?.any_ticket_ge2;
+        return metric?.two_sided_p_approx != null && metric?.bh_q_value != null;
+      });
     const methodSummary = (name, method) => {
       if (!method) return "";
       const meanHits = method.mean_hits_per_ticket == null
@@ -134,7 +140,7 @@
         ' · Jackpot/Độc đắc: ' + pct(method.top_prize_rate) +
         ' · Bình quân số trúng/vé: ' + esc(meanHits) + '</p></div>';
     };
-    const legacyComparison = legacy?.paired_comparisons ? (() => {
+    const legacyComparison = legacySnapshotReady && legacy?.paired_comparisons ? (() => {
       const comparisons = legacy.paired_comparisons;
       // The Hard-versus-cage comparison displays the two-sided p-value produced by the walk-forward evaluation.
       const line = (label, key) => {
@@ -157,7 +163,7 @@
         line("Hard − Lồng cầu (p hai phía)", "hard_minus_cage") +
         '<p class="hint">V3 có độ phủ số và giới hạn trùng khác hai phương pháp cũ, nên tỷ lệ V3 ở trên chỉ mang tính mô tả trong bảng này. V3 được kiểm định bằng random ghép đúng độ phủ ở phần trên.</p>' +
         '<p class="hint">Q-value đã hiệu chỉnh Benjamini–Hochberg trên 3 phép so sánh Hard-vs-Lồng-cầu (mỗi game một phép). Python dùng PRNG có seed để tái lập phân phối lấy mẫu, không tái tạo đúng chuỗi crypto ngẫu nhiên từng lần bấm trên trình duyệt.</p></section>';
-    })() : '<p class="hint" id="labV3LegacyEvaluation">Chưa có backtest Lồng cầu/Hard trong snapshot này.</p>';
+    })() : '<section id="labV3LegacyEvaluation" class="note"><b>Backtest Lồng cầu cũ</b><p class="hint">Snapshot p hai phía / BH family 3 đang chờ publisher cập nhật. Tạm ẩn q-value của snapshot cũ để tránh diễn giải sai; các dãy preview vẫn hoạt động.</p></section>';
     return [
       '<p class="hint">Walk-forward ' + esc(data.draws_evaluated) +
         ' kỳ · pool ' + esc(data.candidate_pool_per_strategy) + ' ứng viên/chiến lược.</p>',
