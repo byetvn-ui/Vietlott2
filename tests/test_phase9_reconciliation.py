@@ -7,7 +7,7 @@ from pathlib import Path
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-MANIFEST = json.loads((ROOT / "PHASE9_RECONCILIATION_BASELINE.json").read_text(encoding="utf-8"))
+MANIFEST = json.loads((ROOT / "docs" / "PHASE9_RECONCILIATION_BASELINE.json").read_text(encoding="utf-8"))
 
 
 def git_blob_sha(data: bytes) -> str:
