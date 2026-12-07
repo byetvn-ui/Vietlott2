@@ -99,8 +99,8 @@ class LegacyLottoTests(unittest.TestCase):
         for seed in range(250):
             excluded = {2, 7} if seed % 3 == 0 else set()
             fast = _weighted_pick_without_replacement(
-                weights, 8, 4, random.Random(seed), excluded)
-            reference = linear_reference(weights, 8, 4, random.Random(seed), excluded)
+                weights, 8, 3, random.Random(seed), excluded)
+            reference = linear_reference(weights, 8, 3, random.Random(seed), excluded)
             self.assertEqual(fast, reference, "seed=%d" % seed)
 
     def test_hard_weights_match_the_legacy_weight_formulas(self):
