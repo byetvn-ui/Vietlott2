@@ -30,7 +30,6 @@ class WorkflowGuardTests(unittest.TestCase):
         self.assertIn("if: steps.sync.outcome == 'success'", workflow)
         self.assertIn("python3 -m unittest tests.test_data_integrity -v", workflow)
         self.assertIn("python3 scripts/phase0_audit.py", workflow)
-        self.assertIn('audit.get("exact_history_match")', workflow) if False else None
         self.assertIn('result.get("exact_history_match") is True', workflow)
         self.assertIn('result.get("duplicate_draw_keys") == 0', workflow)
         self.assertNotIn("steps.integrity", workflow, "stale step id must not return")
