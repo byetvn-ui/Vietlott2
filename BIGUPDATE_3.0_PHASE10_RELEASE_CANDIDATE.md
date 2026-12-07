@@ -112,3 +112,21 @@ No merge, rebase onto `main`, production updater run or Pages deployment was per
 **Production release: HOLD.**
 
 Do not merge or deploy until Publisher #28/#27 has produced the final snapshot with family size 3 and two-sided p/q values, a subsequent E2E run confirms that exact snapshot on Chromium and WebKit, and the owner explicitly authorizes release.
+
+## 8. Post-check: main branch restoration and current runner queue
+
+A test-file write was accidentally sent to the default branch because the optional branch argument was omitted on one GitHub Contents API call. The commit `6bcbd248935bac89ccaa491c02408b4b3f383790` added only `tests/e2e/vietlott2.spec.js`; it did not change application code or draw data. This was immediately reverted by deleting that newly added file on main in commit `f11e1997680fa628ab3e55ce263d53eace2bee86`.
+
+Final verification compared `main` at `f11e199...` with its pre-incident parent `18e660dc...`: **zero changed paths**. Therefore the main tree is restored byte-for-byte to its pre-incident content. The two automatic Pages workflows for the add/revert commits are queued; the revert build is expected to restore the same site content. They are monitored separately and were not manually dispatched.
+
+At this checkpoint:
+- `main`: `f11e1997680fa628ab3e55ce263d53eace2bee86`; tree identical to `18e660dc...`.
+- `bigupdate-3.0`: `c9f76039b76cce9ce6e09b4a7fb035ff589d6591`.
+- Compare: 125 ahead / 7 behind, 41 changed paths, 0 deleted paths. The extra behind commits include result updates and add/revert-only commits; the nine data/history file blobs were confirmed identical to main before the revert.
+- Publisher #28 is queued in the isolated release-candidate concurrency group: https://github.com/byetvn-ui/Vietlott2/actions/runs/47900088015.
+- Publisher #27 remains pending behind old publisher #18; #18 still reports in progress at the full test-suite step with no new log progress.
+- Runner startup failures were returned for Validation #54's later follow-up attempt and E2E attempt on the two-sided UI change. The successful Validation #55 and E2E #12 remain the latest completed green runs on their checked-out commit.
+
+The current committed `evaluation_v3.json` is still the earlier family-size-9 snapshot. The code/UI now expect family size 3 and two-sided p-values. Do not close the release gate until publisher #28 (or #27 after queue release) publishes the corrected snapshot and a follow-up Chromium/WebKit E2E run verifies the family-size-3/two-sided-p/q schema.
+
+**Disposition remains HOLD.** No merge, rebase onto main, production updater execution or intentional Pages deployment was performed.
