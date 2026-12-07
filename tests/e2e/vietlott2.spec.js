@@ -94,7 +94,7 @@ test("v3 snapshot files are reachable and schema-consistent", async ({ app }) =>
     expect(source.count, game + " source row count").toBeGreaterThan(0);
     expect(result["analytics_v3.json"].body.games[game].draw_count).toBe(source.count);
     expect(result["analytics_v3.json"].body.games[game].latest_draw).toBe(source.latest);
-    const minTraining = result["evaluation_v3.json"].body.parameters.minimum_training_draws;
+    const minTraining = result["evaluation_v3.json"].body.games[game].minimum_training_draws;
     expect(result["evaluation_v3.json"].body.games[game].draws_evaluated).toBe(source.count - minTraining);
     const preview = result["predictions_v3_preview.json"].body.games[game];
     expect(preview.source_latest_draw).toBe(source.latest);
