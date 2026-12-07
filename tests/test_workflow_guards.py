@@ -7,7 +7,6 @@ critical step has succeeded.
 from pathlib import Path
 import ast
 import os
-import re
 import subprocess
 import textwrap
 import unittest
@@ -94,14 +93,12 @@ class WorkflowGuardTests(unittest.TestCase):
         save_index = workflow.index("- name: Lưu thay đổi")
         report_index = workflow.index("- name: Báo lỗi nếu thất bại")
         save_block = workflow[save_index:report_index]
-        shell_match = re.search(r"ALLOWLIST=\\(\\s*(.*?)\\s*\\)", save_block, re.S)
-        python_match = re.search(r"allowed = \\{\\s*(.*?)\\s*\\}", save_block, re.S)
-        self.assertIsNotNone(shell_match)
-        self.assertIsNotNone(python_match)
+        shell_block = save_block.split("ALLOWLIST=(", 1)[1].split(")", 1)[0]
+        python_block = save_block.split("allowed = {", 1)[1].split("\\n          }", 1)[0]
         shell_allowlist = {
-            line.strip() for line in shell_match.group(1).splitlines() if line.strip()
+            line.strip() for line in shell_block.splitlines() if line.strip()
         }
-        python_allowlist = ast.literal_eval("{" + python_match.group(1) + "}")
+        python_allowlist = ast.literal_eval("{" + python_block + "}")
         self.assertEqual(shell_allowlist, python_allowlist)
         self.assertNotIn("sync.log", shell_allowlist)
         self.assertFalse(any(path.endswith(".bak") for path in shell_allowlist))
