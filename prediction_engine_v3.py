@@ -14,11 +14,11 @@ from legacy_random_methods import DEFAULT_WINDOW as LEGACY_DEFAULT_WINDOW, build
 GAMES = ("655", "645", "535")
 ALGORITHM_VERSION = "portfolio-v3.0"
 STRATEGIES = (
-    ("random_control", "Random control"),
-    ("recent_weighted", "Recent weighted"),
-    ("hot_rank", "Recent frequency rank"),
-    ("composite", "Composite historical score"),
-    ("coverage", "Coverage-oriented diversification")
+    ("random_control", "Đối chứng ngẫu nhiên"),
+    ("recent_weighted", "Ưu tiên tần suất gần đây"),
+    ("hot_rank", "Xếp hạng theo tần suất gần đây"),
+    ("composite", "Điểm tổng hợp lịch sử"),
+    ("coverage", "Đa dạng hóa độ phủ")
 )
 
 
@@ -211,7 +211,7 @@ def build_preview(game, rows, target_draw=None, candidate_count=320, seed=None):
         },
         "diversity": diversity, "tickets": tickets,
         "legacy_methods": legacy_methods,
-        "disclaimer": "Preview nghiên cứu. Các kỳ quay độc lập; lịch sử và đa dạng hóa không chứng minh xác suất trúng cao hơn."
+        "disclaimer": "Bản xem trước phục vụ nghiên cứu. Các kỳ quay độc lập; dữ liệu lịch sử và việc đa dạng hóa không chứng minh xác suất trúng cao hơn."
     }
 
 
