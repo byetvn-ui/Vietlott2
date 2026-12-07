@@ -138,6 +138,153 @@
           "bonus": 46
         }
       ],
+      "legacy_methods": {
+        "default_distinct": false,
+        "lottery_cage": {
+          "name": "Lồng cầu",
+          "distinct": false,
+          "tickets": [
+            {
+              "strategy": "uniform",
+              "label": "Lồng cầu · Dãy 1",
+              "numbers": [
+                1,
+                7,
+                8,
+                31,
+                40,
+                50
+              ],
+              "bonus": 32
+            },
+            {
+              "strategy": "uniform",
+              "label": "Lồng cầu · Dãy 2",
+              "numbers": [
+                5,
+                19,
+                24,
+                49,
+                51,
+                53
+              ],
+              "bonus": 32
+            },
+            {
+              "strategy": "uniform",
+              "label": "Lồng cầu · Dãy 3",
+              "numbers": [
+                23,
+                31,
+                42,
+                47,
+                52,
+                54
+              ],
+              "bonus": 10
+            },
+            {
+              "strategy": "uniform",
+              "label": "Lồng cầu · Dãy 4",
+              "numbers": [
+                15,
+                21,
+                22,
+                32,
+                41,
+                42
+              ],
+              "bonus": 37
+            },
+            {
+              "strategy": "uniform",
+              "label": "Lồng cầu · Dãy 5",
+              "numbers": [
+                5,
+                8,
+                22,
+                23,
+                24,
+                52
+              ],
+              "bonus": 44
+            }
+          ]
+        },
+        "lottery_cage_hard": {
+          "name": "Lồng cầu Hard",
+          "window": 20,
+          "distinct": false,
+          "tickets": [
+            {
+              "strategy": "hot",
+              "label": "🔥 Số nóng",
+              "numbers": [
+                18,
+                22,
+                36,
+                50,
+                53,
+                54
+              ],
+              "bonus": 45
+            },
+            {
+              "strategy": "overdue",
+              "label": "⏳ Lâu chưa ra",
+              "numbers": [
+                15,
+                22,
+                26,
+                29,
+                33,
+                54
+              ],
+              "bonus": 8
+            },
+            {
+              "strategy": "all_time",
+              "label": "📚 Toàn thời gian",
+              "numbers": [
+                6,
+                17,
+                23,
+                41,
+                43,
+                50
+              ],
+              "bonus": 12
+            },
+            {
+              "strategy": "composite",
+              "label": "⚖️ Điểm tổng hợp",
+              "numbers": [
+                11,
+                22,
+                40,
+                41,
+                45,
+                50
+              ],
+              "bonus": 7
+            },
+            {
+              "strategy": "hot_overdue",
+              "label": "🔀 Nóng + lâu chưa ra",
+              "numbers": [
+                6,
+                7,
+                15,
+                30,
+                38,
+                54
+              ],
+              "bonus": 24
+            }
+          ]
+        },
+        "disclaimer": "Preview nghiên cứu, không phải vé đã khóa. Lồng cầu bốc đều; Lồng cầu Hard dùng năm bộ trọng số lịch sử. Các kỳ quay độc lập."
+      },
       "disclaimer": "Preview nghiên cứu. Các kỳ quay độc lập; lịch sử và đa dạng hóa không chứng minh xác suất trúng cao hơn."
     },
     "645": {
@@ -274,6 +421,153 @@
           "bonus": null
         }
       ],
+      "legacy_methods": {
+        "default_distinct": false,
+        "lottery_cage": {
+          "name": "Lồng cầu",
+          "distinct": false,
+          "tickets": [
+            {
+              "strategy": "uniform",
+              "label": "Lồng cầu · Dãy 1",
+              "numbers": [
+                20,
+                26,
+                27,
+                28,
+                42,
+                43
+              ],
+              "bonus": null
+            },
+            {
+              "strategy": "uniform",
+              "label": "Lồng cầu · Dãy 2",
+              "numbers": [
+                2,
+                11,
+                13,
+                20,
+                23,
+                30
+              ],
+              "bonus": null
+            },
+            {
+              "strategy": "uniform",
+              "label": "Lồng cầu · Dãy 3",
+              "numbers": [
+                16,
+                19,
+                25,
+                33,
+                41,
+                45
+              ],
+              "bonus": null
+            },
+            {
+              "strategy": "uniform",
+              "label": "Lồng cầu · Dãy 4",
+              "numbers": [
+                1,
+                16,
+                21,
+                22,
+                28,
+                40
+              ],
+              "bonus": null
+            },
+            {
+              "strategy": "uniform",
+              "label": "Lồng cầu · Dãy 5",
+              "numbers": [
+                6,
+                8,
+                21,
+                26,
+                33,
+                44
+              ],
+              "bonus": null
+            }
+          ]
+        },
+        "lottery_cage_hard": {
+          "name": "Lồng cầu Hard",
+          "window": 20,
+          "distinct": false,
+          "tickets": [
+            {
+              "strategy": "hot",
+              "label": "🔥 Số nóng",
+              "numbers": [
+                4,
+                8,
+                17,
+                33,
+                39,
+                45
+              ],
+              "bonus": null
+            },
+            {
+              "strategy": "overdue",
+              "label": "⏳ Lâu chưa ra",
+              "numbers": [
+                12,
+                19,
+                37,
+                40,
+                41,
+                42
+              ],
+              "bonus": null
+            },
+            {
+              "strategy": "all_time",
+              "label": "📚 Toàn thời gian",
+              "numbers": [
+                1,
+                6,
+                7,
+                24,
+                35,
+                41
+              ],
+              "bonus": null
+            },
+            {
+              "strategy": "composite",
+              "label": "⚖️ Điểm tổng hợp",
+              "numbers": [
+                1,
+                14,
+                23,
+                28,
+                36,
+                39
+              ],
+              "bonus": null
+            },
+            {
+              "strategy": "hot_overdue",
+              "label": "🔀 Nóng + lâu chưa ra",
+              "numbers": [
+                9,
+                18,
+                21,
+                36,
+                43,
+                45
+              ],
+              "bonus": null
+            }
+          ]
+        },
+        "disclaimer": "Preview nghiên cứu, không phải vé đã khóa. Lồng cầu bốc đều; Lồng cầu Hard dùng năm bộ trọng số lịch sử. Các kỳ quay độc lập."
+      },
       "disclaimer": "Preview nghiên cứu. Các kỳ quay độc lập; lịch sử và đa dạng hóa không chứng minh xác suất trúng cao hơn."
     },
     "535": {
@@ -408,6 +702,143 @@
           "bonus": 8
         }
       ],
+      "legacy_methods": {
+        "default_distinct": false,
+        "lottery_cage": {
+          "name": "Lồng cầu",
+          "distinct": false,
+          "tickets": [
+            {
+              "strategy": "uniform",
+              "label": "Lồng cầu · Dãy 1",
+              "numbers": [
+                5,
+                8,
+                9,
+                22,
+                33
+              ],
+              "bonus": 2
+            },
+            {
+              "strategy": "uniform",
+              "label": "Lồng cầu · Dãy 2",
+              "numbers": [
+                3,
+                16,
+                22,
+                24,
+                35
+              ],
+              "bonus": 10
+            },
+            {
+              "strategy": "uniform",
+              "label": "Lồng cầu · Dãy 3",
+              "numbers": [
+                1,
+                2,
+                7,
+                11,
+                35
+              ],
+              "bonus": 1
+            },
+            {
+              "strategy": "uniform",
+              "label": "Lồng cầu · Dãy 4",
+              "numbers": [
+                3,
+                6,
+                19,
+                22,
+                25
+              ],
+              "bonus": 1
+            },
+            {
+              "strategy": "uniform",
+              "label": "Lồng cầu · Dãy 5",
+              "numbers": [
+                5,
+                8,
+                11,
+                14,
+                33
+              ],
+              "bonus": 11
+            }
+          ]
+        },
+        "lottery_cage_hard": {
+          "name": "Lồng cầu Hard",
+          "window": 20,
+          "distinct": false,
+          "tickets": [
+            {
+              "strategy": "hot",
+              "label": "🔥 Số nóng",
+              "numbers": [
+                6,
+                14,
+                20,
+                30,
+                31
+              ],
+              "bonus": 5
+            },
+            {
+              "strategy": "overdue",
+              "label": "⏳ Lâu chưa ra",
+              "numbers": [
+                1,
+                2,
+                9,
+                22,
+                25
+              ],
+              "bonus": 10
+            },
+            {
+              "strategy": "all_time",
+              "label": "📚 Toàn thời gian",
+              "numbers": [
+                8,
+                13,
+                18,
+                20,
+                31
+              ],
+              "bonus": 8
+            },
+            {
+              "strategy": "composite",
+              "label": "⚖️ Điểm tổng hợp",
+              "numbers": [
+                1,
+                2,
+                8,
+                11,
+                20
+              ],
+              "bonus": 12
+            },
+            {
+              "strategy": "hot_overdue",
+              "label": "🔀 Nóng + lâu chưa ra",
+              "numbers": [
+                3,
+                24,
+                25,
+                32,
+                34
+              ],
+              "bonus": 5
+            }
+          ]
+        },
+        "disclaimer": "Preview nghiên cứu, không phải vé đã khóa. Lồng cầu bốc đều; Lồng cầu Hard dùng năm bộ trọng số lịch sử. Các kỳ quay độc lập."
+      },
       "disclaimer": "Preview nghiên cứu. Các kỳ quay độc lập; lịch sử và đa dạng hóa không chứng minh xác suất trúng cao hơn."
     }
   }
