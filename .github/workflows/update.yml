@@ -143,7 +143,7 @@ jobs:
               echo "::error::Push thất bại sau 3 lần thử."
               exit 1
             fi
-            echo "Remote main đã thay đổi hoặc push tạm thời thất bại; fetch/rebase rồi thử lại (${${attempt}}/3)."
+            echo "Remote main đã thay đổi hoặc push tạm thời thất bại; fetch/rebase rồi thử lại, lần $attempt/3."
             git fetch origin main
             if ! git rebase origin/main; then
               git rebase --abort || true
