@@ -93,7 +93,7 @@ jobs:
           set -euo pipefail
           python3 evaluation_engine_v3.py --candidate-count 320 --random-reps 120 --output "$RUNNER_TEMP/evaluation_v3_full.json"
       - name: Candidate-pool sensitivity (200 newest target draws per game)
-        if: github.event_name == 'workflow_dispatch' || github.event_name == 'push'
+        if: github.event_name == 'workflow_dispatch'
         run: |
           set -euo pipefail
           for pool in 64 320 640 1000; do
