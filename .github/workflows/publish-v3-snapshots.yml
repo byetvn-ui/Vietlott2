@@ -7,6 +7,7 @@ on:
       - "analytics_engine_v3.py"
       - "prediction_engine_v3.py"
       - "evaluation_engine_v3.py"
+      - "legacy_random_methods.py"
       - "scripts/phase0_audit.py"
       - "655.ods"
       - "645.ods"
@@ -23,7 +24,7 @@ concurrency:
 jobs:
   publish-v3-snapshots:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -56,7 +57,7 @@ jobs:
           set -euo pipefail
           python3 analytics_engine_v3.py --output analytics_v3.json
           python3 prediction_engine_v3.py --all --candidate-count 320 --output predictions_v3_preview.json
-          python3 evaluation_engine_v3.py --candidate-count 320 --random-reps 120 --output evaluation_v3.json
+          python3 evaluation_engine_v3.py --candidate-count 320 --random-reps 120 --legacy-random-reps 60 --output evaluation_v3.json
       - name: Validate v3 snapshots before staging
         run: |
           set -euo pipefail
@@ -76,8 +77,17 @@ jobs:
           assert set(evaluation["games"]) == expected
           assert set(predictions["games"]) == expected
           assert len(evaluation["multiple_testing"]["family"]) == 5
+          assert evaluation["legacy_multiple_testing"]["family_size"] == 3
           for game in expected:
               assert len(predictions["games"][game]["tickets"]) == 5
+              legacy_preview = predictions["games"][game]["legacy_methods"]
+              assert len(legacy_preview["lottery_cage"]["tickets"]) == 5
+              assert len(legacy_preview["lottery_cage_hard"]["tickets"]) == 5
+              legacy_eval = evaluation["games"][game]["legacy_method_comparison"]
+              assert legacy_eval["draws_evaluated"] == evaluation["games"][game]["draws_evaluated"]
+              assert legacy_eval["lottery_cage"]["ticket_count"] == 5
+              assert legacy_eval["lottery_cage_hard"]["ticket_count"] == 5
+              assert legacy_eval["protocol"]["legacy_hard_window"] == 20
               assert analytics["games"][game]["draw_count"] == analytics["history_validation"][game]["draw_count"]
               assert evaluation["games"][game]["draws_evaluated"] > 0
               assert evaluation["games"][game]["coverage_matched_random_control"]["coverage_match_rate"] == 1.0

@@ -90,6 +90,8 @@ class PredictionV3Tests(unittest.TestCase):
             "645", fake_rows("645"), target_draw="2099-01-01", candidate_count=64)
         self.assertEqual(preview["event_type"], "prediction_preview_v3")
         self.assertEqual(preview["parameters"]["ticket_count"], 5)
+        self.assertEqual(len(preview["legacy_methods"]["lottery_cage"]["tickets"]), 5)
+        self.assertEqual(len(preview["legacy_methods"]["lottery_cage_hard"]["tickets"]), 5)
         self.assertNotIn("predictions_log.jsonl", preview)
 
 

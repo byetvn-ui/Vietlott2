@@ -7,6 +7,7 @@ on:
       - "analytics_engine_v3.py"
       - "prediction_engine_v3.py"
       - "evaluation_engine_v3.py"
+      - "legacy_random_methods.py"
       - "tests/test_engines_v3.py"
       - "tests/test_ui_structure.py"
       - "tests/test_workflow_guards.py"
@@ -72,7 +73,7 @@ jobs:
       - name: Run bounded walk-forward v3 evaluation smoke test
         run: |
           set -euo pipefail
-          python3 evaluation_engine_v3.py --candidate-count 32 --random-reps 12 --max-targets 12 --output "$RUNNER_TEMP/evaluation_v3_smoke.json"
+          python3 evaluation_engine_v3.py --candidate-count 32 --random-reps 12 --max-targets 12 --legacy-random-reps 5 --output "$RUNNER_TEMP/evaluation_v3_smoke.json"
           python3 - "$RUNNER_TEMP/evaluation_v3_smoke.json" <<'PY'
           import json, sys
           with open(sys.argv[1], encoding="utf-8") as handle:
@@ -80,6 +81,10 @@ jobs:
           assert data["schema_version"] == 3
           assert set(data["games"]) == {"655", "645", "535"}
           assert all(value["draws_evaluated"] == 12 for value in data["games"].values())
+          assert data["legacy_multiple_testing"]["family_size"] == 3
+          assert all(value["legacy_method_comparison"]["lottery_cage"]["ticket_count"] == 5
+                     and value["legacy_method_comparison"]["lottery_cage_hard"]["ticket_count"] == 5
+                     for value in data["games"].values())
           PY
       - name: Run full-history walk-forward at the production candidate pool
         if: github.event_name == 'workflow_dispatch'
@@ -95,6 +100,7 @@ jobs:
               --candidate-count "${pool}" \
               --random-reps 40 \
               --max-targets 200 \
+              --legacy-random-reps 0 \
               --output "$RUNNER_TEMP/evaluation_v3_sensitivity_${pool}.json"
           done
       - name: Upload inspectable v3 validation artifacts

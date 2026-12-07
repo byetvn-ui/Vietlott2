@@ -10,6 +10,11 @@ import statistics
 
 import server
 from prediction_engine_v3 import build_five, stable_seed
+from legacy_random_methods import (
+    DEFAULT_WINDOW as LEGACY_DEFAULT_WINDOW,
+    build_lottery_cage_five,
+    build_lottery_cage_hard_five,
+)
 
 GAMES = ("655", "645", "535")
 MIN_TRAIN = 60
@@ -145,6 +150,201 @@ def bh_adjust(pvalues):
     return adjusted
 
 
+
+def _legacy_prize_tier(game, ticket, target):
+    """Mirror tierFor() in the legacy browser UI (index.html)."""
+    cfg = server.GAMES[game]
+    main_numbers = set(ticket["numbers"])
+    main_hits = len(main_numbers.intersection(target["n"]))
+    if game == "535":
+        special_hit = ticket.get("bonus") is not None and ticket.get("bonus") == target.get("b")
+        if main_hits == 5:
+            return "j1" if special_hit else "g1"
+        if main_hits == 4:
+            return "g2" if special_hit else "g3"
+        if main_hits == 3:
+            return "g4" if special_hit else "g5"
+        return "kk" if special_hit else None
+    if main_hits == cfg["main"]:
+        return "j1"
+    if (game == "655" and main_hits == cfg["main"] - 1
+            and target.get("b") and target["b"] in main_numbers):
+        return "j2"
+    if main_hits >= 3:
+        return "m%d" % main_hits
+    return None
+
+
+def _legacy_portfolio_metrics(game, portfolio, target):
+    cfg = server.GAMES[game]
+    hits = [len(set(ticket["numbers"]).intersection(target["n"])) for ticket in portfolio]
+    tiers = [_legacy_prize_tier(game, ticket, target) for ticket in portfolio]
+    first_prize_or_better = {
+        "655": {"j1", "j2", "m5"},
+        "645": {"j1", "m5"},
+        "535": {"j1", "g1"},
+    }[game]
+    pairwise = [
+        len(set(portfolio[i]["numbers"]).intersection(portfolio[j]["numbers"]))
+        for i in range(len(portfolio)) for j in range(i)
+    ]
+    bonus_hits = (
+        sum(ticket.get("bonus") is not None and ticket.get("bonus") == target.get("b")
+            for ticket in portfolio)
+        if cfg["bonus"] else 0
+    )
+    return {
+        "any_ticket_ge2": int(any(value >= 2 for value in hits)),
+        "ge2_ticket_count": sum(value >= 2 for value in hits),
+        "mean_hits_per_ticket": statistics.mean(hits),
+        "best_ticket_hits": max(hits),
+        "unique_main_number_coverage": len(set(
+            number for ticket in portfolio for number in ticket["numbers"])),
+        "mean_pairwise_overlap": statistics.mean(pairwise) if pairwise else 0.0,
+        "any_ticket_prize": int(any(tier is not None for tier in tiers)),
+        "first_prize_or_better": int(any(tier in first_prize_or_better for tier in tiers)),
+        "top_prize": int(any(tier == "j1" for tier in tiers)),
+        "prize_ticket_count": sum(tier is not None for tier in tiers),
+        "bonus_hit_rate": bonus_hits / len(portfolio) if portfolio else 0.0,
+        "bonus_hits_per_draw": bonus_hits,
+    }
+
+
+def evaluate_legacy_game(game, rows, random_reps=60, max_targets=None,
+                         legacy_window=LEGACY_DEFAULT_WINDOW,
+                         seed_namespace="legacy-lottery-methods-v1"):
+    """Walk-forward evaluation of the exact legacy default Lồng cầu and Hard algorithms."""
+    if random_reps < 1:
+        raise ValueError("legacy random_reps must be positive")
+    if legacy_window < 5:
+        raise ValueError("legacy window must be at least 5")
+    target_count = max(0, len(rows) - MIN_TRAIN)
+    if max_targets is not None:
+        target_count = min(target_count, max_targets)
+    if not target_count:
+        raise ValueError("%s: not enough history for legacy walk-forward" % game)
+
+    methods = ("lottery_cage", "lottery_cage_hard")
+    metric_keys = (
+        "any_ticket_ge2", "ge2_ticket_count", "mean_hits_per_ticket",
+        "best_ticket_hits", "unique_main_number_coverage",
+        "mean_pairwise_overlap", "any_ticket_prize",
+        "first_prize_or_better", "top_prize", "prize_ticket_count",
+        "bonus_hit_rate", "bonus_hits_per_draw",
+    )
+    by_target = {method: [] for method in methods}
+    paired_differences = {key: [] for key in metric_keys}
+
+    for target_index in range(target_count):
+        target = rows[target_index]
+        training = rows[target_index + 1:]
+        target_key = server.rowkey(game, target)
+        per_method = {method: [] for method in methods}
+        for replicate in range(random_reps):
+            cage_rng = random.Random(stable_seed(
+                seed_namespace, game, target_key, "lottery_cage", replicate))
+            hard_rng = random.Random(stable_seed(
+                seed_namespace, game, target_key, "lottery_cage_hard", replicate))
+            cage = build_lottery_cage_five(game, training, cage_rng, distinct=False)
+            hard = build_lottery_cage_hard_five(
+                game, training, hard_rng, window=legacy_window, distinct=False)
+            per_method["lottery_cage"].append(
+                _legacy_portfolio_metrics(game, cage, target))
+            per_method["lottery_cage_hard"].append(
+                _legacy_portfolio_metrics(game, hard, target))
+
+        target_averages = {}
+        for method in methods:
+            target_averages[method] = {
+                key: statistics.mean(item[key] for item in per_method[method])
+                for key in metric_keys
+            }
+            by_target[method].append(target_averages[method])
+        for key in metric_keys:
+            paired_differences[key].append(
+                target_averages["lottery_cage_hard"][key]
+                - target_averages["lottery_cage"][key]
+            )
+
+    def aggregate(items, key):
+        return statistics.mean(item[key] for item in items)
+
+    def method_summary(method):
+        samples = by_target[method]
+        return {
+            "ticket_count": 5,
+            "simulations_per_target": random_reps,
+            "draws_evaluated": target_count,
+            "any_ticket_ge2_rate": round(aggregate(samples, "any_ticket_ge2"), 6),
+            "mean_ge2_ticket_count": round(aggregate(samples, "ge2_ticket_count"), 6),
+            "mean_hits_per_ticket": round(aggregate(samples, "mean_hits_per_ticket"), 6),
+            "mean_best_ticket_hits": round(aggregate(samples, "best_ticket_hits"), 6),
+            "mean_unique_main_number_coverage": round(
+                aggregate(samples, "unique_main_number_coverage"), 6),
+            "mean_pairwise_overlap": round(aggregate(samples, "mean_pairwise_overlap"), 6),
+            "any_ticket_prize_rate": round(aggregate(samples, "any_ticket_prize"), 6),
+            "first_prize_or_better_rate": round(
+                aggregate(samples, "first_prize_or_better"), 6),
+            "top_prize_rate": round(aggregate(samples, "top_prize"), 6),
+            "mean_prize_tickets_per_draw": round(
+                aggregate(samples, "prize_ticket_count"), 6),
+            "auxiliary_bonus_hit_rate": round(aggregate(samples, "bonus_hit_rate"), 6),
+            "mean_auxiliary_bonus_hits_per_draw": round(
+                aggregate(samples, "bonus_hits_per_draw"), 6),
+        }
+
+    paired = {}
+    for key, differences in paired_differences.items():
+        paired[key] = {
+            "hard_minus_lottery_cage_diff": round(statistics.mean(differences), 6),
+            "ci95_normal": _normal_ci(differences),
+            "one_sided_p_approx": _normal_one_sided_p(differences),
+        }
+
+    return {
+        "protocol": {
+            "source": "Legacy browser algorithms in index.html: lcGen()/lhWeights()/lhGen().",
+            "walk_forward": "Target at index t uses only strictly older rows[t+1:].",
+            "ticket_count": 5,
+            "distinct_default": False,
+            "legacy_hard_window": max(5, min(len(rows) - 1, legacy_window)),
+            "simulations_per_target": random_reps,
+            "sampling": (
+                "Seeded Python PRNG for reproducibility; sampling distributions mirror "
+                "the browser crypto sampler. This is not the exact entropy stream."
+            ),
+            "lottery_cage": (
+                "Five independent uniform lines; main numbers are sampled without "
+                "replacement within a line; no cross-line overlap restriction."
+            ),
+            "lottery_cage_hard": (
+                "Five weighted lines: recent hot, longest gap, all-time frequency, "
+                "40/30/30 composite z-score, and normalized hot-plus-gap weights. "
+                "Weighted picks are without replacement within a line."
+            ),
+            "bonus_rules": (
+                "Power 6/55 auxiliary ball excludes that line's main numbers. Lotto 5/35 "
+                "special number may overlap its main numbers. Mega 6/45 has no bonus."
+            ),
+            "prize_scoring": (
+                "Mirrors legacy tierFor(): Power 6/55 Jackpot 2 requires the official "
+                "supplementary ball among the ticket's six main numbers; Lotto 5/35 "
+                "uses the separately picked special number."
+            ),
+        },
+        "draws_evaluated": target_count,
+        "lottery_cage": method_summary("lottery_cage"),
+        "lottery_cage_hard": method_summary("lottery_cage_hard"),
+        "paired_hard_minus_cage": paired,
+        "comparison_note": (
+            "Lồng cầu is the unconditioned uniform random reference. It differs from "
+            "v3's coverage-matched random control, which constrains portfolio coverage "
+            "and pairwise overlap to match the v3 portfolio."
+        ),
+    }
+
+
+
 def evaluate_game(game, rows, candidate_count=64, random_reps=120,
                   max_targets=None, seed_namespace="evaluation-v3"):
     if random_reps < 1:
@@ -278,12 +478,16 @@ def evaluate_game(game, rows, candidate_count=64, random_reps=120,
     return result
 
 
-def build_payload(candidate_count=64, random_reps=120, max_targets=None):
+def build_payload(candidate_count=64, random_reps=120, max_targets=None,
+                 legacy_window=LEGACY_DEFAULT_WINDOW, legacy_random_reps=60):
     games, signatures = {}, {}
     for game in GAMES:
         rows = server.read_ods(game)
         games[game] = evaluate_game(
             game, rows, candidate_count, random_reps, max_targets)
+        if legacy_random_reps:
+            games[game]["legacy_method_comparison"] = evaluate_legacy_game(
+                game, rows, legacy_random_reps, max_targets, legacy_window)
         digest = hashlib.sha256()
         with open(server.ods_path(game), "rb") as handle:
             digest.update(handle.read())
@@ -292,11 +496,17 @@ def build_payload(candidate_count=64, random_reps=120, max_targets=None):
         "".join(signatures[game] for game in GAMES).encode("ascii")).hexdigest()
     # One pre-declared primary family across the three games and available bonus tests.
     primary_pvalues = {}
+    legacy_primary_pvalues = {}
     for game, data in games.items():
         primary_pvalues[game + ".main.any_ticket_ge2"] = data["paired_comparison"]["any_ticket_ge2_one_sided_p_approx"]
         if "bonus_evaluation" in data:
             primary_pvalues[game + ".bonus.any_ticket_bonus_hit"] = data["bonus_evaluation"]["any_ticket_bonus_hit_one_sided_p_approx"]
+        if "legacy_method_comparison" in data:
+            legacy_primary_pvalues[game + ".legacy_hard_vs_cage.any_ticket_ge2"] = (
+                data["legacy_method_comparison"]["paired_hard_minus_cage"]
+                    ["any_ticket_ge2"]["one_sided_p_approx"])
     primary_qvalues = bh_adjust(primary_pvalues)
+    legacy_qvalues = bh_adjust(legacy_primary_pvalues) if legacy_primary_pvalues else {}
     for game, data in games.items():
         main_key = game + ".main.any_ticket_ge2"
         data["paired_comparison"]["any_ticket_ge2_bh_q_value"] = primary_qvalues[main_key]
@@ -305,12 +515,26 @@ def build_payload(candidate_count=64, random_reps=120, max_targets=None):
         if bonus_key in primary_qvalues:
             data["bonus_evaluation"]["any_ticket_bonus_hit_bh_q_value"] = primary_qvalues[bonus_key]
             data["bonus_evaluation"]["any_ticket_bonus_hit_significant_after_bh_0_05"] = primary_qvalues[bonus_key] < 0.05
+        legacy_key = game + ".legacy_hard_vs_cage.any_ticket_ge2"
+        if legacy_key in legacy_qvalues:
+            comparison = data["legacy_method_comparison"]["paired_hard_minus_cage"]["any_ticket_ge2"]
+            comparison["bh_q_value"] = legacy_qvalues[legacy_key]
+            comparison["significant_after_bh_0_05"] = legacy_qvalues[legacy_key] < 0.05
     return {
         "schema_version": 3, "engine_version": 3,
         "source_signature": combined, "source_sha256_by_game": signatures,
         "generated_at": server.now_vn().isoformat(timespec="seconds"),
         "parameters": {"candidate_count": candidate_count, "random_reps": random_reps,
-                       "max_targets": max_targets},
+                       "max_targets": max_targets, "legacy_window": legacy_window,
+                       "legacy_random_reps": legacy_random_reps},
+        "legacy_multiple_testing": {
+            "method": "Benjamini-Hochberg",
+            "family": sorted(legacy_primary_pvalues),
+            "family_size": len(legacy_primary_pvalues),
+            "alpha": 0.05,
+            "q_values": legacy_qvalues,
+            "interpretation": "Exploratory one-sided Hard-versus-Lồng cầu tests for any ticket with at least two main hits, corrected jointly across games."
+        },
         "multiple_testing": {
             "method": "Benjamini-Hochberg",
             "family": sorted(primary_pvalues),
@@ -330,12 +554,19 @@ def main():
     parser.add_argument("--candidate-count", type=int, default=64)
     parser.add_argument("--random-reps", type=int, default=120)
     parser.add_argument("--max-targets", type=int)
+    parser.add_argument("--legacy-window", type=int, default=LEGACY_DEFAULT_WINDOW,
+                        help="Lồng cầu Hard recent window (legacy UI default: 20)")
+    parser.add_argument("--legacy-random-reps", type=int, default=60,
+                        help="Seeded legacy Monte Carlo repetitions per target; 0 disables")
     args = parser.parse_args()
     if args.candidate_count < 32 or args.random_reps < 1:
         parser.error("candidate-count must be >=32 and random-reps must be positive")
     if args.max_targets is not None and args.max_targets < 1:
         parser.error("max-targets must be positive")
-    payload = build_payload(args.candidate_count, args.random_reps, args.max_targets)
+    if args.legacy_window < 5 or args.legacy_random_reps < 0:
+        parser.error("legacy-window must be >=5 and legacy-random-reps must be >=0")
+    payload = build_payload(args.candidate_count, args.random_reps, args.max_targets,
+                            args.legacy_window, args.legacy_random_reps)
     target = os.path.abspath(args.output)
     if os.path.basename(target) == "evaluation.json":
         raise SystemExit("Refusing to overwrite protected v2 evaluation.json")

@@ -9,6 +9,7 @@ import random
 from datetime import datetime, timedelta
 
 import server
+from legacy_random_methods import DEFAULT_WINDOW as LEGACY_DEFAULT_WINDOW, build_legacy_previews
 
 GAMES = ("655", "645", "535")
 ALGORITHM_VERSION = "portfolio-v3.0"
@@ -189,6 +190,12 @@ def build_preview(game, rows, target_draw=None, candidate_count=320, seed=None):
     if seed is None:
         seed = stable_seed(ALGORITHM_VERSION, game, target_draw, latest)
     tickets, diversity = build_five(game, rows, seed, candidate_count)
+    legacy_methods = build_legacy_previews(
+        game, rows,
+        stable_seed(seed, "legacy-lottery-cage"),
+        stable_seed(seed, "legacy-lottery-cage-hard"),
+        window=LEGACY_DEFAULT_WINDOW
+    )
     prediction_id = hashlib.sha256(
         ("%s|%s|%s|%s" % (game, target_draw, seed, ALGORITHM_VERSION)).encode()).hexdigest()[:20]
     cfg = server.GAMES[game]
@@ -203,6 +210,7 @@ def build_preview(game, rows, target_draw=None, candidate_count=320, seed=None):
             "bonus_range": [1, cfg.get("bmax", cfg["maxn"])] if cfg["bonus"] else None
         },
         "diversity": diversity, "tickets": tickets,
+        "legacy_methods": legacy_methods,
         "disclaimer": "Preview nghiên cứu. Các kỳ quay độc lập; lịch sử và đa dạng hóa không chứng minh xác suất trúng cao hơn."
     }
 
