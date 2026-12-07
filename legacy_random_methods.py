@@ -171,32 +171,37 @@ def build_lottery_cage_five(
     return tickets
 
 
-def build_lottery_cage_hard_five(
+def legacy_bonus_weights(game: str, rows: list[dict]) -> list[float] | None:
+    """Return the all-history auxiliary-ball weights used by legacy lhGen()."""
+    cfg = _validate_game_rows(game, rows)
+    if not cfg["bonus"]:
+        return None
+    bmax = _bonus_range(cfg)
+    bonus_counts = [0] * (bmax + 1)
+    for row in rows:
+        value = row.get("b")
+        if value:
+            bonus_counts[value] += 1
+    return [0.0] + [bonus_counts[n] + 1 for n in range(1, bmax + 1)]
+
+
+def build_lottery_cage_hard_from_weights(
     game: str,
-    rows: list[dict],
     rng: random.Random,
-    window: int = DEFAULT_WINDOW,
+    weight_sets: list[list[float]],
+    bonus_weights: list[float] | None,
     distinct: bool = False,
 ) -> list[dict]:
-    """Port lhWeights()+lhGen(): five weighted legacy strategies."""
-    cfg = _validate_game_rows(game, rows)
+    """Draw five Hard lines using precomputed history weights."""
+    if game not in server.GAMES:
+        raise ValueError("Unknown game: %s" % game)
+    cfg = server.GAMES[game]
     maximum, main_count = cfg["maxn"], cfg["main"]
-    weight_sets = legacy_hard_weights(game, rows, window)
+    if len(weight_sets) != len(HARD_METHODS):
+        raise ValueError("Hard strategy weight count does not equal five")
     used: set[int] = set()
-
-    bonus_weights = None
-    if cfg["bonus"]:
-        bmax = _bonus_range(cfg)
-        bonus_counts = [0] * (bmax + 1)
-        for row in rows:
-            value = row.get("b")
-            if value:
-                bonus_counts[value] += 1
-        bonus_weights = [0.0] + [
-            bonus_counts[n] + 1 for n in range(1, bmax + 1)
-        ]
-
     tickets = []
+
     for index, (strategy, label) in enumerate(HARD_METHODS):
         excluded = used if distinct else set()
         numbers = _weighted_pick_without_replacement(
@@ -208,8 +213,7 @@ def build_lottery_cage_hard_five(
         if bonus_weights is not None:
             bmax = _bonus_range(cfg)
             bonus = _weighted_pick_without_replacement(
-                bonus_weights, bmax, 1, rng,
-                _bonus_exclusions(game, numbers),
+                bonus_weights, bmax, 1, rng, _bonus_exclusions(game, numbers)
             )[0]
 
         tickets.append({
@@ -220,6 +224,23 @@ def build_lottery_cage_hard_five(
         })
     return tickets
 
+
+def build_lottery_cage_hard_five(
+    game: str,
+    rows: list[dict],
+    rng: random.Random,
+    window: int = DEFAULT_WINDOW,
+    distinct: bool = False,
+) -> list[dict]:
+    """Port lhWeights()+lhGen(): compute history weights, then draw five lines."""
+    _validate_game_rows(game, rows)
+    return build_lottery_cage_hard_from_weights(
+        game,
+        rng,
+        legacy_hard_weights(game, rows, window),
+        legacy_bonus_weights(game, rows),
+        distinct=distinct,
+    )
 
 def build_legacy_previews(
     game: str,

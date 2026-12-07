@@ -142,9 +142,12 @@ class LegacyLottoTests(unittest.TestCase):
             return original(game, training, rng, distinct)
 
         with mock.patch.object(evaluation_engine_v3, "build_lottery_cage_five",
-                               side_effect=recorder):
+                               side_effect=recorder), \
+             mock.patch.object(evaluation_engine_v3, "legacy_hard_weights",
+                               wraps=evaluation_engine_v3.legacy_hard_weights) as hard_weight_builder:
             result = evaluation_engine_v3.evaluate_legacy_game(
                 "645", rows, random_reps=3, max_targets=4, legacy_window=20)
+        self.assertEqual(hard_weight_builder.call_count, 4)
         self.assertEqual(result["draws_evaluated"], 4)
         self.assertEqual(seen_training_lengths, [74] * 12)
         self.assertFalse(result["protocol"]["distinct_default"])

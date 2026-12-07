@@ -14,6 +14,9 @@ from legacy_random_methods import (
     DEFAULT_WINDOW as LEGACY_DEFAULT_WINDOW,
     build_lottery_cage_five,
     build_lottery_cage_hard_five,
+    build_lottery_cage_hard_from_weights,
+    legacy_hard_weights,
+    legacy_bonus_weights,
 )
 
 GAMES = ("655", "645", "535")
@@ -239,6 +242,10 @@ def evaluate_legacy_game(game, rows, random_reps=60, max_targets=None,
         target = rows[target_index]
         training = rows[target_index + 1:]
         target_key = server.rowkey(game, target)
+        # History-dependent Hard weights are invariant across Monte Carlo replicates
+        # for a given target; calculate them once, not once per simulated portfolio.
+        hard_weights = legacy_hard_weights(game, training, legacy_window)
+        hard_bonus_weights = legacy_bonus_weights(game, training)
         per_method = {method: [] for method in methods}
         for replicate in range(random_reps):
             cage_rng = random.Random(stable_seed(
@@ -246,8 +253,8 @@ def evaluate_legacy_game(game, rows, random_reps=60, max_targets=None,
             hard_rng = random.Random(stable_seed(
                 seed_namespace, game, target_key, "lottery_cage_hard", replicate))
             cage = build_lottery_cage_five(game, training, cage_rng, distinct=False)
-            hard = build_lottery_cage_hard_five(
-                game, training, hard_rng, window=legacy_window, distinct=False)
+            hard = build_lottery_cage_hard_from_weights(
+                game, hard_rng, hard_weights, hard_bonus_weights, distinct=False)
             per_method["lottery_cage"].append(
                 _legacy_portfolio_metrics(game, cage, target))
             per_method["lottery_cage_hard"].append(
