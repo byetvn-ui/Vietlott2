@@ -107,7 +107,7 @@ class WorkflowFailureInjectionTests(unittest.TestCase):
     def test_publisher_serializes_runs_and_uses_non_force_rebase_retry(self):
         publisher = (ROOT / ".github" / "workflows" / "publish-v3-snapshots.yml").read_text(encoding="utf-8")
         self.assertIn("cancel-in-progress: false", publisher)
-        self.assertIn("group: bigupdate-v3-snapshot-publish", publisher)
+        self.assertIn("group: bigupdate-v3-snapshot-publish-release-candidate", publisher)
         self.assertNotIn("group: bigupdate-v3-snapshot-publish-${{ github.sha }}", publisher)
         self.assertIn("git fetch origin bigupdate-3.0", publisher)
         self.assertIn("git rebase origin/bigupdate-3.0", publisher)

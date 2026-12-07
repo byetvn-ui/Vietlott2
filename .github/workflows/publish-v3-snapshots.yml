@@ -19,7 +19,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: bigupdate-v3-snapshot-publish
+  group: bigupdate-v3-snapshot-publish-release-candidate
   cancel-in-progress: false
 
 jobs:
