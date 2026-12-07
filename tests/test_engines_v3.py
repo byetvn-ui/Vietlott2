@@ -123,6 +123,13 @@ class EvaluationV3Tests(unittest.TestCase):
                 self.assertIn("bonus_evaluation", result)
                 self.assertIn("matched_random_any_ticket_bonus_hit_rate", result["bonus_evaluation"])
 
+    def test_bh_adjustment_is_monotone_and_bounded(self):
+        qvalues = evaluation_engine_v3.bh_adjust({"a": 0.001, "b": 0.02, "c": 0.2})
+        self.assertTrue(all(0 <= value <= 1 for value in qvalues.values()))
+        self.assertLessEqual(qvalues["a"], qvalues["b"])
+        self.assertLessEqual(qvalues["b"], qvalues["c"])
+        self.assertAlmostEqual(qvalues["a"], 0.003)
+
     def test_target_is_excluded_from_training_history(self):
         rows = fake_rows("645", 75)
         training = list(rows[1:])
