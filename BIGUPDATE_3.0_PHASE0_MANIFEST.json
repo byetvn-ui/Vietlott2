@@ -715,11 +715,11 @@
   ],
   "phase0_artifacts": [
     {
-      "path": "BIGUPDATE_3.0_PHASE0_MANIFEST.json",
+      "path": "docs/BIGUPDATE_3.0_PHASE0_MANIFEST.json",
       "purpose": "Baseline manifest of 100 pre-existing tracked files"
     },
     {
-      "path": "BIGUPDATE_3.0_PHASE0_BASELINE.md",
+      "path": "docs/BIGUPDATE_3.0_PHASE0_BASELINE.md",
       "purpose": "Phase 0 baseline and regression report"
     },
     {
