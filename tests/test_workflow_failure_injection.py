@@ -74,24 +74,50 @@ class WorkflowFailureInjectionTests(unittest.TestCase):
         self.assertEqual(outcomes["prediction"], "success")
         self.assertEqual(outcomes["save"], "success")
 
-    def test_each_critical_failure_blocks_persistence(self):
-        for stage in ("sync", "validate_data", "analytics", "evaluation", "prediction"):
+    def test_sync_or_validation_failure_blocks_all_persistence(self):
+        for stage in ("sync", "validate_data"):
             with self.subTest(failed_stage=stage):
                 outcomes = self.simulate(stage)
                 self.assertEqual(outcomes[stage], "failure")
                 self.assertNotEqual(outcomes["save"], "success")
+
+    def test_engine_failure_keeps_draw_data_but_skips_only_its_own_output(self):
+        save = step_block(self.workflow, "Lưu thay đổi")
+        base_files = (
+            ".notify_state.json", "535.ods", "645.ods", "655.ods",
+            "data.js", "winners.json", "sync_audit.jsonl",
+        )
+        optional_files = {
+            "analytics": ("analytics.json",),
+            "evaluation": ("evaluation.json",),
+            "prediction": ("predictions_log.jsonl", "prediction_metadata_audit.jsonl"),
+        }
+        for failed in ("analytics", "evaluation", "prediction"):
+            with self.subTest(failed_stage=failed):
+                outcomes = self.simulate(failed)
+                self.assertEqual(outcomes["save"], "success")
+                for path in base_files:
+                    self.assertIn(path, save)
+                for stage, paths in optional_files.items():
+                    for path in paths:
+                        if stage == failed:
+                            self.assertRegex(save, rf"if .*{stage.upper()}_OUTCOME.*success")
+                        else:
+                            self.assertIn(path, save)
+                reporter = step_block(self.workflow, "Báo lỗi nếu thất bại")
+                self.assertIn(f"steps.{failed}.outcome == 'failure'", reporter)
 
     def test_sync_failure_skips_every_downstream_stage(self):
         outcomes = self.simulate("sync")
         for stage in ("validate_data", "analytics", "evaluation", "prediction", "save"):
             self.assertEqual(outcomes[stage], "skipped", stage)
 
-    def test_analytics_failure_blocks_prediction_and_save_but_keeps_diagnostics(self):
+    def test_analytics_failure_does_not_block_evaluation_or_draw_data_save(self):
         outcomes = self.simulate("analytics")
         self.assertEqual(outcomes["analytics"], "failure")
         self.assertEqual(outcomes["evaluation"], "success")
         self.assertEqual(outcomes["prediction"], "skipped")
-        self.assertEqual(outcomes["save"], "skipped")
+        self.assertEqual(outcomes["save"], "success")
 
     def test_save_failure_is_reported_by_the_final_failure_handler(self):
         save = step_block(self.workflow, "Lưu thay đổi")
@@ -107,7 +133,7 @@ class WorkflowFailureInjectionTests(unittest.TestCase):
     def test_publisher_serializes_runs_and_uses_non_force_rebase_retry(self):
         publisher = (ROOT / ".github" / "workflows" / "publish-v3-snapshots.yml").read_text(encoding="utf-8")
         self.assertIn("cancel-in-progress: false", publisher)
-        self.assertIn("group: bigupdate-v3-snapshot-publish-release-candidate", publisher)
+        self.assertIn("group: bigupdate-v3-snapshot-publish-final-two-sided", publisher)
         self.assertNotIn("group: bigupdate-v3-snapshot-publish-${{ github.sha }}", publisher)
         self.assertIn("git fetch origin bigupdate-3.0", publisher)
         self.assertIn("git rebase origin/bigupdate-3.0", publisher)
