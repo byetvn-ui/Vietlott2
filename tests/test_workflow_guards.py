@@ -5,7 +5,9 @@ of its prerequisites, and stage only an explicit allowlist after every
 critical step has succeeded.
 """
 from pathlib import Path
+import ast
 import os
+import re
 import subprocess
 import textwrap
 import unittest
@@ -86,6 +88,23 @@ class WorkflowGuardTests(unittest.TestCase):
         self.assertNotIn("sync.log", save_block)
         self.assertNotIn(".bak", save_block)
         self.assertIn("git push origin HEAD:main", save_block)
+
+    def test_shell_and_python_persistence_allowlists_are_identical(self):
+        workflow = self.workflow
+        save_index = workflow.index("- name: Lưu thay đổi")
+        report_index = workflow.index("- name: Báo lỗi nếu thất bại")
+        save_block = workflow[save_index:report_index]
+        shell_match = re.search(r"ALLOWLIST=\\(\\s*(.*?)\\s*\\)", save_block, re.S)
+        python_match = re.search(r"allowed = \\{\\s*(.*?)\\s*\\}", save_block, re.S)
+        self.assertIsNotNone(shell_match)
+        self.assertIsNotNone(python_match)
+        shell_allowlist = {
+            line.strip() for line in shell_match.group(1).splitlines() if line.strip()
+        }
+        python_allowlist = ast.literal_eval("{" + python_match.group(1) + "}")
+        self.assertEqual(shell_allowlist, python_allowlist)
+        self.assertNotIn("sync.log", shell_allowlist)
+        self.assertFalse(any(path.endswith(".bak") for path in shell_allowlist))
 
     def test_failure_report_runs_even_after_continue_on_error(self):
         self.assertIn("if: always() && (", self.workflow)
