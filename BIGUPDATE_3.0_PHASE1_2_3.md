@@ -50,7 +50,7 @@ Full historical evaluation and candidate-pool sensitivity (64/320/640/1000) rema
 
 ## Phase 3 completed backtest
 
-The full-history walk-forward and pool sensitivity runs have completed successfully. See [Phase 3 backtest results](BIGUPDATE_3.0_PHASE3_BACKTEST_RESULTS.md) and [GitHub Actions run #5](https://github.com/byetvn-ui/Vietlott2/actions/runs/47815754959). The full-history portfolio metric did not establish a main-number advantage over the exact-coverage random control in any of the three games. The nominal Power 6/55 bonus result does not pass the joint Benjamini–Hochberg correction. Pool 640 showed a one-window Power 6/55 lift that did not reproduce at pool 1000 and did not survive correction across the sensitivity family; therefore the compatibility default remains 320.
+The full-history walk-forward and pool sensitivity runs have completed successfully. See [Phase 3 backtest results](docs/BIGUPDATE_3.0_PHASE3_BACKTEST_RESULTS.md) and [GitHub Actions run #5](https://github.com/byetvn-ui/Vietlott2/actions/runs/47815754959). The full-history portfolio metric did not establish a main-number advantage over the exact-coverage random control in any of the three games. The nominal Power 6/55 bonus result does not pass the joint Benjamini–Hochberg correction. Pool 640 showed a one-window Power 6/55 lift that did not reproduce at pool 1000 and did not survive correction across the sensitivity family; therefore the compatibility default remains 320.
 
 The v3 evaluator now applies Benjamini–Hochberg to the primary cross-game main-number and bonus/special hypotheses. Full evaluation and candidate-pool sensitivity are manual-dispatch steps; ordinary pushes run the unit, data-contract, preview and bounded smoke checks without rerunning the expensive full-history jobs.
 
@@ -81,7 +81,7 @@ The v3 evaluator now applies Benjamini–Hochberg to the primary cross-game main
 - The final failure reporter runs with always() so continue-on-error cannot hide a failed critical engine.
 - A runtime regression test verifies the branch guard rejects bigupdate-3.0 and accepts main; another test verifies that shell and Python allowlists are identical.
 - Phase 6 validation: [GitHub Actions run #28](https://github.com/byetvn-ui/Vietlott2/actions/runs/47820452442), 50 tests passed.
-- Full report: [BIGUPDATE_3.0_PHASE6_SAFETY.md](BIGUPDATE_3.0_PHASE6_SAFETY.md).
+- Full report: [BIGUPDATE_3.0_PHASE6_SAFETY.md](docs/BIGUPDATE_3.0_PHASE6_SAFETY.md).
 
 The hardened production workflow has not been run against live production data, merged or deployed. Its branch guard is deliberately configured to reject manual dispatch from bigupdate-3.0.
 
@@ -93,7 +93,7 @@ The hardened production workflow has not been run against live production data, 
 - Verified a repeat snapshot run has no generated changes.
 - Narrowed snapshot rebuild triggers to v3 engine files, the Phase 0 audit script and actual source inputs (`535.ods`, `645.ods`, `655.ods`, `data.js`); UI/test edits no longer trigger expensive full-history recomputation.
 - Phase 7 validation: [V3 validation #35](https://github.com/byetvn-ui/Vietlott2/actions/runs/47822973615), 56 tests passed. Publisher: [#15](https://github.com/byetvn-ui/Vietlott2/actions/runs/47821909899) and [#16](https://github.com/byetvn-ui/Vietlott2/actions/runs/47821919102), both succeeded.
-- Full report: [BIGUPDATE_3.0_PHASE7_RELEASE_READINESS.md](BIGUPDATE_3.0_PHASE7_RELEASE_READINESS.md).
+- Full report: [BIGUPDATE_3.0_PHASE7_RELEASE_READINESS.md](docs/BIGUPDATE_3.0_PHASE7_RELEASE_READINESS.md).
 
 Browser end-to-end validation remains a release gate. No merge or deployment to main has been performed.
 
@@ -105,7 +105,7 @@ Browser end-to-end validation remains a release gate. No merge or deployment to 
 - The successful run checked out the exact triggering commit and uploaded the HTML report/diagnostics: [Phase 8 run #5](https://github.com/byetvn-ui/Vietlott2/actions/runs/47884974505).
 - Browser engine coverage does not equal physical iPhone Safari testing; backend APIs are outside this local static-site run.
 - A comparison found three bot result-update commits on `main` after the original Phase 0 baseline. Feature branch is 86 ahead / 3 behind, with 0 deleted paths. These new data updates require reconciliation before promotion; do not overwrite them.
-- Full report: [BIGUPDATE_3.0_PHASE8_BROWSER_E2E.md](BIGUPDATE_3.0_PHASE8_BROWSER_E2E.md).
+- Full report: [BIGUPDATE_3.0_PHASE8_BROWSER_E2E.md](docs/BIGUPDATE_3.0_PHASE8_BROWSER_E2E.md).
 
 **Phase 8 browser gate: PASS. Overall release remains HOLD** until latest production draw data is reconciled, backend integration is tested, and the owner authorizes promotion. No merge, rebase onto main, or Pages deployment was performed.
 
@@ -116,10 +116,10 @@ Browser end-to-end validation remains a release gate. No merge or deployment to 
 - Added Lotto 5/35 draw 2026-12-07 21h: 13, 19, 21, 26, 34 + special 11 (draw ID 01054). 535 now has 1,053 rows; 645 and 655 histories remain unchanged at 1,598 and 1,433 rows.
 - Phase 0 audit #20 passed: ODS/data.js exact history matches for all three games, with zero duplicates or invalid rows. [Audit #20](https://github.com/byetvn-ui/Vietlott2/actions/runs/47886753733).
 - Rebuilt and validated the v3 snapshots from the reconciled data. [Snapshot publisher #17](https://github.com/byetvn-ui/Vietlott2/actions/runs/47886753852). Evaluation v3 covers 993 targets for 535, 1,538 for 645 and 1,373 for 655; the matched-random comparison does not demonstrate predictive advantage.
-- Added PHASE9_RECONCILIATION_BASELINE.json and tests/test_phase9_reconciliation.py to protect the byte-identical 77-line prediction-log prefix and 51-line sync-audit prefix, and to verify the new draw, v2 outputs and v3 snapshot freshness.
+- Added docs/PHASE9_RECONCILIATION_BASELINE.json and tests/test_phase9_reconciliation.py to protect the byte-identical 77-line prediction-log prefix and 51-line sync-audit prefix, and to verify the new draw, v2 outputs and v3 snapshot freshness.
 - Phase 9 validation #38 passed 61/61 tests: [Validation #38](https://github.com/byetvn-ui/Vietlott2/actions/runs/47888224507).
 - Extended Playwright E2E to compare v3 snapshot latest draws/counts and walk-forward target counts against data.js. The freshness-aware browser run #7 is still the open browser gate at the time of this summary: [E2E #7](https://github.com/byetvn-ui/Vietlott2/actions/runs/47887996605).
-- Full report: [BIGUPDATE_3.0_PHASE9_RECONCILIATION.md](BIGUPDATE_3.0_PHASE9_RECONCILIATION.md).
+- Full report: [BIGUPDATE_3.0_PHASE9_RECONCILIATION.md](docs/BIGUPDATE_3.0_PHASE9_RECONCILIATION.md).
 
 **Phase 9 data reconciliation: PASS. Overall release remains HOLD** until freshness-aware E2E is green and Git ancestry is reconciled with explicit owner approval. At the last comparison the feature branch was 94 commits ahead / 3 behind main, with 38 changed paths and no deleted paths. No merge, rebase, updater execution or Pages deployment was performed.
 ### Phase 9 browser follow-up
@@ -134,7 +134,7 @@ Browser end-to-end validation remains a release gate. No merge or deployment to 
 - Validation #55 passed 71/71 tests: https://github.com/byetvn-ui/Vietlott2/actions/runs/47899398022.
 - E2E #12 passed 7/7 Chromium and 7/7 WebKit tests: https://github.com/byetvn-ui/Vietlott2/actions/runs/47899397862.
 - Snapshot Publisher #26 succeeded: https://github.com/byetvn-ui/Vietlott2/actions/runs/47899130217. Final corrected two-sided legacy snapshot remains queued under Publisher #28; old Publisher #18 still occupies the older queue.
-- Full status: [Phase 10 Release Candidate](BIGUPDATE_3.0_PHASE10_RELEASE_CANDIDATE.md).
+- Full status: [Phase 10 Release Candidate](docs/BIGUPDATE_3.0_PHASE10_RELEASE_CANDIDATE.md).
 - Production remains HOLD. No merge, updater run or deployment to main was performed.
 ### Phase 10 final queue and main-tree restoration
 
