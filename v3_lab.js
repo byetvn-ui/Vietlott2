@@ -58,7 +58,7 @@
   }
   function renderPrediction(payload, game) {
     const data = payload?.games?.[game];
-    if (!data) return '<p class="hint">Chưa có preview v3 cho game ' + esc(game) + '.</p>';
+    if (!data) return '<p class="hint">Chưa có bản xem trước v3 cho game ' + esc(game) + '.</p>';
     const draw = (value) => {
       const match = String(value || "").match(/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}))?$/);
       return match ? match[3] + "/" + match[2] + "/" + match[1] +
@@ -86,7 +86,7 @@
     const renderLegacyGroup = (key, title, className, subtitle) => {
       const group = legacy[key];
       if (!group || !Array.isArray(group.tickets)) {
-        return '<p class="hint">Chưa có preview ' + esc(title) + '.</p>';
+        return '<p class="hint">Chưa có bản xem trước ' + esc(title) + '.</p>';
       }
       const items = group.tickets.map((ticket, index) =>
         renderTicket(ticket, index, "legacy")
@@ -101,16 +101,16 @@
     };
     const legacyHtml = legacy.lottery_cage && legacy.lottery_cage_hard
       ? '<section id="labV3LegacyPreview" class="xt"><b>Hai phương pháp Lồng cầu cũ</b>' +
-        '<p class="hint">Tái lập quy tắc sinh số trong index.html. Đây là preview nghiên cứu, không ghi vào lịch sử vé đã khóa.</p>' +
+        '<p class="hint">Tái lập quy tắc sinh số trong index.html. Đây là bản xem trước phục vụ nghiên cứu, không ghi vào lịch sử vé đã khóa.</p>' +
         renderLegacyGroup("lottery_cage", "Lồng cầu", "legacy-method--cage", "Ngẫu nhiên đều") +
         renderLegacyGroup("lottery_cage_hard", "Lồng cầu Hard", "legacy-method--hard", "5 bộ trọng số") +
         '</section>'
-      : '<p class="hint">Snapshot chưa có preview Lồng cầu cũ; cần chạy lại snapshot publisher.</p>';
+      : '<p class="hint">Bản chụp dữ liệu chưa có bản xem trước Lồng cầu cũ; cần chạy lại bộ xuất bản bản chụp dữ liệu.</p>';
     return '<p class="hint">Kỳ mục tiêu: <b>' + draw(data.target_draw) +
       '</b> · dữ liệu nguồn đến: ' + draw(data.source_latest_draw) +
-      ' · pool ' + esc(data.parameters?.candidate_pool_per_strategy ?? "—") +
+      ' · tập ứng viên ' + esc(data.parameters?.candidate_pool_per_strategy ?? "—") +
       ' ứng viên/chiến lược.</p>' +
-      '<section id="labV3CurrentPreview"><b>Prediction Engine v3 — 5 dãy</b>' +
+      '<section id="labV3CurrentPreview"><b>Bộ máy dự đoán v3 — 5 dãy</b>' +
       tickets + '</section>' + legacyHtml +
       '<p class="hint">' + esc(data.disclaimer || "Bản xem trước phục vụ nghiên cứu; không phải vé đã khóa.") + '</p>';
   }
@@ -152,7 +152,7 @@
           ' · BH q=' + esc(metric.bh_q_value ?? "—") + '</p>';
       };
       return '<section id="labV3LegacyEvaluation" class="note"><b>Backtest Lồng cầu cũ — cùng 5 vé mỗi kỳ</b>' +
-        '<p class="hint">Walk-forward ' + esc(legacy.draws_evaluated) +
+        '<p class="hint">Kiểm định cuốn chiếu ' + esc(legacy.draws_evaluated) +
         ' kỳ · ' + esc(legacy.protocol?.simulations_per_target) +
         ' mô phỏng/ngày mục tiêu · Hard dùng cửa sổ ' +
         esc(legacy.protocol?.legacy_hard_window ?? 20) + ' kỳ.</p>' +
@@ -163,10 +163,10 @@
         line("Hard − Lồng cầu (p hai phía)", "hard_minus_cage") +
         '<p class="hint">V3 có độ phủ số và giới hạn trùng khác hai phương pháp cũ, nên tỷ lệ V3 ở trên chỉ mang tính mô tả trong bảng này. V3 được kiểm định bằng random ghép đúng độ phủ ở phần trên.</p>' +
         '<p class="hint">Q-value đã hiệu chỉnh Benjamini–Hochberg trên 3 phép so sánh Hard-vs-Lồng-cầu (mỗi game một phép). Python dùng PRNG có seed để tái lập phân phối lấy mẫu, không tái tạo đúng chuỗi crypto ngẫu nhiên từng lần bấm trên trình duyệt.</p></section>';
-    })() : '<section id="labV3LegacyEvaluation" class="note"><b>Backtest Lồng cầu cũ</b><p class="hint">Snapshot p hai phía / BH family 3 đang chờ publisher cập nhật. Tạm ẩn q-value của snapshot cũ để tránh diễn giải sai; các dãy preview vẫn hoạt động.</p></section>';
+    })() : '<section id="labV3LegacyEvaluation" class="note"><b>Backtest Lồng cầu cũ</b><p class="hint">Bản chụp dữ liệu p hai phía / nhóm BH gồm 3 giả thuyết đang chờ publisher cập nhật. Tạm ẩn q-value của bản chụp cũ để tránh diễn giải sai; các dãy preview vẫn hoạt động.</p></section>';
     return [
-      '<p class="hint">Walk-forward ' + esc(data.draws_evaluated) +
-        ' kỳ · pool ' + esc(data.candidate_pool_per_strategy) + ' ứng viên/chiến lược.</p>',
+      '<p class="hint">Kiểm định cuốn chiếu ' + esc(data.draws_evaluated) +
+        ' kỳ · tập ứng viên ' + esc(data.candidate_pool_per_strategy) + ' ứng viên/chiến lược.</p>',
       '<div class="note"><b>Danh mục v3 — 5 vé</b><br>',
       'Có ít nhất một vé đạt ≥2 số chính: <b>' + pct(production.any_ticket_ge2_rate) + '</b><br>',
       'Random ghép chính xác độ phủ số: <b>' + pct(random.any_ticket_ge2_rate) + '</b><br>',
@@ -178,7 +178,7 @@
         pct(bonus.matched_random_any_ticket_bonus_hit_rate) + '<br>Chênh lệch: ' +
         pp(bonus.any_ticket_bonus_hit_rate_diff) + ' · BH q=' +
         esc(bonus.any_ticket_bonus_hit_bh_q_value ?? "—") + '</div>' : "",
-      '<p class="hint">Random baseline giữ 5 vé, giới hạn overlap và số lượng số chính duy nhất được phủ giống hệt danh mục v3. Đối chứng được lấy mẫu dưới các ràng buộc này, không khẳng định phân phối đều trên mọi danh mục khả thi.</p>',
+      '<p class="hint">Đối chứng ngẫu nhiên giữ 5 vé, giới hạn overlap và số lượng số chính duy nhất được phủ giống hệt danh mục v3. Đối chứng được lấy mẫu dưới các ràng buộc này, không khẳng định phân phối đều trên mọi danh mục khả thi.</p>',
       legacyComparison,
       '<p class="hint">Các p-value/CI dùng xấp xỉ chuẩn; kết quả lịch sử không chứng minh lợi thế ở kỳ quay tương lai. ' +
         esc(payload.multiple_testing?.interpretation || "") + '</p>'
@@ -199,12 +199,12 @@
     if (results[0].status === "fulfilled") {
       analyticsNode.innerHTML = renderAnalytics(results[0].value, game);
     } else {
-      analyticsNode.textContent = "Chưa có analytics_v3.json. Cần chạy workflow snapshot v3.";
+      analyticsNode.textContent = "Chưa có analytics_v3.json. Cần chạy quy trình tạo bản chụp v3.";
     }
     if (results[1].status === "fulfilled") {
       evaluationNode.innerHTML = renderEvaluation(results[1].value, game);
     } else {
-      evaluationNode.textContent = "Chưa có evaluation_v3.json. Cần chạy workflow snapshot v3.";
+      evaluationNode.textContent = "Chưa có evaluation_v3.json. Cần chạy quy trình tạo bản chụp v3.";
     }
     if (predictionNode) {
       predictionNode.innerHTML = results[2].status === "fulfilled"
