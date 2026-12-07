@@ -1475,6 +1475,20 @@ html:not([data-season="tet"]) th{font-weight:800;letter-spacing:.03em}
     </section>
     <details class="fold secondary-detail"><summary>📊 Analytics Engine · Phân tích dữ liệu</summary><div id="labAnalytics" class="hint">Chưa có analytics.json.</div></details>
     <details class="fold secondary-detail"><summary>🧮 Evaluation Engine · Kiểm định</summary><div id="labEvaluation" class="hint">Chưa có evaluation.json.</div></details>
+    <details class="fold secondary-detail" id="labV3">
+      <summary>🧪 Vietlott2 3.0 · Analytics/Evaluation song song</summary>
+      <p class="hint">Bản v3 chỉ đọc snapshot riêng, không thay thế dữ liệu v2 và không tự khóa dự đoán. Kết quả kiểm định là mô tả lịch sử, không phải cam kết xác suất.</p>
+      <div id="labV3Status" class="hint" role="status">Mở mục này để tải dữ liệu v3.</div>
+      <section aria-labelledby="labV3AnalyticsTitle">
+        <h3 id="labV3AnalyticsTitle">📊 Analytics Engine v3</h3>
+        <div id="labV3Analytics" class="hint">Chưa tải analytics_v3.json.</div>
+      </section>
+      <section aria-labelledby="labV3EvaluationTitle">
+        <h3 id="labV3EvaluationTitle">🧮 Evaluation Engine v3</h3>
+        <div id="labV3Evaluation" class="hint">Chưa tải evaluation_v3.json.</div>
+      </section>
+      <p class="hint">Các kỳ quay độc lập. Không chọn pool hay chiến lược chỉ vì một đoạn backtest thuận lợi; cần kiểm định ngoài mẫu và hiệu chỉnh đa kiểm định.</p>
+    </details>
     <details class="fold secondary-detail"><summary>📚 Lịch sử dự đoán đã khóa</summary><div id="labHistory" class="hint">Chưa có lịch sử dự đoán.</div></details>
     <details class="fold"><summary>ℹ️ Giới hạn khoa học</summary><p class="hint">Các kỳ quay độc lập. Tần suất, chu kỳ, số lâu chưa ra và mô hình ensemble không làm tăng xác suất toán học của một vé. Đa dạng hóa 5 vé chỉ làm tăng độ phủ danh mục, không tạo lợi thế dự báo.</p></details>
   </div>
@@ -2663,5 +2677,6 @@ init();
 })();
 </script>
 <script src="analytics.js" defer></script>
+<script src="v3_lab.js" defer></script>
 </body>
 </html>
