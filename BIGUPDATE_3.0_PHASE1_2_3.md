@@ -136,3 +136,10 @@ Browser end-to-end validation remains a release gate. No merge or deployment to 
 - Snapshot Publisher #26 succeeded: https://github.com/byetvn-ui/Vietlott2/actions/runs/47899130217. Final corrected two-sided legacy snapshot remains queued under Publisher #28; old Publisher #18 still occupies the older queue.
 - Full status: [Phase 10 Release Candidate](BIGUPDATE_3.0_PHASE10_RELEASE_CANDIDATE.md).
 - Production remains HOLD. No merge, updater run or deployment to main was performed.
+### Phase 10 final queue and main-tree restoration
+
+- Confirmed the accidentally-added E2E test file on main was reverted; main tree compares to its pre-incident parent with **0 changed paths**. The incident commit and its revert are both retained in history; no force-push used.
+- Current compare after restoration: feature 125 ahead / 7 behind; 41 changed paths; 0 deleted paths. Nine reconciled data/history files had exact blob matches to main before the revert.
+- Publisher #28 is queued in isolated release-candidate group; #27 remains pending behind old #18. Snapshot is still prior family-size-9 output until the new publisher runs.
+- Two-sided p/q display change is committed on the feature branch, but runner startup failures prevented a final E2E confirmation on that commit. Latest completed E2E #12 still passed 7/7 Chromium + 7/7 WebKit on the preceding UI version.
+- Release remains HOLD until corrected snapshot and post-snapshot E2E are green. No merge or intentional deploy was performed.
