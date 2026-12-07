@@ -203,3 +203,12 @@ This is retrospective evidence for the specified metric and protocol only. It do
 - Snapshot Publisher #47911789013 is still building refreshed v3 snapshots from the translated strategy labels. Its complete legacy/v3 unit suite and source-history integrity gate have passed; build/validate/publish steps have not yet completed: [Publisher run](https://github.com/byetvn-ui/Vietlott2/actions/runs/47911789013).
 - Candidate-pool sensitivity remains the only planned quantitative validation not yet executed. It requires manual `workflow_dispatch`; no such dispatch capability is exposed by the connected GitHub tools in this session.
 - The source workflow still uses concurrency group `bigupdate-v3-snapshot-publish-release-candidate`, and the regression test matches that exact live workflow. The earlier requested name `bigupdate-v3-snapshot-publish-final-two-sided` is not the current workflow value. The workflow was deliberately not changed.
+
+
+### Snapshot publication and production-data safety — 8 December 2026
+
+- Snapshot Publisher #47911789013 completed successfully. It ran the full 73-test suite, passed the Phase 0 source-history integrity audit, generated and validated the three additive v3 snapshots, committed only the v3 snapshot allowlist, and uploaded its inspectable audit artifact: [Publisher run and artifact](https://github.com/byetvn-ui/Vietlott2/actions/runs/47911789013).
+- The regenerated prediction snapshot contains all five Vietnamese strategy labels for each game. The family-size-3 evaluation snapshot remains intact; its full-history settings are candidate pool 320, 120 matched-random repetitions per target and 60 legacy repetitions.
+- Independently compared blob SHAs for all nine production history/data files between `main` and `bigupdate-3.0`: `535.ods`, `645.ods`, `655.ods`, `data.js`, `analytics.json`, `evaluation.json`, `predictions_log.jsonl`, `sync_audit.jsonl` and `winners.json`. **All nine are byte-identical.** The feature branch has not modified production source history.
+- `main` remains at `f11e1997680fa628ab3e55ce263d53eace2bee86`; no merge or Pages deployment was performed.
+- Added a browser regression asserting that all five Vietnamese strategy labels are rendered from the published preview JSON. The fresh Chromium/WebKit run is [Phase 8 #47912469002](https://github.com/byetvn-ui/Vietlott2/actions/runs/47912469002) and is pending at this documentation update.
