@@ -136,6 +136,7 @@
     };
     const legacyComparison = legacy?.paired_comparisons ? (() => {
       const comparisons = legacy.paired_comparisons;
+      // The Hard-versus-cage comparison displays the two-sided p-value produced by the walk-forward evaluation.
       const line = (label, key) => {
         const metric = comparisons[key]?.any_ticket_ge2;
         if (!metric) return "";

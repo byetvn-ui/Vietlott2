@@ -85,6 +85,7 @@ test("legacy Lồng cầu and Hard backtest displays after snapshot publication"
   await expect(page.locator("#labV3LegacyEvaluation")).toContainText("Hard − Lồng cầu");
   await expect(page.locator("#labV3LegacyEvaluation")).toContainText("V3 được kiểm định bằng random ghép đúng độ phủ");
   await expect(page.locator("#labV3LegacyEvaluation")).toContainText("p hai phía=");
+  await expect(page.locator("#labV3LegacyEvaluation")).toContainText("BH q=");
   await expect(page.locator("#labV3LegacyEvaluation")).toContainText("Q-value");
 });
 

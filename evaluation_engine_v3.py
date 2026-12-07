@@ -231,6 +231,7 @@ def evaluate_legacy_game(game, rows, random_reps=60, max_targets=None,
         raise ValueError("V3 target metric count must match the legacy walk-forward window")
 
     methods = ("lottery_cage", "lottery_cage_hard")
+# Fair legacy inference: Hard vs uniform Lồng cầu only; V3 has a different coverage policy and is evaluated against its own coverage-matched random control.
     comparisons = (
         ("hard_minus_cage", "lottery_cage_hard", "lottery_cage"),
     )
