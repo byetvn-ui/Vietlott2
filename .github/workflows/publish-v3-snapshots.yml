@@ -1,0 +1,150 @@
+name: Big Update 3.0 — publish v3 snapshots to feature branch
+
+on:
+  push:
+    branches: [bigupdate-3.0]
+    paths:
+      - "analytics_engine_v3.py"
+      - "prediction_engine_v3.py"
+      - "evaluation_engine_v3.py"
+      - "legacy_random_methods.py"
+      - "scripts/phase0_audit.py"
+      - "655.ods"
+      - "645.ods"
+      - "535.ods"
+      - "data.js"
+      - ".github/workflows/publish-v3-snapshots.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bigupdate-v3-snapshot-publish-release-candidate
+  cancel-in-progress: false
+
+jobs:
+  publish-v3-snapshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: bigupdate-3.0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run complete legacy and v3 test suite
+        run: |
+          set -euo pipefail
+          node --check v3_lab.js
+          python3 -m unittest discover -s tests -t . -v
+      - name: Gate on source-history integrity
+        run: |
+          set -euo pipefail
+          python3 scripts/phase0_audit.py > "$RUNNER_TEMP/phase0_snapshot_audit.json"
+          python3 - "$RUNNER_TEMP/phase0_snapshot_audit.json" <<'PY'
+          import json, sys
+          with open(sys.argv[1], encoding="utf-8") as handle:
+              audit = json.load(handle)
+          assert audit["passed"] is True, audit.get("failures")
+          assert set(audit["games"]) == {"655", "645", "535"}
+          for game, result in audit["games"].items():
+              assert result["exact_history_match"] is True, game
+              assert result["duplicate_draw_keys"] == 0, game
+              assert result["invalid_rows"] == [], game
+          PY
+      - name: Build additive v3 snapshots
+        run: |
+          set -euo pipefail
+          python3 analytics_engine_v3.py --output analytics_v3.json
+          python3 prediction_engine_v3.py --all --candidate-count 320 --output predictions_v3_preview.json
+          python3 evaluation_engine_v3.py --candidate-count 320 --random-reps 120 --legacy-random-reps 60 --output evaluation_v3.json
+      - name: Validate v3 snapshots before staging
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          expected = {"655", "645", "535"}
+          with open("analytics_v3.json", encoding="utf-8") as handle:
+              analytics = json.load(handle)
+          with open("evaluation_v3.json", encoding="utf-8") as handle:
+              evaluation = json.load(handle)
+          with open("predictions_v3_preview.json", encoding="utf-8") as handle:
+              predictions = json.load(handle)
+          assert analytics["schema_version"] == 3
+          assert evaluation["schema_version"] == 3
+          assert predictions["engine_version"] == 3
+          assert set(analytics["games"]) == expected
+          assert set(evaluation["games"]) == expected
+          assert set(predictions["games"]) == expected
+          assert len(evaluation["multiple_testing"]["family"]) == 5
+          assert evaluation["legacy_multiple_testing"]["family_size"] == 3
+          for game in expected:
+              assert len(predictions["games"][game]["tickets"]) == 5
+              legacy_preview = predictions["games"][game]["legacy_methods"]
+              assert len(legacy_preview["lottery_cage"]["tickets"]) == 5
+              assert len(legacy_preview["lottery_cage_hard"]["tickets"]) == 5
+              legacy_eval = evaluation["games"][game]["legacy_method_comparison"]
+              assert legacy_eval["draws_evaluated"] == evaluation["games"][game]["draws_evaluated"]
+              assert legacy_eval["lottery_cage"]["ticket_count"] == 5
+              assert legacy_eval["lottery_cage_hard"]["ticket_count"] == 5
+              assert legacy_eval["v3_current"]["ticket_count"] == 5
+              assert set(legacy_eval["paired_comparisons"]) == {"hard_minus_cage"}
+              assert legacy_eval["protocol"]["legacy_hard_window"] == 20
+              assert analytics["games"][game]["draw_count"] == analytics["history_validation"][game]["draw_count"]
+              assert evaluation["games"][game]["draws_evaluated"] > 0
+              assert evaluation["games"][game]["coverage_matched_random_control"]["coverage_match_rate"] == 1.0
+          PY
+      - name: Stage and commit only v3 snapshot allowlist
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- analytics_v3.json evaluation_v3.json predictions_v3_preview.json
+          python3 - <<'PY'
+          import subprocess, sys
+          allowed = {
+              "analytics_v3.json",
+              "evaluation_v3.json",
+              "predictions_v3_preview.json",
+          }
+          staged = set(subprocess.check_output(
+              ["git", "diff", "--cached", "--name-only"], text=True).splitlines())
+          if not staged.issubset(allowed):
+              raise SystemExit("Unsafe staged paths: " + repr(sorted(staged - allowed)))
+          if not staged:
+              print("V3 snapshots are unchanged; nothing to commit.")
+          PY
+          if git diff --cached --quiet; then
+            echo "No v3 snapshot changes."
+            exit 0
+          fi
+          git commit -m "Publish additive Vietlott2 v3 snapshots"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:bigupdate-3.0; then
+              echo "Published v3 snapshots successfully."
+              exit 0
+            fi
+            if [[ "$attempt" -eq 3 ]]; then
+              echo "::error::Could not publish v3 snapshots after 3 attempts."
+              exit 1
+            fi
+            git fetch origin bigupdate-3.0
+            if ! git rebase origin/bigupdate-3.0; then
+              git rebase --abort || true
+              echo "::error::Rebase conflict while publishing v3 snapshots; stopped without force-push."
+              exit 1
+            fi
+          done
+      - name: Upload source audit and published v3 snapshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vietlott2-v3-snapshot-publish
+          path: |
+            ${{ runner.temp }}/phase0_snapshot_audit.json
+            analytics_v3.json
+            evaluation_v3.json
+            predictions_v3_preview.json
+          if-no-files-found: ignore
+          retention-days: 30

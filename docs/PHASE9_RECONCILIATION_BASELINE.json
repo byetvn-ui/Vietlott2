@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "reconciliation_date": "2026-12-08",
+  "main_commit": "726010ba193048f6323560009b194b7b81e35114",
+  "main_source_commits": [
+    "e8537d21a9283a547ff1fef24be26d42f70f218b",
+    "02e07c9951e8f897f726d4a1c20938e6eff141f1",
+    "726010ba193048f6323560009b194b7b81e35114"
+  ],
+  "pre_reconciliation_feature_commit": "ac78c3500065dd5bfbe3bcc28115c8bf8828dae9",
+  "reconciled_feature_commit": "d633fba04d214565ab6e25e934a01d132ab55a46",
+  "files": {
+    "535.ods": {
+      "pre_reconciliation_feature_blob": "a663e6c5d7cef0b5bc46e4eae13c72724d063231",
+      "main_blob": "71d0ab6e9942acd4cb1c359ce6492e778cee779f",
+      "sha256": "759361f7b799223d3ceb5dd9a074965b0b2ad8180af787a97bf5e54bd2c23079"
+    },
+    "analytics.json": {
+      "pre_reconciliation_feature_blob": "4b1bccff610116d4a1351aa93c42372e30058e21",
+      "main_blob": "075d016fd067a7313e16067a3cbb272db7b0b1d0"
+    },
+    "data.js": {
+      "pre_reconciliation_feature_blob": "3f57089399f2ac220b828cd4199664f822c29c29",
+      "main_blob": "211d77b95abb64cca056d299abe0f5c999feae87"
+    },
+    "evaluation.json": {
+      "pre_reconciliation_feature_blob": "fd7182ff4d35297b34c358048d99eef59a5411e8",
+      "main_blob": "3a37b61bed875dfabc3fe38e1faab3e3f38f1e83"
+    },
+    "predictions_log.jsonl": {
+      "pre_reconciliation_feature_blob": "36f3b965b795bf21c15dcc38cde7d0e9df8609d8",
+      "main_blob": "e6d22941480b2266b65890b4fd8625f7751cf4ef"
+    },
+    "sync_audit.jsonl": {
+      "pre_reconciliation_feature_blob": "917f78fe4cfa7dd4cb4d14667ff1c3a4f4526233",
+      "main_blob": "be8d59090c1132f01bea0f693f9a3451080a5480"
+    },
+    "winners.json": {
+      "pre_reconciliation_feature_blob": "f524e6254bafd2536d4e498417d7d7c6a7698748",
+      "main_blob": "b53fb14dc6fbd2d0874e6af49861757ce8659000"
+    }
+  },
+  "append_only_prefixes": {
+    "predictions_log.jsonl": {
+      "prefix_line_count": 77,
+      "prefix_git_blob_sha": "36f3b965b795bf21c15dcc38cde7d0e9df8609d8",
+      "appended_prediction": {
+        "event_type": "prediction",
+        "prediction_id": "41765cb1ff888ef8cdd1",
+        "game": "535",
+        "target_draw": "2026-12-08T13",
+        "source_latest_draw": "2026-12-07T13"
+      },
+      "appended_evaluation": {
+        "event_type": "evaluation",
+        "prediction_id": "843183d260383aae6d63",
+        "game": "535",
+        "target_draw": "2026-12-07T21",
+        "result_numbers": [
+          13,
+          19,
+          21,
+          26,
+          34
+        ],
+        "result_bonus": 11
+      }
+    },
+    "sync_audit.jsonl": {
+      "prefix_line_count": 51,
+      "prefix_git_blob_sha": "917f78fe4cfa7dd4cb4d14667ff1c3a4f4526233",
+      "appended_draw": {
+        "game": "535",
+        "draw": "2026-12-07T21",
+        "sources": [
+          "ketquadientoan",
+          "minhchinh"
+        ],
+        "sources_present": 2,
+        "agreement": true,
+        "draws_added": 1
+      }
+    }
+  },
+  "reconciled_draw": {
+    "game": "535",
+    "date": "2026-12-07",
+    "hour": 21,
+    "numbers": [
+      13,
+      19,
+      21,
+      26,
+      34
+    ],
+    "bonus": 11,
+    "winner_draw_id": "01054"
+  }
+}

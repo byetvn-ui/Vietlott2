@@ -1,0 +1,845 @@
+{
+  "engine_version": 3,
+  "games": {
+    "655": {
+      "event_type": "prediction_preview_v3",
+      "prediction_id": "3298582170c87eff1733",
+      "game": "655",
+      "target_draw": "2026-12-08",
+      "target_time": "2026-12-08T18:00+07:00",
+      "source_latest_draw": "2026-12-05",
+      "algorithm_version": "portfolio-v3.0",
+      "seed": 14180044761310914912,
+      "parameters": {
+        "ticket_count": 5,
+        "candidate_pool_per_strategy": 320,
+        "main_number_range": [
+          1,
+          55
+        ],
+        "bonus_range": [
+          1,
+          55
+        ]
+      },
+      "diversity": {
+        "candidate_pool_per_strategy": 320,
+        "max_pair_overlap": 3,
+        "unique_main_numbers_covered": 30,
+        "pairwise_overlap": [
+          [
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6
+          ]
+        ],
+        "strategy_pool_sizes": {
+          "random_control": 320,
+          "recent_weighted": 320,
+          "hot_rank": 321,
+          "composite": 321,
+          "coverage": 321
+        }
+      },
+      "tickets": [
+        {
+          "strategy": "random_control",
+          "label": "Đối chứng ngẫu nhiên",
+          "numbers": [
+            9,
+            32,
+            33,
+            38,
+            41,
+            47
+          ],
+          "bonus": 18
+        },
+        {
+          "strategy": "recent_weighted",
+          "label": "Ưu tiên tần suất gần đây",
+          "numbers": [
+            1,
+            11,
+            14,
+            18,
+            20,
+            51
+          ],
+          "bonus": 42
+        },
+        {
+          "strategy": "hot_rank",
+          "label": "Xếp hạng theo tần suất gần đây",
+          "numbers": [
+            5,
+            7,
+            25,
+            27,
+            31,
+            52
+          ],
+          "bonus": 26
+        },
+        {
+          "strategy": "composite",
+          "label": "Điểm tổng hợp lịch sử",
+          "numbers": [
+            8,
+            12,
+            22,
+            29,
+            36,
+            55
+          ],
+          "bonus": 24
+        },
+        {
+          "strategy": "coverage",
+          "label": "Đa dạng hóa độ phủ",
+          "numbers": [
+            4,
+            30,
+            35,
+            45,
+            48,
+            49
+          ],
+          "bonus": 46
+        }
+      ],
+      "legacy_methods": {
+        "default_distinct": false,
+        "lottery_cage": {
+          "name": "Lồng cầu",
+          "distinct": false,
+          "tickets": [
+            {
+              "strategy": "uniform",
+              "label": "Lồng cầu · Dãy 1",
+              "numbers": [
+                1,
+                7,
+                8,
+                31,
+                40,
+                50
+              ],
+              "bonus": 32
+            },
+            {
+              "strategy": "uniform",
+              "label": "Lồng cầu · Dãy 2",
+              "numbers": [
+                5,
+                19,
+                24,
+                49,
+                51,
+                53
+              ],
+              "bonus": 32
+            },
+            {
+              "strategy": "uniform",
+              "label": "Lồng cầu · Dãy 3",
+              "numbers": [
+                23,
+                31,
+                42,
+                47,
+                52,
+                54
+              ],
+              "bonus": 10
+            },
+            {
+              "strategy": "uniform",
+              "label": "Lồng cầu · Dãy 4",
+              "numbers": [
+                15,
+                21,
+                22,
+                32,
+                41,
+                42
+              ],
+              "bonus": 37
+            },
+            {
+              "strategy": "uniform",
+              "label": "Lồng cầu · Dãy 5",
+              "numbers": [
+                5,
+                8,
+                22,
+                23,
+                24,
+                52
+              ],
+              "bonus": 44
+            }
+          ]
+        },
+        "lottery_cage_hard": {
+          "name": "Lồng cầu Hard",
+          "window": 20,
+          "distinct": false,
+          "tickets": [
+            {
+              "strategy": "hot",
+              "label": "🔥 Số nóng",
+              "numbers": [
+                18,
+                22,
+                36,
+                50,
+                53,
+                54
+              ],
+              "bonus": 45
+            },
+            {
+              "strategy": "overdue",
+              "label": "⏳ Lâu chưa ra",
+              "numbers": [
+                15,
+                22,
+                26,
+                29,
+                33,
+                54
+              ],
+              "bonus": 8
+            },
+            {
+              "strategy": "all_time",
+              "label": "📚 Toàn thời gian",
+              "numbers": [
+                6,
+                17,
+                23,
+                41,
+                43,
+                50
+              ],
+              "bonus": 12
+            },
+            {
+              "strategy": "composite",
+              "label": "⚖️ Điểm tổng hợp",
+              "numbers": [
+                11,
+                22,
+                40,
+                41,
+                45,
+                50
+              ],
+              "bonus": 7
+            },
+            {
+              "strategy": "hot_overdue",
+              "label": "🔀 Nóng + lâu chưa ra",
+              "numbers": [
+                6,
+                7,
+                15,
+                30,
+                38,
+                54
+              ],
+              "bonus": 24
+            }
+          ]
+        },
+        "disclaimer": "Preview nghiên cứu, không phải vé đã khóa. Lồng cầu bốc đều; Lồng cầu Hard dùng năm bộ trọng số lịch sử. Các kỳ quay độc lập."
+      },
+      "disclaimer": "Bản xem trước phục vụ nghiên cứu. Các kỳ quay độc lập; dữ liệu lịch sử và việc đa dạng hóa không chứng minh xác suất trúng cao hơn."
+    },
+    "645": {
+      "event_type": "prediction_preview_v3",
+      "prediction_id": "448c43ff6aa0e64a681b",
+      "game": "645",
+      "target_draw": "2026-12-09",
+      "target_time": "2026-12-09T18:00+07:00",
+      "source_latest_draw": "2026-12-06",
+      "algorithm_version": "portfolio-v3.0",
+      "seed": 858453196352827620,
+      "parameters": {
+        "ticket_count": 5,
+        "candidate_pool_per_strategy": 320,
+        "main_number_range": [
+          1,
+          45
+        ],
+        "bonus_range": null
+      },
+      "diversity": {
+        "candidate_pool_per_strategy": 320,
+        "max_pair_overlap": 3,
+        "unique_main_numbers_covered": 30,
+        "pairwise_overlap": [
+          [
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6
+          ]
+        ],
+        "strategy_pool_sizes": {
+          "random_control": 320,
+          "recent_weighted": 320,
+          "hot_rank": 321,
+          "composite": 321,
+          "coverage": 321
+        }
+      },
+      "tickets": [
+        {
+          "strategy": "random_control",
+          "label": "Đối chứng ngẫu nhiên",
+          "numbers": [
+            6,
+            10,
+            17,
+            22,
+            31,
+            37
+          ],
+          "bonus": null
+        },
+        {
+          "strategy": "recent_weighted",
+          "label": "Ưu tiên tần suất gần đây",
+          "numbers": [
+            20,
+            23,
+            25,
+            27,
+            36,
+            40
+          ],
+          "bonus": null
+        },
+        {
+          "strategy": "hot_rank",
+          "label": "Xếp hạng theo tần suất gần đây",
+          "numbers": [
+            7,
+            13,
+            15,
+            16,
+            39,
+            44
+          ],
+          "bonus": null
+        },
+        {
+          "strategy": "composite",
+          "label": "Điểm tổng hợp lịch sử",
+          "numbers": [
+            1,
+            9,
+            11,
+            41,
+            43,
+            45
+          ],
+          "bonus": null
+        },
+        {
+          "strategy": "coverage",
+          "label": "Đa dạng hóa độ phủ",
+          "numbers": [
+            4,
+            5,
+            14,
+            19,
+            21,
+            30
+          ],
+          "bonus": null
+        }
+      ],
+      "legacy_methods": {
+        "default_distinct": false,
+        "lottery_cage": {
+          "name": "Lồng cầu",
+          "distinct": false,
+          "tickets": [
+            {
+              "strategy": "uniform",
+              "label": "Lồng cầu · Dãy 1",
+              "numbers": [
+                20,
+                26,
+                27,
+                28,
+                42,
+                43
+              ],
+              "bonus": null
+            },
+            {
+              "strategy": "uniform",
+              "label": "Lồng cầu · Dãy 2",
+              "numbers": [
+                2,
+                11,
+                13,
+                20,
+                23,
+                30
+              ],
+              "bonus": null
+            },
+            {
+              "strategy": "uniform",
+              "label": "Lồng cầu · Dãy 3",
+              "numbers": [
+                16,
+                19,
+                25,
+                33,
+                41,
+                45
+              ],
+              "bonus": null
+            },
+            {
+              "strategy": "uniform",
+              "label": "Lồng cầu · Dãy 4",
+              "numbers": [
+                1,
+                16,
+                21,
+                22,
+                28,
+                40
+              ],
+              "bonus": null
+            },
+            {
+              "strategy": "uniform",
+              "label": "Lồng cầu · Dãy 5",
+              "numbers": [
+                6,
+                8,
+                21,
+                26,
+                33,
+                44
+              ],
+              "bonus": null
+            }
+          ]
+        },
+        "lottery_cage_hard": {
+          "name": "Lồng cầu Hard",
+          "window": 20,
+          "distinct": false,
+          "tickets": [
+            {
+              "strategy": "hot",
+              "label": "🔥 Số nóng",
+              "numbers": [
+                4,
+                8,
+                17,
+                33,
+                39,
+                45
+              ],
+              "bonus": null
+            },
+            {
+              "strategy": "overdue",
+              "label": "⏳ Lâu chưa ra",
+              "numbers": [
+                12,
+                19,
+                37,
+                40,
+                41,
+                42
+              ],
+              "bonus": null
+            },
+            {
+              "strategy": "all_time",
+              "label": "📚 Toàn thời gian",
+              "numbers": [
+                1,
+                6,
+                7,
+                24,
+                35,
+                41
+              ],
+              "bonus": null
+            },
+            {
+              "strategy": "composite",
+              "label": "⚖️ Điểm tổng hợp",
+              "numbers": [
+                1,
+                14,
+                23,
+                28,
+                36,
+                39
+              ],
+              "bonus": null
+            },
+            {
+              "strategy": "hot_overdue",
+              "label": "🔀 Nóng + lâu chưa ra",
+              "numbers": [
+                9,
+                18,
+                21,
+                36,
+                43,
+                45
+              ],
+              "bonus": null
+            }
+          ]
+        },
+        "disclaimer": "Preview nghiên cứu, không phải vé đã khóa. Lồng cầu bốc đều; Lồng cầu Hard dùng năm bộ trọng số lịch sử. Các kỳ quay độc lập."
+      },
+      "disclaimer": "Bản xem trước phục vụ nghiên cứu. Các kỳ quay độc lập; dữ liệu lịch sử và việc đa dạng hóa không chứng minh xác suất trúng cao hơn."
+    },
+    "535": {
+      "event_type": "prediction_preview_v3",
+      "prediction_id": "414293e096244f1f2eb8",
+      "game": "535",
+      "target_draw": "2026-12-08T13",
+      "target_time": "2026-12-08T13:00+07:00",
+      "source_latest_draw": "2026-12-07T21",
+      "algorithm_version": "portfolio-v3.0",
+      "seed": 9727867218616115253,
+      "parameters": {
+        "ticket_count": 5,
+        "candidate_pool_per_strategy": 320,
+        "main_number_range": [
+          1,
+          35
+        ],
+        "bonus_range": [
+          1,
+          12
+        ]
+      },
+      "diversity": {
+        "candidate_pool_per_strategy": 320,
+        "max_pair_overlap": 2,
+        "unique_main_numbers_covered": 25,
+        "pairwise_overlap": [
+          [
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            5
+          ]
+        ],
+        "strategy_pool_sizes": {
+          "random_control": 320,
+          "recent_weighted": 320,
+          "hot_rank": 318,
+          "composite": 321,
+          "coverage": 321
+        }
+      },
+      "tickets": [
+        {
+          "strategy": "random_control",
+          "label": "Đối chứng ngẫu nhiên",
+          "numbers": [
+            10,
+            14,
+            19,
+            20,
+            28
+          ],
+          "bonus": 11
+        },
+        {
+          "strategy": "recent_weighted",
+          "label": "Ưu tiên tần suất gần đây",
+          "numbers": [
+            8,
+            11,
+            13,
+            23,
+            30
+          ],
+          "bonus": 7
+        },
+        {
+          "strategy": "hot_rank",
+          "label": "Xếp hạng theo tần suất gần đây",
+          "numbers": [
+            15,
+            25,
+            26,
+            33,
+            34
+          ],
+          "bonus": 5
+        },
+        {
+          "strategy": "composite",
+          "label": "Điểm tổng hợp lịch sử",
+          "numbers": [
+            1,
+            9,
+            22,
+            27,
+            29
+          ],
+          "bonus": 8
+        },
+        {
+          "strategy": "coverage",
+          "label": "Đa dạng hóa độ phủ",
+          "numbers": [
+            3,
+            4,
+            6,
+            7,
+            17
+          ],
+          "bonus": 8
+        }
+      ],
+      "legacy_methods": {
+        "default_distinct": false,
+        "lottery_cage": {
+          "name": "Lồng cầu",
+          "distinct": false,
+          "tickets": [
+            {
+              "strategy": "uniform",
+              "label": "Lồng cầu · Dãy 1",
+              "numbers": [
+                5,
+                8,
+                9,
+                22,
+                33
+              ],
+              "bonus": 2
+            },
+            {
+              "strategy": "uniform",
+              "label": "Lồng cầu · Dãy 2",
+              "numbers": [
+                3,
+                16,
+                22,
+                24,
+                35
+              ],
+              "bonus": 10
+            },
+            {
+              "strategy": "uniform",
+              "label": "Lồng cầu · Dãy 3",
+              "numbers": [
+                1,
+                2,
+                7,
+                11,
+                35
+              ],
+              "bonus": 1
+            },
+            {
+              "strategy": "uniform",
+              "label": "Lồng cầu · Dãy 4",
+              "numbers": [
+                3,
+                6,
+                19,
+                22,
+                25
+              ],
+              "bonus": 1
+            },
+            {
+              "strategy": "uniform",
+              "label": "Lồng cầu · Dãy 5",
+              "numbers": [
+                5,
+                8,
+                11,
+                14,
+                33
+              ],
+              "bonus": 11
+            }
+          ]
+        },
+        "lottery_cage_hard": {
+          "name": "Lồng cầu Hard",
+          "window": 20,
+          "distinct": false,
+          "tickets": [
+            {
+              "strategy": "hot",
+              "label": "🔥 Số nóng",
+              "numbers": [
+                6,
+                14,
+                20,
+                30,
+                31
+              ],
+              "bonus": 5
+            },
+            {
+              "strategy": "overdue",
+              "label": "⏳ Lâu chưa ra",
+              "numbers": [
+                1,
+                2,
+                9,
+                22,
+                25
+              ],
+              "bonus": 10
+            },
+            {
+              "strategy": "all_time",
+              "label": "📚 Toàn thời gian",
+              "numbers": [
+                8,
+                13,
+                18,
+                20,
+                31
+              ],
+              "bonus": 8
+            },
+            {
+              "strategy": "composite",
+              "label": "⚖️ Điểm tổng hợp",
+              "numbers": [
+                1,
+                2,
+                8,
+                11,
+                20
+              ],
+              "bonus": 12
+            },
+            {
+              "strategy": "hot_overdue",
+              "label": "🔀 Nóng + lâu chưa ra",
+              "numbers": [
+                3,
+                24,
+                25,
+                32,
+                34
+              ],
+              "bonus": 5
+            }
+          ]
+        },
+        "disclaimer": "Preview nghiên cứu, không phải vé đã khóa. Lồng cầu bốc đều; Lồng cầu Hard dùng năm bộ trọng số lịch sử. Các kỳ quay độc lập."
+      },
+      "disclaimer": "Bản xem trước phục vụ nghiên cứu. Các kỳ quay độc lập; dữ liệu lịch sử và việc đa dạng hóa không chứng minh xác suất trúng cao hơn."
+    }
+  }
+}

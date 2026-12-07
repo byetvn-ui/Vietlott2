@@ -1,0 +1,65 @@
+name: Phase 0 — Read-only baseline audit
+
+on:
+  push:
+    branches: [bigupdate-3.0]
+    paths:
+      - "scripts/phase0_audit.py"
+      - ".github/workflows/phase0-audit.yml"
+      - "655.ods"
+      - "645.ods"
+      - "535.ods"
+      - "data.js"
+      - "server.py"
+      - "tests/test_data_integrity.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase0-audit
+  cancel-in-progress: false
+
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: bigupdate-3.0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run full existing unittest suite
+        run: python3 -m unittest discover -s tests -t . -v
+      - name: Audit ODS files and compare full histories to data.js
+        run: |
+          set -euo pipefail
+          mkdir -p phase0-artifacts
+          python3 scripts/phase0_audit.py | tee phase0-artifacts/ods-data-audit.json
+      - name: Capture baseline checksums and runtime
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, platform
+          files = ["655.ods", "645.ods", "535.ods", "data.js", "analytics.json", "evaluation.json",
+                   "predictions_log.jsonl", "prediction_metadata_audit.jsonl", "sync_audit.jsonl",
+                   "index.html", "analytics.py", "prediction.py", "evaluation.py", "server.py", "sw.js"]
+          out = {"python": platform.python_version(), "files": {}}
+          for path in files:
+              if os.path.isfile(path):
+                  with open(path, "rb") as f:
+                      raw = f.read()
+                  out["files"][path] = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+          os.makedirs("phase0-artifacts", exist_ok=True)
+          with open("phase0-artifacts/baseline-sha256.json", "w") as f:
+              json.dump(out, f, indent=2)
+          PY
+      - name: Upload read-only audit artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vietlott2-phase0-baseline
+          path: phase0-artifacts/
+          if-no-files-found: error
+          retention-days: 30
