@@ -10,6 +10,7 @@ on:
       - "tests/test_engines_v3.py"
       - "tests/test_ui_structure.py"
       - "tests/test_workflow_guards.py"
+      - "tests/test_workflow_failure_injection.py"
       - ".github/workflows/publish-v3-snapshots.yml"
       - ".github/workflows/update.yml"
       - "index.html"
