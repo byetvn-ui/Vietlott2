@@ -194,7 +194,7 @@
     const results = await Promise.allSettled([
       readJson("analytics_v3.json"),
       readJson("evaluation_v3.json"),
-      readJson("predictions_v3_bản xem trước.json")
+      readJson("predictions_v3_preview.json")
     ]);
     if (results[0].status === "fulfilled") {
       analyticsNode.innerHTML = renderAnalytics(results[0].value, game);
@@ -209,7 +209,7 @@
     if (predictionNode) {
       predictionNode.innerHTML = results[2].status === "fulfilled"
         ? renderPrediction(results[2].value, game)
-        : "Chưa có predictions_v3_bản xem trước.json. Đây chỉ là bản xem trước, không phải vé đã khóa.";
+        : "Chưa có predictions_v3_preview.json. Đây chỉ là bản xem trước, không phải vé đã khóa.";
     }
     status.textContent = "Game " + game + " · " + new Date().toLocaleString("vi-VN");
   }
