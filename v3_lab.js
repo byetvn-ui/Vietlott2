@@ -161,7 +161,7 @@
         methodSummary("Bộ máy dự đoán v3", legacy.v3_current) +
         '<b>So sánh khả năng có ít nhất một vé trúng từ 2 số chính</b>' +
         line("Hard − Lồng cầu (p hai phía)", "hard_minus_cage") +
-        '<p class="hint">V3 có độ phủ số và giới hạn trùng khác hai phương pháp cũ, nên tỷ lệ V3 ở trên chỉ mang tính mô tả trong bảng này. V3 được kiểm định bằng random ghép đúng độ phủ ở phần trên.</p>' +
+        '<p class="hint">V3 có độ phủ số và giới hạn trùng khác hai phương pháp cũ, nên tỷ lệ V3 ở trên chỉ mang tính mô tả trong bảng này. V3 được kiểm định bằng đối chứng ngẫu nhiên ghép đúng độ phủ ở phần trên.</p>' +
         '<p class="hint">Q-value đã hiệu chỉnh Benjamini–Hochberg trên 3 phép so sánh Hard-vs-Lồng-cầu (mỗi game một phép). Python dùng PRNG có seed để tái lập phân phối lấy mẫu, không tái tạo đúng chuỗi crypto ngẫu nhiên từng lần bấm trên trình duyệt.</p></section>';
     })() : '<section id="labV3LegacyEvaluation" class="note"><b>Kiểm định hồi cứu Lồng cầu cũ</b><p class="hint">Bản chụp dữ liệu p hai phía / nhóm BH gồm 3 giả thuyết đang chờ bộ xuất bản cập nhật. Tạm ẩn q-value của bản chụp cũ để tránh diễn giải sai; các dãy bản xem trước vẫn hoạt động.</p></section>';
     return [
@@ -173,14 +173,14 @@
       'Chênh lệch v3 − random: <b>' + pp(paired.any_ticket_ge2_rate_diff) + '</b><br>',
       'CI95 xấp xỉ: ' + range(paired.any_ticket_ge2_rate_diff_ci95_normal) +
         ' · p=' + esc(paired.any_ticket_ge2_one_sided_p_approx) + ' · BH q=' + esc(mainQ ?? "—") + '</div>',
-      bonus ? '<div class="note"><b>Bonus / số đặc biệt</b><br>V3: ' +
+      bonus ? '<div class="note"><b>Số phụ / số đặc biệt</b><br>V3: ' +
         pct(bonus.production_any_ticket_bonus_hit_rate) + ' · random cùng điều kiện: ' +
         pct(bonus.matched_random_any_ticket_bonus_hit_rate) + '<br>Chênh lệch: ' +
         pp(bonus.any_ticket_bonus_hit_rate_diff) + ' · BH q=' +
         esc(bonus.any_ticket_bonus_hit_bh_q_value ?? "—") + '</div>' : "",
-      '<p class="hint">Đối chứng ngẫu nhiên giữ 5 vé, giới hạn overlap và số lượng số chính duy nhất được phủ giống hệt danh mục v3. Đối chứng được lấy mẫu dưới các ràng buộc này, không khẳng định phân phối đều trên mọi danh mục khả thi.</p>',
+      '<p class="hint">Đối chứng ngẫu nhiên giữ 5 vé, giới hạn mức trùng lặp và số lượng số chính duy nhất được phủ giống hệt danh mục v3. Đối chứng được lấy mẫu dưới các ràng buộc này, không khẳng định phân phối đều trên mọi danh mục khả thi.</p>',
       legacyComparison,
-      '<p class="hint">Các p-value/CI dùng xấp xỉ chuẩn; kết quả lịch sử không chứng minh lợi thế ở kỳ quay tương lai. ' +
+      '<p class="hint">Các p-value/khoảng tin cậy dùng xấp xỉ chuẩn; kết quả lịch sử không chứng minh lợi thế ở kỳ quay tương lai. ' +
         esc(payload.multiple_testing?.interpretation || "") + '</p>'
     ].join("");
   }
