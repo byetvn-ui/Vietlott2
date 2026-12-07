@@ -15,6 +15,8 @@ class UIStructureTests(unittest.TestCase):
         self.assertNotIn('id="predictionLab"', html)
         self.assertIn('id="labAssistant"', html)
         self.assertIn('id="assistantQuestion"', html)
+        self.assertIn('id="labV3"', html)
+        self.assertIn('src="v3_lab.js"', html)
         analytics = (ROOT / "analytics.js").read_text(encoding="utf-8")
         self.assertIn('/api/assistant/status', analytics)
         self.assertIn('/api/assistant', analytics)
@@ -45,8 +47,13 @@ class UIStructureTests(unittest.TestCase):
         self.assertIn('aria-label="Bảng kiểm định các phương pháp"', analytics)
         self.assertIn("table-scroll-hint", html)
         self.assertIn("table-scroll-hint", analytics)
+        v3_lab = (ROOT / "v3_lab.js").read_text(encoding="utf-8")
+        self.assertIn("analytics_v3.json", v3_lab)
+        self.assertIn("evaluation_v3.json", v3_lab)
+        self.assertIn("any_ticket_ge2_bh_q_value", v3_lab)
         sw = (ROOT / "sw.js").read_text(encoding="utf-8")
-        self.assertIn('const C = "vietlott-v7"', sw)
+        self.assertIn('const C = "vietlott-v8"', sw)
+        self.assertIn('"v3_lab.js"', sw)
 
 
 
