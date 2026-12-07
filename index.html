@@ -1344,6 +1344,17 @@ html[data-season="tet"] .live .balls{gap:3px!important}
   .stk.bt td:nth-child(5)::before{content:"≥4 số"}.stk.bt td:nth-child(6)::before{content:"Số phụ/ĐB"}.stk.bt td:nth-child(7)::before{content:"Cao nhất"}
 }
 </style>
+<style id="font-normal-v8">
+/* Giao diện thường: bỏ font chữ máy đánh (Space Mono), dùng Nunito dễ đọc như bản Tết */
+html:not([data-season="tet"]):root:root:root{--mono:"Nunito",ui-sans-serif,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+html:not([data-season="tet"]) h1,html:not([data-season="tet"]) h2{font-family:"Nunito",sans-serif;font-weight:900;text-transform:none;letter-spacing:-.01em}
+html:not([data-season="tet"]) h1{font-size:24px}
+html:not([data-season="tet"]) h2{font-size:19px}
+html:not([data-season="tet"]) .lc .nm{text-transform:none;font-weight:900;font-size:17px}
+html:not([data-season="tet"]) .pill,html:not([data-season="tet"]) .badge,html:not([data-season="tet"]) .foot,html:not([data-season="tet"]) .hlb .v{font-weight:700}
+html:not([data-season="tet"]) .ball,html:not([data-season="tet"]) .plus,html:not([data-season="tet"]) td.c,html:not([data-season="tet"]) .nums button,html:not([data-season="tet"]) .slot,html:not([data-season="tet"]) .wtab,html:not([data-season="tet"]) .tier b{font-variant-numeric:tabular-nums;font-weight:800}
+html:not([data-season="tet"]) th{font-weight:800;letter-spacing:.03em}
+</style>
 </head>
 <body>
 <canvas id="tetFxCanvas" aria-hidden="true"></canvas>
