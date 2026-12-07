@@ -94,7 +94,7 @@ class WorkflowGuardTests(unittest.TestCase):
         report_index = workflow.index("- name: Báo lỗi nếu thất bại")
         save_block = workflow[save_index:report_index]
         shell_block = save_block.split("ALLOWLIST=(", 1)[1].split(")", 1)[0]
-        python_block = save_block.split("allowed = {", 1)[1].split("\\n          }", 1)[0]
+        python_block = save_block.split("allowed = {", 1)[1].split("\n          }", 1)[0]
         shell_allowlist = {
             line.strip() for line in shell_block.splitlines() if line.strip()
         }
