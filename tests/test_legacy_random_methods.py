@@ -19,7 +19,7 @@ def synthetic_rows(game, count=90):
         selected = []
         candidate = 1
         while len(selected) < cfg["main"]:
-            number = ((index * 7 + candidate * 11) % cfg["maxn"]) + 1
+            number = ((index * 7 + candidate) % cfg["maxn"]) + 1
             if number not in selected:
                 selected.append(number)
             candidate += 1

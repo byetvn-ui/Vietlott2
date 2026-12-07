@@ -18,7 +18,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: bigupdate-v3-snapshot-publish
+  group: bigupdate-v3-snapshot-publish-${{ github.sha }}
   cancel-in-progress: false
 
 jobs:
