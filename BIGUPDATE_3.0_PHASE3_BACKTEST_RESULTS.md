@@ -15,11 +15,11 @@
 
 Metric: proportion of target draws where at least one of five tickets matched two or more main numbers. The random baseline uses five tickets, the same pairwise-overlap cap, and exactly the same unique-main-number coverage as the v3 portfolio on each target draw.
 
-| Game | Target draws | V3 rate | Coverage-matched random | Difference (V3 − random) | Approx. paired 95% CI | One-sided p |
+| Game | Target draws | V3 rate | Coverage-matched random | Difference (V3 − random) | Approx. paired 95% CI | Raw p | BH q |
 |---|---:|---:|---:|---:|---:|---:|
-| Power 6/55 | 1,373 | 52.731% | 53.567% | −0.836 pp | [−3.480, +1.809] pp | 0.7322 |
-| Mega 6/45 | 1,538 | 70.936% | 70.829% | +0.107 pp | [−2.176, +2.390] pp | 0.4633 |
-| Lotto 5/35 | 992 | 58.770% | 60.893% | −2.123 pp | [−5.191, +0.946] pp | 0.9124 |
+| Power 6/55 | 1,373 | 52.731% | 53.567% | −0.836 pp | [−3.480, +1.809] pp | 0.7322 | 0.9148 |
+| Mega 6/45 | 1,538 | 70.936% | 70.829% | +0.107 pp | [−2.176, +2.390] pp | 0.4633 | 0.9148 |
+| Lotto 5/35 | 992 | 58.770% | 60.893% | −2.123 pp | [−5.191, +0.946] pp | 0.9124 | 0.9148 |
 
 The 95% intervals are normal approximations over per-target paired differences. They are not exact randomization intervals. None of the three primary main-number comparisons shows evidence that the v3 five-ticket portfolio outperforms its coverage-matched random control.
 
