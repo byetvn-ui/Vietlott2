@@ -60,6 +60,19 @@ class AnalyticsV3Tests(unittest.TestCase):
 
 
 class PredictionV3Tests(unittest.TestCase):
+    def test_user_facing_strategy_labels_and_disclaimer_are_vietnamese(self):
+        labels = [label for _, label in prediction_engine_v3.STRATEGIES]
+        self.assertEqual(labels, [
+            "Đối chứng ngẫu nhiên",
+            "Ưu tiên tần suất gần đây",
+            "Xếp hạng theo tần suất gần đây",
+            "Điểm tổng hợp lịch sử",
+            "Đa dạng hóa độ phủ",
+        ])
+        preview = prediction_engine_v3.build_preview(
+            "645", fake_rows("645"), target_draw="2099-01-01", candidate_count=64)
+        self.assertTrue(preview["disclaimer"].startswith("Bản xem trước phục vụ nghiên cứu."))
+
     def test_five_ticket_portfolios_are_reproducible_and_valid(self):
         for game in ("655", "645", "535"):
             rows = fake_rows(game)
