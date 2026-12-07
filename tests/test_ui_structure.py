@@ -54,7 +54,7 @@ class UIStructureTests(unittest.TestCase):
         self.assertIn("labV3Prediction", html)
         self.assertIn("any_ticket_ge2_bh_q_value", v3_lab)
         sw = (ROOT / "sw.js").read_text(encoding="utf-8")
-        self.assertIn('const C = "vietlott-v8"', sw)
+        self.assertIn('const C = "vietlott-v9"', sw)
         self.assertIn('"v3_lab.js"', sw)
 
 
