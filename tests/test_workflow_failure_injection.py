@@ -95,7 +95,11 @@ class WorkflowFailureInjectionTests(unittest.TestCase):
         for failed in ("analytics", "evaluation", "prediction"):
             with self.subTest(failed_stage=failed):
                 outcomes = self.simulate(failed)
+                self.assertEqual(outcomes[failed], "failure")
                 self.assertEqual(outcomes["save"], "success")
+                for stage in ("analytics", "evaluation", "prediction"):
+                    if stage != failed:
+                        self.assertEqual(outcomes[stage], "success", stage)
                 for path in base_files:
                     self.assertIn(path, save)
                 for stage, paths in optional_files.items():
