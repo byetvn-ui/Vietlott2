@@ -109,3 +109,35 @@ No production updater was run. No merge, Pages deployment, or production release
 
 **Phase 9 data reconciliation: PASS.**  
 **Release: HOLD** until the freshness-aware Phase 8 E2E run is green and the owner explicitly authorizes promotion/reconciliation of Git ancestry.
+
+## 8. Final reconciliation recheck
+
+After publisher #17 and validation #38, all seven reconciled data/history files were fetched again from both branches. Every Git blob SHA still matches main exactly:
+
+- `535.ods`: `71d0ab6e9942acd4cb1c359ce6492e778cee779f`
+- `analytics.json`: `075d016fd067a7313e16067a3cbb272db7b0b1d0`
+- `data.js`: `211d77b95abb64cca056d299abe0f5c999feae87`
+- `evaluation.json`: `3a37b61bed875dfabc3fe38e1faab3e3f38f1e83`
+- `predictions_log.jsonl`: `e6d22941480b2266b65890b4fd8625f7751cf4ef`
+- `sync_audit.jsonl`: `be8d59090c1132f01bea0f693f9a3451080a5480`
+- `winners.json`: `b53fb14dc6fbd2d0874e6af49861757ce8659000`
+
+This verifies content equality only. It does not integrate the three production commits into feature-branch ancestry.
+
+## 9. Current browser gate
+
+The freshness-aware Phase 8 E2E run #7 is:
+https://github.com/byetvn-ui/Vietlott2/actions/runs/47887996605
+
+At the time of this report update, the workflow had not completed its Chromium/WebKit installation step, so the 12 browser tests had not yet produced a final result. The older Phase 8 run #5 remains a green 12/12 baseline, but it predates the new snapshot-freshness assertions and is not a substitute for run #7.
+
+## 10. Current branch state
+
+At this recheck:
+- `main`: `726010ba193048f6323560009b194b7b81e35114`
+- `bigupdate-3.0`: `912652e5501d364067514d35cbf57a05b3e7ac0b`
+- Compare: 94 commits ahead, 3 commits behind, 38 changed paths, 0 deleted paths.
+- All seven data/history blobs listed above match `main`.
+- No merge, rebase, production updater run, or Pages deployment was performed.
+
+**Final disposition:** Phase 9 data reconciliation and integrity regression work are complete and passing. The freshness-aware browser run remains an open gate; overall release remains **HOLD**.
