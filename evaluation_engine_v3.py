@@ -584,6 +584,7 @@ def build_payload(candidate_count=64, random_reps=120, max_targets=None,
     # uniform Lồng cầu is the only directly comparable legacy contrast because
     # both portfolios use five lines and the same distinct=False policy.
     # Use two-sided p-values and exactly one legacy hypothesis per game.
+    # This keeps the legacy BH family fixed at three hypotheses for publisher/E2E gates.
     primary_pvalues = {}
     legacy_primary_pvalues = {}
     for game, data in games.items():
