@@ -69,4 +69,31 @@ jobs:
           assert data["schema_version"] == 3
           assert set(data["games"]) == {"655", "645", "535"}
           assert all(value["draws_evaluated"] == 12 for value in data["games"].values())
+      - name: Run full-history walk-forward at the production candidate pool
+        run: |
+          set -euo pipefail
+          python3 evaluation_engine_v3.py --candidate-count 320 --random-reps 120 --output "$RUNNER_TEMP/evaluation_v3_full.json"
+      - name: Candidate-pool sensitivity (200 newest target draws per game)
+        run: |
+          set -euo pipefail
+          for pool in 64 320 640 1000; do
+            python3 evaluation_engine_v3.py \
+              --candidate-count "${pool}" \
+              --random-reps 40 \
+              --max-targets 200 \
+              --output "$RUNNER_TEMP/evaluation_v3_sensitivity_${pool}.json"
+          done
+      - name: Upload inspectable v3 validation artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vietlott2-bigupdate-v3-validation
+          path: |
+            ${{ runner.temp }}/analytics_v3.json
+            ${{ runner.temp }}/predictions_v3_preview.json
+            ${{ runner.temp }}/evaluation_v3_smoke.json
+            ${{ runner.temp }}/evaluation_v3_full.json
+            ${{ runner.temp }}/evaluation_v3_sensitivity_*.json
+          if-no-files-found: ignore
+          retention-days: 30
           PY
