@@ -155,3 +155,18 @@ The current committed `evaluation_v3.json` is still the earlier family-size-9 sn
 - No merge, rebase onto \`main\`, production updater execution, or Pages deployment has occurred.
 
 **Current disposition:** Feature implementation is Release-Candidate ready; source-data reconciliation passes; final generated two-sided legacy snapshot and post-snapshot Chromium/WebKit E2E remain open. **Production release remains HOLD.**
+
+
+---
+
+## Status addendum — 8 December 2026
+
+The earlier queue and family-size-9 statements above are historical and have been superseded.
+
+- Publisher #31 completed successfully and published the refreshed v3 snapshots. The current `evaluation_v3.json` reports a legacy comparison family size of 3, with two-sided p-values for 535, 645 and 655. See [Publisher #31](https://github.com/byetvn-ui/Vietlott2/actions/runs/47906028908).
+- The full legacy and v3 unit-test suite now passes **72/72 tests** on the current feature branch validation run. See [V3 validation](https://github.com/byetvn-ui/Vietlott2/actions/runs/47910270896).
+- Chromium and WebKit browser E2E are running against the current UI revision. They must both pass before the browser release gate is considered closed: [Phase 8 E2E](https://github.com/byetvn-ui/Vietlott2/actions/runs/47910270878).
+- Production `main` remains unchanged by this feature-branch work. No merge or GitHub Pages deployment has been performed.
+- The publisher workflow concurrency group remains `bigupdate-v3-snapshot-publish-release-candidate`; it was intentionally not changed. The regression test now asserts the live workflow value.
+
+The release candidate is therefore **not yet approved for production**. Close the release gate only after both browser projects pass against the current revision and the owner authorizes promotion.
