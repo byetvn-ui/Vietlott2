@@ -60,7 +60,7 @@
     const data = payload?.games?.[game];
     if (!data) return '<p class="hint">Chưa có preview v3 cho game ' + esc(game) + '.</p>';
     const draw = (value) => {
-      const match = String(value || "").match(/^(\\d{4})-(\\d{2})-(\\d{2})(?:T(\\d{2}))?$/);
+      const match = String(value || "").match(/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}))?$/);
       return match ? match[3] + "/" + match[2] + "/" + match[1] +
         (match[4] ? " · " + match[4] + "h" : "") : esc(value || "—");
     };
