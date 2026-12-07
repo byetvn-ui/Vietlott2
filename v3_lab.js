@@ -102,7 +102,7 @@
     const legacyHtml = legacy.lottery_cage && legacy.lottery_cage_hard
       ? '<section id="labV3LegacyPreview" class="xt"><b>Hai phương pháp Lồng cầu cũ</b>' +
         '<p class="hint">Tái lập quy tắc sinh số trong index.html. Đây là preview nghiên cứu, không ghi vào lịch sử vé đã khóa.</p>' +
-        renderLegacyGroup("lottery_cage", "Lồng cầu", "legacy-method--cage", "Uniform") +
+        renderLegacyGroup("lottery_cage", "Lồng cầu", "legacy-method--cage", "Ngẫu nhiên đều") +
         renderLegacyGroup("lottery_cage_hard", "Lồng cầu Hard", "legacy-method--hard", "5 bộ trọng số") +
         '</section>'
       : '<p class="hint">Snapshot chưa có preview Lồng cầu cũ; cần chạy lại snapshot publisher.</p>';
@@ -112,7 +112,7 @@
       ' ứng viên/chiến lược.</p>' +
       '<section id="labV3CurrentPreview"><b>Prediction Engine v3 — 5 dãy</b>' +
       tickets + '</section>' + legacyHtml +
-      '<p class="hint">' + esc(data.disclaimer || "Preview nghiên cứu; không phải vé đã khóa.") + '</p>';
+      '<p class="hint">' + esc(data.disclaimer || "Bản xem trước phục vụ nghiên cứu; không phải vé đã khóa.") + '</p>';
   }
   function renderEvaluation(payload, game) {
     const data = payload?.games?.[game];
@@ -158,7 +158,7 @@
         esc(legacy.protocol?.legacy_hard_window ?? 20) + ' kỳ.</p>' +
         methodSummary("Lồng cầu — random đều", legacy.lottery_cage) +
         methodSummary("Lồng cầu Hard — random có trọng số", legacy.lottery_cage_hard) +
-        methodSummary("Prediction Engine v3", legacy.v3_current) +
+        methodSummary("Bộ máy dự đoán v3", legacy.v3_current) +
         '<b>So sánh khả năng có ít nhất một vé trúng từ 2 số chính</b>' +
         line("Hard − Lồng cầu (p hai phía)", "hard_minus_cage") +
         '<p class="hint">V3 có độ phủ số và giới hạn trùng khác hai phương pháp cũ, nên tỷ lệ V3 ở trên chỉ mang tính mô tả trong bảng này. V3 được kiểm định bằng random ghép đúng độ phủ ở phần trên.</p>' +
