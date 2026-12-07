@@ -1,0 +1,748 @@
+{
+  "manifest_version": "1.0",
+  "project": "Vietlott2",
+  "phase": "Phase 0 - Big Update 3.0",
+  "captured_at": "2026-12-07",
+  "repository": "https://github.com/byetvn-ui/Vietlott2",
+  "baseline_branch": "main",
+  "baseline_commit": "5b621610ca42776659262a943885486246bf9cfd",
+  "working_branch": "bigupdate-3.0",
+  "tree_sha": "f27054b0fed1579f758b60f4bb605261a3fbc3fd",
+  "tree_truncated": false,
+  "tracked_file_count": 100,
+  "preservation_policy": "All pre-existing files are immutable during Phase 0. Only new Phase 0 documentation/manifest files may be added on bigupdate-3.0. No deletes, edits, overwrites, or merges.",
+  "files": [
+    {
+      "path": ".github/workflows/update.yml",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3883,
+      "git_blob_sha": "099d27d0b585b107941e1f1b6621b8c0360eda30"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 28,
+      "git_blob_sha": "0c994830753e456409b880f47a10badf7dbc2a35"
+    },
+    {
+      "path": ".notify_state.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 48,
+      "git_blob_sha": "51a2a9b968fb433e1984a9b2f2696ff7c8a53e19"
+    },
+    {
+      "path": "535.ods",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 23617,
+      "git_blob_sha": "a663e6c5d7cef0b5bc46e4eae13c72724d063231"
+    },
+    {
+      "path": "645.ods",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 38423,
+      "git_blob_sha": "85986e5a09932856a27ad1fc5b4ec29836ea33ce"
+    },
+    {
+      "path": "655.ods",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 41133,
+      "git_blob_sha": "94a544481abe69dbd1fa12c4a5d72ae53697f64c"
+    },
+    {
+      "path": "BIGUPDATE_NOTES.md",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 2309,
+      "git_blob_sha": "a89d42038ba164bb4e959837185116bae3054de8"
+    },
+    {
+      "path": "BUILD_MANIFEST.md",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 4287,
+      "git_blob_sha": "fd4758e36c467acc3245293baa34569d8f5f637a"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 10791,
+      "git_blob_sha": "461d838187283addebe486d477b98fca09f48e90"
+    },
+    {
+      "path": "UPGRADE_2.0_CHANGELOG.md",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5030,
+      "git_blob_sha": "50be61489e4451f793ce0dc1cd4b7299706b0b6c"
+    },
+    {
+      "path": "VIETLOTT2_2.0_ROADMAP.md",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 4854,
+      "git_blob_sha": "60e1b77edbabd841971f3b3074eb4f785af5ed6d"
+    },
+    {
+      "path": "analytics.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 13999,
+      "git_blob_sha": "f2d2d6aa330c895514ff8680e140c52d3f884f91"
+    },
+    {
+      "path": "analytics.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 35085,
+      "git_blob_sha": "4b1bccff610116d4a1351aa93c42372e30058e21"
+    },
+    {
+      "path": "analytics.py",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 10063,
+      "git_blob_sha": "44d1a8a8d48b2a4cc50c952d259c0125cbbc78b1"
+    },
+    {
+      "path": "analyze.py",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3224,
+      "git_blob_sha": "9729a127e716daade8971316e8f01e1594d39299"
+    },
+    {
+      "path": "assistant_api.py",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 8347,
+      "git_blob_sha": "3beb86797e4f6fbc6caa1c73362ddc11d1c62ef9"
+    },
+    {
+      "path": "data.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 333595,
+      "git_blob_sha": "3f57089399f2ac220b828cd4199664f822c29c29"
+    },
+    {
+      "path": "evaluation.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 29836,
+      "git_blob_sha": "fd7182ff4d35297b34c358048d99eef59a5411e8"
+    },
+    {
+      "path": "evaluation.py",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 20570,
+      "git_blob_sha": "705c095eb1d432b83c38e3779dcdc29960bef817"
+    },
+    {
+      "path": "icon-180.png",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 73623,
+      "git_blob_sha": "4b253fb518e5f9a616e0a681ea58c0c182ddf3e5"
+    },
+    {
+      "path": "icon-192.png",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 82856,
+      "git_blob_sha": "fc0bf36028d29d777b3c7666bbf3daaa9e9a1d2e"
+    },
+    {
+      "path": "icon-512.png",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 489616,
+      "git_blob_sha": "5ef15988b395a9dbe733bcf0cf5d1ce48bb0bf57"
+    },
+    {
+      "path": "icon.svg",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 291,
+      "git_blob_sha": "8411b4e23a22b0b2a60a2e4b16dde2256f04dad0"
+    },
+    {
+      "path": "index.html",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 231292,
+      "git_blob_sha": "b846344a53f3196f1d5765cfe7c8601011c02861"
+    },
+    {
+      "path": "manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 465,
+      "git_blob_sha": "b0ab47d6f7f535f0d5b7b54a39264bb776512752"
+    },
+    {
+      "path": "prediction.py",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 10641,
+      "git_blob_sha": "4e94ebc2f243daf8a49a56d5526a402469af8013"
+    },
+    {
+      "path": "prediction_metadata_audit.jsonl",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 440,
+      "git_blob_sha": "fb2cbcac9c64a18c9ba072a7b4e154612560c6f9"
+    },
+    {
+      "path": "predictions_log.jsonl",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 76106,
+      "git_blob_sha": "36f3b965b795bf21c15dcc38cde7d0e9df8609d8"
+    },
+    {
+      "path": "render.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 381,
+      "git_blob_sha": "1d2c0fa3591a80a1319eaec90645f62548a1d1fd"
+    },
+    {
+      "path": "server.py",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 48721,
+      "git_blob_sha": "434374e2d971479a726b1510a5c20b9fe5b12d07"
+    },
+    {
+      "path": "sw.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 911,
+      "git_blob_sha": "901b827cf928ac91f18007c531b231383fccff5a"
+    },
+    {
+      "path": "sync_audit.jsonl",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 119164,
+      "git_blob_sha": "917f78fe4cfa7dd4cb4d14667ff1c3a4f4526233"
+    },
+    {
+      "path": "tests/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1,
+      "git_blob_sha": "8b137891791fe96927ad78e64b0aad7bded08bdc"
+    },
+    {
+      "path": "tests/test_assistant.py",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 2825,
+      "git_blob_sha": "bfb761d0f6de3ed8758659f9012990f0c6921434"
+    },
+    {
+      "path": "tests/test_data_integrity.py",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5141,
+      "git_blob_sha": "d89cdec7f763590ff8afa1df94f854000e27b738"
+    },
+    {
+      "path": "tests/test_engines.py",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 9207,
+      "git_blob_sha": "57c82867b69c1e8c699790f5c4205c547f100354"
+    },
+    {
+      "path": "tests/test_outputs.py",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1664,
+      "git_blob_sha": "9fed36729bb8190cfa44cf2aea8c2d141b7a1189"
+    },
+    {
+      "path": "tests/test_ui_structure.py",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 2681,
+      "git_blob_sha": "ace21a55c6e0f8cf8b35069710d62a6ad91916e8"
+    },
+    {
+      "path": "tests/test_winners.py",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 2287,
+      "git_blob_sha": "80b28a34d1a489da2c0310f6306d387bc62c3edf"
+    },
+    {
+      "path": "tests/test_workflow_guards.py",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 2597,
+      "git_blob_sha": "7acc426aa127c8b2801318ebdb43969e98ca84f4"
+    },
+    {
+      "path": "tet-ball-01.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 4918,
+      "git_blob_sha": "f9aa1541994de1293a788bdf12f412a5054cbec6"
+    },
+    {
+      "path": "tet-ball-02.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5192,
+      "git_blob_sha": "a1aa70fb52aa480e8e63cbf45a5574326ca71750"
+    },
+    {
+      "path": "tet-ball-03.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5130,
+      "git_blob_sha": "492790745b3fc55ca2d30dd36dd04dd6b73a10e9"
+    },
+    {
+      "path": "tet-ball-04.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 4688,
+      "git_blob_sha": "0e2a2ec77784695bc8f66312d4fe8759b4385ab9"
+    },
+    {
+      "path": "tet-ball-05.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 4914,
+      "git_blob_sha": "43252f2cef6906d122efc84c196496f3bbaea0c2"
+    },
+    {
+      "path": "tet-ball-06.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5162,
+      "git_blob_sha": "d0c7b3bfb5fa94be28172663f703498efb1b508c"
+    },
+    {
+      "path": "tet-ball-07.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5062,
+      "git_blob_sha": "2da4201273a52a88e25bc1502cc1e88055e2a8ce"
+    },
+    {
+      "path": "tet-ball-08.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5076,
+      "git_blob_sha": "43c0603e426b19c93e714d02e9214ff95bd5584f"
+    },
+    {
+      "path": "tet-ball-09.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 4990,
+      "git_blob_sha": "db840d416ccce8ec270493f64ead12b511be84a3"
+    },
+    {
+      "path": "tet-ball-10.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5362,
+      "git_blob_sha": "9015d994f8ba52ab8114ba7072e819025126b007"
+    },
+    {
+      "path": "tet-ball-11.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5062,
+      "git_blob_sha": "be0906590624a3c90d66a0045effcd1d6eda661f"
+    },
+    {
+      "path": "tet-ball-12.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5040,
+      "git_blob_sha": "0e1dae250536887778219937a65baa8d6785fc59"
+    },
+    {
+      "path": "tet-ball-13.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5502,
+      "git_blob_sha": "cfab470bf2d46dc6284862a48262bf5e07cbf4a5"
+    },
+    {
+      "path": "tet-ball-14.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5464,
+      "git_blob_sha": "f7cc2f1b181147ba6738c5443c06eb9b15348326"
+    },
+    {
+      "path": "tet-ball-15.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5148,
+      "git_blob_sha": "2f63ce8ba78acfaf7d1879ec17c1d212e17b5e44"
+    },
+    {
+      "path": "tet-ball-16.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5334,
+      "git_blob_sha": "ea0dcaced030db27759ceff7c73c864b217203c6"
+    },
+    {
+      "path": "tet-ball-17.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5294,
+      "git_blob_sha": "5f5ec2750ecd3fb660d80f53cf3728bc8c299fae"
+    },
+    {
+      "path": "tet-ball-18.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5428,
+      "git_blob_sha": "e1f47c4834a8d2bd40aa70ad5431f4b51b66c24f"
+    },
+    {
+      "path": "tet-ball-19.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5118,
+      "git_blob_sha": "62e647dd4640ef3cac8834934b3a378ec784c530"
+    },
+    {
+      "path": "tet-ball-20.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5256,
+      "git_blob_sha": "c9474df7a76e42c8abeb6a8c0ae1e3b91abae237"
+    },
+    {
+      "path": "tet-ball-21.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5290,
+      "git_blob_sha": "b83b1ce8868d42e6ad9dc10750af00c8b12e96c5"
+    },
+    {
+      "path": "tet-ball-22.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5628,
+      "git_blob_sha": "e98857e6e8d775b315d26a50f05840d108302f24"
+    },
+    {
+      "path": "tet-ball-23.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5416,
+      "git_blob_sha": "53a9417b7b520d876223edee8b9fa815aefb1ab3"
+    },
+    {
+      "path": "tet-ball-24.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5424,
+      "git_blob_sha": "41387937538f14d92c1c88a735971ad0374b250c"
+    },
+    {
+      "path": "tet-ball-25.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5244,
+      "git_blob_sha": "8cba95b99179fd5d8c6df61d9e11f6ea16f7e759"
+    },
+    {
+      "path": "tet-ball-26.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5540,
+      "git_blob_sha": "993434b13207ecd16202b8ca2c1fc7b9ff59689f"
+    },
+    {
+      "path": "tet-ball-27.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5194,
+      "git_blob_sha": "890e0843de675ad4a7fa03df7b205754003f8d32"
+    },
+    {
+      "path": "tet-ball-28.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5202,
+      "git_blob_sha": "f0ab693ac944ae7b0628590afec99c949ad527ec"
+    },
+    {
+      "path": "tet-ball-29.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5330,
+      "git_blob_sha": "630ea2bdda52eabb9186eac5b9da1d5c4ba9999b"
+    },
+    {
+      "path": "tet-ball-30.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5316,
+      "git_blob_sha": "458782762d8cc0f34bb585580e91af9241a892ab"
+    },
+    {
+      "path": "tet-ball-31.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5152,
+      "git_blob_sha": "f489f54baca3ff6144a1ae8ce751548a325abcc8"
+    },
+    {
+      "path": "tet-ball-32.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5270,
+      "git_blob_sha": "8c20da633bea8e43a983a1051f3cd8aa4f4fdb44"
+    },
+    {
+      "path": "tet-ball-33.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5572,
+      "git_blob_sha": "f8dd2c9c0d2e96b727cc5a50c6d370a91a0898cb"
+    },
+    {
+      "path": "tet-ball-34.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5238,
+      "git_blob_sha": "9c3ad1e7246eee40a906a78888d9a57af4fab963"
+    },
+    {
+      "path": "tet-ball-35.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5198,
+      "git_blob_sha": "7a1a4ce006836e263eaa8aabff63407dda90664f"
+    },
+    {
+      "path": "tet-ball-36.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5510,
+      "git_blob_sha": "144023b68abf8e186956af93f22a66c903e7d5f5"
+    },
+    {
+      "path": "tet-ball-37.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5532,
+      "git_blob_sha": "b72448030ea33947b8d0ffb5fed28a3325cd16a3"
+    },
+    {
+      "path": "tet-ball-38.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5240,
+      "git_blob_sha": "9bfbcbb69e0705943e71a932e7e9dfc841f2ef75"
+    },
+    {
+      "path": "tet-ball-39.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5320,
+      "git_blob_sha": "35c55d883971512cb1b800d2122f8e588c46444b"
+    },
+    {
+      "path": "tet-ball-40.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5258,
+      "git_blob_sha": "14e5febb3253637ae6942df885642a56c3ad913c"
+    },
+    {
+      "path": "tet-ball-41.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5008,
+      "git_blob_sha": "e087089bcbcfd9fbd086080e92c67f4fbe1f17a6"
+    },
+    {
+      "path": "tet-ball-42.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5074,
+      "git_blob_sha": "7f32d246f3cac349b49a412393bfea6edb5968c4"
+    },
+    {
+      "path": "tet-ball-43.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5236,
+      "git_blob_sha": "fd6d33f612530c9d242871bf532d6c94ffc8972f"
+    },
+    {
+      "path": "tet-ball-44.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5074,
+      "git_blob_sha": "f037c2c073ceb3c0ef3b16f4794c7ee452df9395"
+    },
+    {
+      "path": "tet-ball-45.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5096,
+      "git_blob_sha": "62d47de56716939901916965ab375f6937bedcea"
+    },
+    {
+      "path": "tet-ball-46.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5456,
+      "git_blob_sha": "c15726aacea2b8fddd0e770a61bc45b5d3efc6b7"
+    },
+    {
+      "path": "tet-ball-47.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5000,
+      "git_blob_sha": "74192e4dc0b1417fdf77f8e68c14a39e5261fe3e"
+    },
+    {
+      "path": "tet-ball-48.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5232,
+      "git_blob_sha": "867568afbdd9eb72eddec410e63f128b3fd3cc83"
+    },
+    {
+      "path": "tet-ball-49.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5274,
+      "git_blob_sha": "1cd3c2c23dc15f4aa4dd9711218231b5d0b31ffb"
+    },
+    {
+      "path": "tet-ball-50.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5190,
+      "git_blob_sha": "9715e69aab8ca8b2c933b51a2aaaaee403d5d3c1"
+    },
+    {
+      "path": "tet-ball-51.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5136,
+      "git_blob_sha": "9e17229a10364c39927548029ae75aec4f6c12aa"
+    },
+    {
+      "path": "tet-ball-52.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5562,
+      "git_blob_sha": "d58fd47d98d1f62dc26bf43b550d672f01570676"
+    },
+    {
+      "path": "tet-ball-53.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5348,
+      "git_blob_sha": "a4fb1769c4a533e8542bb64dc8d60ce441b3525b"
+    },
+    {
+      "path": "tet-ball-54.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5424,
+      "git_blob_sha": "98854b01e18d5593ebae8db3cd5ae745d28bdc9b"
+    },
+    {
+      "path": "tet-ball-55.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5276,
+      "git_blob_sha": "177419a6160d55d7c95603c029310306f006410a"
+    },
+    {
+      "path": "tet-dark.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 291448,
+      "git_blob_sha": "e81c2c019dc9a079b1dce651afc9c9f827c54313"
+    },
+    {
+      "path": "tet-header.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 69717,
+      "git_blob_sha": "733b2ec57d1c4fb733edfe25eb8afe952906d0b5"
+    },
+    {
+      "path": "tet-light.webp",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 397582,
+      "git_blob_sha": "1be192cd84e2d221a558f0418ed2fcc29c5065c3"
+    },
+    {
+      "path": "thantai.png",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 226686,
+      "git_blob_sha": "68b4bafe569ebde3fc2acd4072dddc246ac465dd"
+    },
+    {
+      "path": "winners.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 20901,
+      "git_blob_sha": "f524e6254bafd2536d4e498417d7d7c6a7698748"
+    }
+  ],
+  "phase0_artifacts": [
+    {
+      "path": "docs/BIGUPDATE_3.0_PHASE0_MANIFEST.json",
+      "purpose": "Baseline manifest of 100 pre-existing tracked files"
+    },
+    {
+      "path": "docs/BIGUPDATE_3.0_PHASE0_BASELINE.md",
+      "purpose": "Phase 0 baseline and regression report"
+    },
+    {
+      "path": "scripts/phase0_audit.py",
+      "purpose": "Read-only ODS/data.js exact-history comparison and SHA-256 audit"
+    },
+    {
+      "path": ".github/workflows/phase0-audit.yml",
+      "purpose": "Isolated read-only baseline CI workflow"
+    }
+  ],
+  "ods_sha256": {
+    "535.ods": "aad8687f983067a89ab39264ded0796856924e83799347c09811553ee0a0ff0a",
+    "655.ods": "4dc4ac73c530697defc82d97ad51c6b861019b47bf176e489fd8081080e73fe3",
+    "645.ods": "f45d4e90ca8806143368460a747a30c04001c8c7b204ebbdd1b5248e88497ba3"
+  },
+  "validation": {
+    "workflow_run_id": 47813770686,
+    "workflow_url": "https://github.com/byetvn-ui/Vietlott2/actions/runs/47813770686",
+    "result": "success",
+    "unittest": "37 passed",
+    "ods_vs_data_js": "exact match for all rows in all 3 games",
+    "duplicate_draw_keys": 0,
+    "invalid_rows": 0
+  }
+}
