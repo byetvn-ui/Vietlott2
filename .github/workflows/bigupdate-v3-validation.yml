@@ -9,6 +9,8 @@ on:
       - "evaluation_engine_v3.py"
       - "tests/test_engines_v3.py"
       - "tests/test_ui_structure.py"
+      - "tests/test_workflow_guards.py"
+      - ".github/workflows/publish-v3-snapshots.yml"
       - "index.html"
       - "sw.js"
       - "v3_lab.js"
