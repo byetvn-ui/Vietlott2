@@ -1,8 +1,7 @@
 """Regression tests for fail-closed production workflow and safe persistence.
 
-The updater must run only on main, gate each engine on the successful outcomes
-of its prerequisites, and stage only an explicit allowlist after every
-critical step has succeeded.
+The updater must run only on main, gate derived outputs on validated data,
+and persist validated draw data even when an optional engine fails.
 """
 from pathlib import Path
 import ast
@@ -56,14 +55,14 @@ class WorkflowGuardTests(unittest.TestCase):
         self.assertIn('result.get("duplicate_draw_keys") == 0', workflow)
         self.assertNotIn("steps.integrity", workflow, "stale step id must not return")
 
-    def test_all_engines_are_fail_closed_and_prediction_depends_on_both(self):
+    def test_engines_require_validated_data_and_prediction_runs_independently(self):
         workflow = self.workflow
         strict_gate = "if: steps.sync.outcome == 'success' && steps.validate_data.outcome == 'success'"
         self.assertGreaterEqual(workflow.count(strict_gate), 2)
-        self.assertIn(
-            "if: steps.sync.outcome == 'success' && steps.validate_data.outcome == 'success' && steps.analytics.outcome == 'success' && steps.evaluation.outcome == 'success'",
-            workflow,
-        )
+        prediction_block = workflow.split("- name: Prediction Engine", 1)[1].split("\\n      - name:", 1)[0]
+        self.assertIn(strict_gate, prediction_block)
+        self.assertNotIn("steps.analytics.outcome == 'success'", prediction_block)
+        self.assertNotIn("steps.evaluation.outcome == 'success'", prediction_block)
         self.assertNotIn("steps.sync.outcome != 'success' ||", workflow)
 
     def test_persistence_is_explicitly_gated_and_allowlisted(self):
@@ -74,11 +73,13 @@ class WorkflowGuardTests(unittest.TestCase):
         save_block = workflow[save_index:report_index]
         self.assertIn("if: steps.branch_guard.outcome == 'success'", save_block)
         for outcome in ("steps.sync.outcome == 'success'",
-                        "steps.validate_data.outcome == 'success'",
-                        "steps.analytics.outcome == 'success'",
-                        "steps.evaluation.outcome == 'success'",
-                        "steps.prediction.outcome == 'success'"):
+                        "steps.validate_data.outcome == 'success'"):
             self.assertIn(outcome, save_block)
+        for outcome in ("ANALYTICS_OUTCOME", "EVALUATION_OUTCOME", "PREDICTION_OUTCOME"):
+            self.assertIn(outcome, save_block)
+        self.assertIn('if [[ "$ANALYTICS_OUTCOME" == "success" && -f analytics.json ]]', save_block)
+        self.assertIn('if [[ "$EVALUATION_OUTCOME" == "success" && -f evaluation.json ]]', save_block)
+        self.assertIn('if [[ "$PREDICTION_OUTCOME" == "success" ]]', save_block)
         self.assertIn('git add -- "$path"', save_block)
         self.assertNotIn("git add -A", save_block)
         self.assertIn("535.ods", save_block)
@@ -99,9 +100,17 @@ class WorkflowGuardTests(unittest.TestCase):
             line.strip() for line in shell_block.splitlines() if line.strip()
         }
         python_allowlist = ast.literal_eval("{" + python_block + "}")
-        self.assertEqual(shell_allowlist, python_allowlist)
-        self.assertNotIn("sync.log", shell_allowlist)
-        self.assertFalse(any(path.endswith(".bak") for path in shell_allowlist))
+        self.assertTrue(shell_allowlist.issubset(python_allowlist))
+        self.assertEqual(shell_allowlist, {
+            ".notify_state.json", "535.ods", "645.ods", "655.ods",
+            "data.js", "sync_audit.jsonl", "winners.json",
+        })
+        self.assertTrue({
+            "analytics.json", "evaluation.json",
+            "predictions_log.jsonl", "prediction_metadata_audit.jsonl",
+        }.issubset(python_allowlist))
+        self.assertNotIn("sync.log", python_allowlist)
+        self.assertFalse(any(path.endswith(".bak") for path in python_allowlist))
 
     def test_failure_report_runs_even_after_continue_on_error(self):
         self.assertIn("if: always() && (", self.workflow)
