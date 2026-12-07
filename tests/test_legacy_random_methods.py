@@ -132,6 +132,25 @@ class LegacyLottoTests(unittest.TestCase):
         self.assertEqual(len(preview["legacy_methods"]["lottery_cage"]["tickets"]), 5)
         self.assertEqual(len(preview["legacy_methods"]["lottery_cage_hard"]["tickets"]), 5)
 
+    def test_legacy_walk_forward_reuses_supplied_v3_target_metrics(self):
+        rows = synthetic_rows("645", 72)
+        v3_metrics = [
+            evaluation_engine_v3._legacy_portfolio_metrics(
+                "645",
+                [{"numbers": [1, 2, 3, 4, 5, 6], "bonus": None}] * 5,
+                rows[index],
+            )
+            for index in range(4)
+        ]
+        with mock.patch.object(evaluation_engine_v3, "build_five",
+                               side_effect=AssertionError("V3 portfolio must be reused")):
+            result = evaluation_engine_v3.evaluate_legacy_game(
+                "645", rows, random_reps=2, max_targets=4,
+                legacy_window=20, candidate_count=64,
+                v3_target_metrics=v3_metrics)
+        self.assertEqual(result["draws_evaluated"], 4)
+        self.assertEqual(result["v3_current"]["ticket_count"], 5)
+
     def test_legacy_walk_forward_uses_older_rows_only(self):
         rows = synthetic_rows("645", 75)
         seen_training_lengths = []
