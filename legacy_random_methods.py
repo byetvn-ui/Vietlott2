@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import math
 import random
+from bisect import bisect_left
 
 import server
 
@@ -96,28 +97,36 @@ def _weighted_pick_without_replacement(
     rng: random.Random,
     excluded: set[int] | None = None,
 ) -> list[int]:
-    """Port of browser weightedPick(): sequential weighted choices, no repeats."""
+    """Port of browser weightedPick(): sequential weighted choices, no repeats.
+
+    Prefix sums plus binary search preserve the exact inverse-CDF selection
+    for each rng.random() value while reducing the per-pick scan from O(maxn)
+    to O(log(maxn)).
+    """
     current = list(weights)
     for number in excluded or ():
         current[number] = 0.0
 
     selected = []
     for _ in range(count):
-        total = sum(current[1:maximum + 1])
+        cumulative = []
+        total = 0.0
+        for number in range(1, maximum + 1):
+            total += current[number]
+            cumulative.append(total)
         if total <= 0:
             raise ValueError("No positive weighted candidates remain")
+
         marker = rng.random() * total
-        chosen = None
-        for number in range(1, maximum + 1):
-            marker -= current[number]
-            if marker <= 0 and current[number] > 0:
-                chosen = number
-                break
-        if chosen is None:
-            chosen = max(
-                number for number in range(1, maximum + 1)
+        index = bisect_left(cumulative, marker)
+        while index < maximum and current[index + 1] <= 0:
+            index += 1
+        if index >= maximum:
+            index = max(
+                number - 1 for number in range(1, maximum + 1)
                 if current[number] > 0
             )
+        chosen = index + 1
         selected.append(chosen)
         current[chosen] = 0.0
     return sorted(selected)

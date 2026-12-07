@@ -72,6 +72,37 @@ class LegacyLottoTests(unittest.TestCase):
         all_numbers = [n for ticket in tickets for n in ticket["numbers"]]
         self.assertEqual(len(all_numbers), len(set(all_numbers)))
 
+    def test_fast_weighted_picker_matches_legacy_linear_inverse_cdf(self):
+        from legacy_random_methods import _weighted_pick_without_replacement
+
+        def linear_reference(weights, maximum, count, rng, excluded=None):
+            current = list(weights)
+            for number in excluded or ():
+                current[number] = 0.0
+            selected = []
+            for _ in range(count):
+                total = sum(current[1:maximum + 1])
+                marker = rng.random() * total
+                chosen = None
+                for number in range(1, maximum + 1):
+                    marker -= current[number]
+                    if marker <= 0 and current[number] > 0:
+                        chosen = number
+                        break
+                if chosen is None:
+                    chosen = max(n for n in range(1, maximum + 1) if current[n] > 0)
+                selected.append(chosen)
+                current[chosen] = 0.0
+            return sorted(selected)
+
+        weights = [0.0, 0.0, 3.0, 2.0, 0.0, 7.0, 1.0, 5.0, 0.0]
+        for seed in range(250):
+            excluded = {2, 7} if seed % 3 == 0 else set()
+            fast = _weighted_pick_without_replacement(
+                weights, 8, 4, random.Random(seed), excluded)
+            reference = linear_reference(weights, 8, 4, random.Random(seed), excluded)
+            self.assertEqual(fast, reference, "seed=%d" % seed)
+
     def test_hard_weights_match_the_legacy_weight_formulas(self):
         rows = synthetic_rows("645", 90)
         weights = legacy_hard_weights("645", rows, window=20)
