@@ -46,7 +46,7 @@ def audit():
                 invalid.append({"index": index, "reason": "main_count_or_duplicate"})
             elif any(not isinstance(n, int) or n < 1 or n > cfg["maxn"] for n in nums):
                 invalid.append({"index": index, "reason": "main_range"})
-            if cfg["bonus"] and (not isinstance(row.get("b"), int) or row["b"] < 1 or row["b"] > cfg["bmax"]):
+            if cfg["bonus"] and (not isinstance(row.get("b"), int) or row["b"] < 1 or row["b"] > cfg.get("bmax", cfg["maxn"])):
                 invalid.append({"index": index, "reason": "bonus_range"})
         normalized_ods = [{k: row.get(k) for k in ("d", "n", "b", "h")} for row in ods_rows]
         normalized_js = [{k: row.get(k) for k in ("d", "n", "b", "h")} for row in js_rows]
