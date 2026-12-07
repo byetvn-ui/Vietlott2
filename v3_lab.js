@@ -153,10 +153,9 @@
         methodSummary("Lồng cầu Hard — random có trọng số", legacy.lottery_cage_hard) +
         methodSummary("Prediction Engine v3", legacy.v3_current) +
         '<b>So sánh khả năng có ít nhất một vé trúng từ 2 số chính</b>' +
-        line("Hard − Lồng cầu", "hard_minus_cage") +
-        line("V3 − Lồng cầu", "v3_minus_cage") +
-        line("V3 − Lồng cầu Hard", "v3_minus_hard") +
-        '<p class="hint">Q-value đã hiệu chỉnh Benjamini–Hochberg trên 9 phép so sánh. Python dùng PRNG có seed để tái lập phân phối lấy mẫu, không tái tạo đúng chuỗi crypto ngẫu nhiên từng lần bấm trên trình duyệt.</p></section>';
+        line("Hard − Lồng cầu (p hai phía)", "hard_minus_cage") +
+        '<p class="hint">V3 có độ phủ số và giới hạn trùng khác hai phương pháp cũ, nên tỷ lệ V3 ở trên chỉ mang tính mô tả trong bảng này. V3 được kiểm định bằng random ghép đúng độ phủ ở phần trên.</p>' +
+        '<p class="hint">Q-value đã hiệu chỉnh Benjamini–Hochberg trên 3 phép so sánh Hard-vs-Lồng-cầu (mỗi game một phép). Python dùng PRNG có seed để tái lập phân phối lấy mẫu, không tái tạo đúng chuỗi crypto ngẫu nhiên từng lần bấm trên trình duyệt.</p></section>';
     })() : '<p class="hint" id="labV3LegacyEvaluation">Chưa có backtest Lồng cầu/Hard trong snapshot này.</p>';
     return [
       '<p class="hint">Walk-forward ' + esc(data.draws_evaluated) +

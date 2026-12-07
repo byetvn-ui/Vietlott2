@@ -19,7 +19,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: bigupdate-v3-snapshot-publish-${{ github.sha }}
+  group: bigupdate-v3-snapshot-publish
   cancel-in-progress: false
 
 jobs:
@@ -78,7 +78,7 @@ jobs:
           assert set(evaluation["games"]) == expected
           assert set(predictions["games"]) == expected
           assert len(evaluation["multiple_testing"]["family"]) == 5
-          assert evaluation["legacy_multiple_testing"]["family_size"] == 9
+          assert evaluation["legacy_multiple_testing"]["family_size"] == 3
           for game in expected:
               assert len(predictions["games"][game]["tickets"]) == 5
               legacy_preview = predictions["games"][game]["legacy_methods"]
@@ -89,7 +89,7 @@ jobs:
               assert legacy_eval["lottery_cage"]["ticket_count"] == 5
               assert legacy_eval["lottery_cage_hard"]["ticket_count"] == 5
               assert legacy_eval["v3_current"]["ticket_count"] == 5
-              assert set(legacy_eval["paired_comparisons"]) == {"hard_minus_cage", "v3_minus_cage", "v3_minus_hard"}
+              assert set(legacy_eval["paired_comparisons"]) == {"hard_minus_cage"}
               assert legacy_eval["protocol"]["legacy_hard_window"] == 20
               assert analytics["games"][game]["draw_count"] == analytics["history_validation"][game]["draw_count"]
               assert evaluation["games"][game]["draws_evaluated"] > 0

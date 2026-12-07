@@ -233,8 +233,6 @@ def evaluate_legacy_game(game, rows, random_reps=60, max_targets=None,
     methods = ("lottery_cage", "lottery_cage_hard")
     comparisons = (
         ("hard_minus_cage", "lottery_cage_hard", "lottery_cage"),
-        ("v3_minus_cage", "v3_current", "lottery_cage"),
-        ("v3_minus_hard", "v3_current", "lottery_cage_hard"),
     )
     metric_keys = (
         "any_ticket_ge2", "ge2_ticket_count", "mean_hits_per_ticket",
@@ -291,7 +289,6 @@ def evaluate_legacy_game(game, rows, random_reps=60, max_targets=None,
         per_target = {
             "lottery_cage": target_averages["lottery_cage"],
             "lottery_cage_hard": target_averages["lottery_cage_hard"],
-            "v3_current": v3_metrics,
         }
         for pair_name, left, right in comparisons:
             for key in metric_keys:
@@ -306,7 +303,7 @@ def evaluate_legacy_game(game, rows, random_reps=60, max_targets=None,
         samples = by_target[method]
         return {
             "ticket_count": 5,
-            "simulations_per_target": random_reps,
+            "simulations_per_target": 1 if method == "v3_current" else random_reps,
             "draws_evaluated": target_count,
             "any_ticket_ge2_rate": round(aggregate(samples, "any_ticket_ge2"), 6),
             "mean_ge2_ticket_count": round(aggregate(samples, "ge2_ticket_count"), 6),
@@ -327,10 +324,13 @@ def evaluate_legacy_game(game, rows, random_reps=60, max_targets=None,
         }
 
     def compare_summary(differences):
+        one_sided = _normal_one_sided_p(differences)
+        two_sided = min(1.0, 2.0 * min(one_sided, 1.0 - one_sided))
         return {
             "rate_diff": round(statistics.mean(differences), 6),
             "ci95_normal": _normal_ci(differences),
-            "one_sided_p_approx": _normal_one_sided_p(differences),
+            "one_sided_p_approx": one_sided,
+            "two_sided_p_approx": round(two_sided, 8),
         }
 
     paired = {
@@ -371,6 +371,16 @@ def evaluate_legacy_game(game, rows, random_reps=60, max_targets=None,
                 "supplementary ball among the ticket's six main numbers; Lotto 5/35 "
                 "uses the separately picked special number."
             ),
+            "inferential_comparison": (
+                "Only Hard versus Lồng cầu is tested directly because both use the legacy "
+                "five-line distinct=False rule. V3 summary rates are descriptive here: V3 "
+                "uses a pairwise-overlap cap and actively targets higher unique-number "
+                "coverage; its inference comes from the separate coverage-matched random control."
+            ),
+            "uncertainty": (
+                "Normal approximation on per-target paired differences is exploratory; "
+                "rolling historical windows may create temporal dependence."
+            ),
         },
         "draws_evaluated": target_count,
         "lottery_cage": method_summary("lottery_cage"),
@@ -395,9 +405,11 @@ def evaluate_legacy_game(game, rows, random_reps=60, max_targets=None,
         "paired_comparisons": paired,
         "paired_hard_minus_cage": paired["hard_minus_cage"],
         "comparison_note": (
-            "Lồng cầu is the unconditioned uniform random reference. It differs from "
-            "v3's coverage-matched random control, which constrains portfolio coverage "
-            "and pairwise overlap to match the v3 portfolio."
+            "Lồng cầu is the unconditioned uniform legacy reference. Hard is compared "
+            "directly against it under the same five-line distinct=False rule. Raw V3 "
+            "versus legacy rates are descriptive only because V3 constrains pairwise "
+            "overlap and increases unique-number coverage; use V3's separate "
+            "coverage-matched random control for inferential evaluation."
         ),
     }
 
@@ -575,11 +587,7 @@ def build_payload(candidate_count=64, random_reps=120, max_targets=None,
         if "legacy_method_comparison" in data:
             comparison = data["legacy_method_comparison"]["paired_comparisons"]
             legacy_primary_pvalues[game + ".legacy_hard_vs_cage.any_ticket_ge2"] = (
-                comparison["hard_minus_cage"]["any_ticket_ge2"]["one_sided_p_approx"])
-            legacy_primary_pvalues[game + ".v3_vs_lottery_cage.any_ticket_ge2"] = (
-                comparison["v3_minus_cage"]["any_ticket_ge2"]["one_sided_p_approx"])
-            legacy_primary_pvalues[game + ".v3_vs_lottery_cage_hard.any_ticket_ge2"] = (
-                comparison["v3_minus_hard"]["any_ticket_ge2"]["one_sided_p_approx"])
+                comparison["hard_minus_cage"]["any_ticket_ge2"]["two_sided_p_approx"])
     primary_qvalues = bh_adjust(primary_pvalues)
     legacy_qvalues = bh_adjust(legacy_primary_pvalues) if legacy_primary_pvalues else {}
     for game, data in games.items():
@@ -594,8 +602,6 @@ def build_payload(candidate_count=64, random_reps=120, max_targets=None,
             comparison = data["legacy_method_comparison"]["paired_comparisons"]
             legacy_keys = {
                 "hard_minus_cage": game + ".legacy_hard_vs_cage.any_ticket_ge2",
-                "v3_minus_cage": game + ".v3_vs_lottery_cage.any_ticket_ge2",
-                "v3_minus_hard": game + ".v3_vs_lottery_cage_hard.any_ticket_ge2",
             }
             for comparison_name, key in legacy_keys.items():
                 metric = comparison[comparison_name]["any_ticket_ge2"]
@@ -615,7 +621,7 @@ def build_payload(candidate_count=64, random_reps=120, max_targets=None,
             "family_size": len(legacy_primary_pvalues),
             "alpha": 0.05,
             "q_values": legacy_qvalues,
-            "interpretation": "Exploratory one-sided tests on any-ticket-at-least-two-main-hit rate: Hard vs Lồng cầu, V3 vs Lồng cầu, and V3 vs Lồng cầu Hard; BH-corrected jointly across all three games and all three contrasts."
+            "interpretation": "Exploratory two-sided tests of Hard versus uniform Lồng cầu for any-ticket-at-least-two-main-hit rate, BH-corrected jointly across the three games."
         },
         "multiple_testing": {
             "method": "Benjamini-Hochberg",
