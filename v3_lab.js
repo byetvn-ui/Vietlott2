@@ -64,21 +64,54 @@
       return match ? match[3] + "/" + match[2] + "/" + match[1] +
         (match[4] ? " · " + match[4] + "h" : "") : esc(value || "—");
     };
-    const tickets = (data.tickets || []).map((ticket, index) => {
+    const renderTicket = (ticket, index, kind) => {
       const balls = (ticket.numbers || []).map(number =>
         '<span class="ball sm">' + esc(number) + '</span>'
       ).join(" ");
       const bonus = ticket.bonus == null ? "" :
         ' <b>+</b> <span class="ball sm gold">' + esc(ticket.bonus) + '</span>';
-      return '<div class="ticket"><div class="tl"><b>Bộ ' + (index + 1) +
-        ' · ' + esc(ticket.label) + '</b><span class="badge">' +
-        esc(ticket.strategy) + '</span></div><div class="balls">' + balls +
-        bonus + '</div></div>';
-    }).join("");
+      const strategy = ticket.strategy
+        ? '<span class="badge">' + esc(ticket.strategy) + '</span>' : "";
+      const klass = kind === "v3" ? "ticket v3-ticket" : "ticket legacy-ticket";
+      const heading = kind === "v3"
+        ? "Bộ " + (index + 1) + " · " + esc(ticket.label || "Chiến lược")
+        : esc(ticket.label || ("Dãy " + (index + 1)));
+      return '<div class="' + klass + '"><div class="tl"><b>' + heading +
+        '</b>' + strategy + '</div><div class="balls">' + balls + bonus + '</div></div>';
+    };
+    const tickets = (data.tickets || []).map((ticket, index) =>
+      renderTicket(ticket, index, "v3")
+    ).join("");
+    const legacy = data.legacy_methods || {};
+    const renderLegacyGroup = (key, title, className, subtitle) => {
+      const group = legacy[key];
+      if (!group || !Array.isArray(group.tickets)) {
+        return '<p class="hint">Chưa có preview ' + esc(title) + '.</p>';
+      }
+      const items = group.tickets.map((ticket, index) =>
+        renderTicket(ticket, index, "legacy")
+      ).join("");
+      const detail = key === "lottery_cage_hard"
+        ? "Cửa sổ Hard: " + esc(group.window ?? 20) + " kỳ gần nhất."
+        : "Bốc đều, không ép các dãy khác nhau.";
+      return '<div class="legacy-method ' + className + '"><div class="tl"><b>' +
+        esc(title) + '</b><span class="badge">' + esc(subtitle) +
+        '</span></div><p class="hint">' + detail +
+        ' Mặc định distinct=false.</p>' + items + '</div>';
+    };
+    const legacyHtml = legacy.lottery_cage && legacy.lottery_cage_hard
+      ? '<section id="labV3LegacyPreview" class="xt"><b>Hai phương pháp Lồng cầu cũ</b>' +
+        '<p class="hint">Tái lập quy tắc sinh số trong index.html. Đây là preview nghiên cứu, không ghi vào lịch sử vé đã khóa.</p>' +
+        renderLegacyGroup("lottery_cage", "Lồng cầu", "legacy-method--cage", "Uniform") +
+        renderLegacyGroup("lottery_cage_hard", "Lồng cầu Hard", "legacy-method--hard", "5 bộ trọng số") +
+        '</section>'
+      : '<p class="hint">Snapshot chưa có preview Lồng cầu cũ; cần chạy lại snapshot publisher.</p>';
     return '<p class="hint">Kỳ mục tiêu: <b>' + draw(data.target_draw) +
       '</b> · dữ liệu nguồn đến: ' + draw(data.source_latest_draw) +
       ' · pool ' + esc(data.parameters?.candidate_pool_per_strategy ?? "—") +
-      ' ứng viên/chiến lược.</p>' + tickets +
+      ' ứng viên/chiến lược.</p>' +
+      '<section id="labV3CurrentPreview"><b>Prediction Engine v3 — 5 dãy</b>' +
+      tickets + '</section>' + legacyHtml +
       '<p class="hint">' + esc(data.disclaimer || "Preview nghiên cứu; không phải vé đã khóa.") + '</p>';
   }
   function renderEvaluation(payload, game) {
@@ -89,6 +122,42 @@
     const paired = data.paired_comparison || {};
     const bonus = data.bonus_evaluation;
     const mainQ = paired.any_ticket_ge2_bh_q_value;
+    const legacy = data.legacy_method_comparison;
+    const methodSummary = (name, method) => {
+      if (!method) return "";
+      const meanHits = method.mean_hits_per_ticket == null
+        ? "—" : Number(method.mean_hits_per_ticket).toFixed(3);
+      return '<div class="nrow"><b>' + esc(name) + '</b><p class="hint">' +
+        'Có vé trúng ≥2 số chính: <b>' + pct(method.any_ticket_ge2_rate) + '</b>' +
+        ' · Có ít nhất một vé trúng giải: <b>' + pct(method.any_ticket_prize_rate) + '</b><br>' +
+        'Giải nhất trở lên: ' + pct(method.first_prize_or_better_rate) +
+        ' · Jackpot/Độc đắc: ' + pct(method.top_prize_rate) +
+        ' · Bình quân số trúng/vé: ' + esc(meanHits) + '</p></div>';
+    };
+    const legacyComparison = legacy?.paired_comparisons ? (() => {
+      const comparisons = legacy.paired_comparisons;
+      const line = (label, key) => {
+        const metric = comparisons[key]?.any_ticket_ge2;
+        if (!metric) return "";
+        return '<p class="hint"><b>' + esc(label) + ':</b> ' +
+          pp(metric.rate_diff) + ' · CI95 ' + range(metric.ci95_normal) +
+          ' · p=' + esc(metric.one_sided_p_approx) +
+          ' · BH q=' + esc(metric.bh_q_value ?? "—") + '</p>';
+      };
+      return '<section id="labV3LegacyEvaluation" class="note"><b>Backtest Lồng cầu cũ — cùng 5 vé mỗi kỳ</b>' +
+        '<p class="hint">Walk-forward ' + esc(legacy.draws_evaluated) +
+        ' kỳ · ' + esc(legacy.protocol?.simulations_per_target) +
+        ' mô phỏng/ngày mục tiêu · Hard dùng cửa sổ ' +
+        esc(legacy.protocol?.legacy_hard_window ?? 20) + ' kỳ.</p>' +
+        methodSummary("Lồng cầu — random đều", legacy.lottery_cage) +
+        methodSummary("Lồng cầu Hard — random có trọng số", legacy.lottery_cage_hard) +
+        methodSummary("Prediction Engine v3", legacy.v3_current) +
+        '<b>So sánh khả năng có ít nhất một vé trúng từ 2 số chính</b>' +
+        line("Hard − Lồng cầu", "hard_minus_cage") +
+        line("V3 − Lồng cầu", "v3_minus_cage") +
+        line("V3 − Lồng cầu Hard", "v3_minus_hard") +
+        '<p class="hint">Q-value đã hiệu chỉnh Benjamini–Hochberg trên 9 phép so sánh. Python dùng PRNG có seed để tái lập phân phối lấy mẫu, không tái tạo đúng chuỗi crypto ngẫu nhiên từng lần bấm trên trình duyệt.</p></section>';
+    })() : '<p class="hint" id="labV3LegacyEvaluation">Chưa có backtest Lồng cầu/Hard trong snapshot này.</p>';
     return [
       '<p class="hint">Walk-forward ' + esc(data.draws_evaluated) +
         ' kỳ · pool ' + esc(data.candidate_pool_per_strategy) + ' ứng viên/chiến lược.</p>',
@@ -104,6 +173,7 @@
         pp(bonus.any_ticket_bonus_hit_rate_diff) + ' · BH q=' +
         esc(bonus.any_ticket_bonus_hit_bh_q_value ?? "—") + '</div>' : "",
       '<p class="hint">Random baseline giữ 5 vé, giới hạn overlap và số lượng số chính duy nhất được phủ giống hệt danh mục v3. Đối chứng được lấy mẫu dưới các ràng buộc này, không khẳng định phân phối đều trên mọi danh mục khả thi.</p>',
+      legacyComparison,
       '<p class="hint">Các p-value/CI dùng xấp xỉ chuẩn; kết quả lịch sử không chứng minh lợi thế ở kỳ quay tương lai. ' +
         esc(payload.multiple_testing?.interpretation || "") + '</p>'
     ].join("");

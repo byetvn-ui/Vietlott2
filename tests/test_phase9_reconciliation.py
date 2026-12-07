@@ -137,6 +137,14 @@ class Phase9ReconciliationTests(unittest.TestCase):
             )
             self.assertEqual(prediction["games"][game]["source_latest_draw"], latest_key)
             self.assertEqual(len(prediction["games"][game]["tickets"]), 5)
+            legacy_preview = prediction["games"][game]["legacy_methods"]
+            self.assertEqual(len(legacy_preview["lottery_cage"]["tickets"]), 5)
+            self.assertEqual(len(legacy_preview["lottery_cage_hard"]["tickets"]), 5)
+            legacy_eval = evaluation["games"][game]["legacy_method_comparison"]
+            self.assertEqual(legacy_eval["draws_evaluated"], len(rows) - minimum_training)
+            self.assertEqual(legacy_eval["lottery_cage"]["ticket_count"], 5)
+            self.assertEqual(legacy_eval["lottery_cage_hard"]["ticket_count"], 5)
+            self.assertEqual(legacy_eval["v3_current"]["ticket_count"], 5)
 
 
 if __name__ == "__main__":

@@ -53,8 +53,13 @@ class UIStructureTests(unittest.TestCase):
         self.assertIn("predictions_v3_preview.json", v3_lab)
         self.assertIn("labV3Prediction", html)
         self.assertIn("any_ticket_ge2_bh_q_value", v3_lab)
+        self.assertIn("legacy_methods", v3_lab)
+        self.assertIn("legacy_method_comparison", v3_lab)
+        self.assertIn("labV3LegacyEvaluation", v3_lab)
+        self.assertIn("legacy-method--cage", v3_lab)
+        self.assertIn("legacy-method--hard", v3_lab)
         sw = (ROOT / "sw.js").read_text(encoding="utf-8")
-        self.assertIn('const C = "vietlott-v9"', sw)
+        self.assertIn('const C = "vietlott-v10"', sw)
         self.assertIn('"v3_lab.js"', sw)
 
 

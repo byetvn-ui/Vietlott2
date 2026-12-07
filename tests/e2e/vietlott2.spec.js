@@ -53,7 +53,10 @@ test("v3 Lab loads analytics, evaluation and five previews for every game", asyn
     await expect(page.locator("#labV3Status")).toContainText(`Game ${game}`);
     await expect(page.locator("#labV3Analytics")).toContainText("Nguồn:");
     await expect(page.locator("#labV3Evaluation")).toContainText("Walk-forward");
-    await expect(page.locator("#labV3Prediction .ticket")).toHaveCount(5);
+    await expect(page.locator("#labV3Prediction .v3-ticket")).toHaveCount(5);
+    await expect(page.locator("#labV3Prediction .legacy-method--cage .legacy-ticket")).toHaveCount(5);
+    await expect(page.locator("#labV3Prediction .legacy-method--hard .legacy-ticket")).toHaveCount(5);
+    await expect(page.locator("#labV3Evaluation #labV3LegacyEvaluation")).toContainText("Hard − Lồng cầu");
   }
 });
 
@@ -122,7 +125,7 @@ test("service worker installs the current cache and includes the v3 module", asy
     if (!("serviceWorker" in navigator)) return { supported: false };
     const registration = await navigator.serviceWorker.ready;
     const names = await caches.keys();
-    const cache = await caches.open("vietlott-v9");
+    const cache = await caches.open("vietlott-v10");
     const v3 = await cache.match(new URL("v3_lab.js", location.href).href);
     const index = await cache.match(new URL("index.html", location.href).href);
     return {
@@ -136,7 +139,7 @@ test("service worker installs the current cache and includes the v3 module", asy
   });
   expect(state.supported).toBe(true);
   expect(state.active).toBe(true);
-  expect(state.names).toContain("vietlott-v9");
+  expect(state.names).toContain("vietlott-v10");
   expect(state.cachedV3Module).toBe(true);
   expect(state.cachedIndex).toBe(true);
 });
