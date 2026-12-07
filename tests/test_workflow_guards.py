@@ -5,6 +5,9 @@ of its prerequisites, and stage only an explicit allowlist after every
 critical step has succeeded.
 """
 from pathlib import Path
+import os
+import subprocess
+import textwrap
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,6 +24,26 @@ class WorkflowGuardTests(unittest.TestCase):
         self.assertIn("id: branch_guard", workflow)
         self.assertIn('if [[ "$GITHUB_REF" != "refs/heads/main" ]]', workflow)
         self.assertIn("chỉ được chạy trên refs/heads/main", workflow)
+
+    def test_branch_guard_executes_before_sync_and_rejects_feature_branch(self):
+        workflow = self.workflow
+        guard_index = workflow.index("id: branch_guard")
+        sync_index = workflow.index("id: sync")
+        self.assertLess(guard_index, sync_index)
+        guard_block = workflow.split("id: branch_guard", 1)[1].split("\n      - name:", 1)[0]
+        script = guard_block.split("run: |\n", 1)[1]
+        script = textwrap.dedent(script)
+        feature_env = dict(os.environ, GITHUB_REF="refs/heads/bigupdate-3.0")
+        feature = subprocess.run(
+            ["bash", "-e", "-c", script], env=feature_env,
+            text=True, capture_output=True, check=False)
+        self.assertNotEqual(feature.returncode, 0)
+        self.assertIn("chỉ được chạy trên refs/heads/main", feature.stdout + feature.stderr)
+        main_env = dict(os.environ, GITHUB_REF="refs/heads/main")
+        main = subprocess.run(
+            ["bash", "-e", "-c", script], env=main_env,
+            text=True, capture_output=True, check=False)
+        self.assertEqual(main.returncode, 0, main.stderr)
 
     def test_post_sync_validator_checks_tests_and_exact_history(self):
         workflow = self.workflow
@@ -60,6 +83,8 @@ class WorkflowGuardTests(unittest.TestCase):
         self.assertIn("535.ods", save_block)
         self.assertIn("analytics.json", save_block)
         self.assertIn("predictions_log.jsonl", save_block)
+        self.assertNotIn("sync.log", save_block)
+        self.assertNotIn(".bak", save_block)
         self.assertIn("git push origin HEAD:main", save_block)
 
     def test_failure_report_runs_even_after_continue_on_error(self):
