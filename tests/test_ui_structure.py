@@ -58,7 +58,7 @@ class UIStructureTests(unittest.TestCase):
         self.assertIn("two_sided_p_approx", v3_lab)
         self.assertIn("legacy_multiple_testing", v3_lab)
         self.assertIn("legacySnapshotReady", v3_lab)
-        self.assertIn("family 3 đang chờ publisher", v3_lab)
+        self.assertIn("nhóm BH gồm 3 giả thuyết đang chờ publisher cập nhật", v3_lab)
         self.assertIn("labV3LegacyEvaluation", v3_lab)
         self.assertIn("legacy-method--cage", v3_lab)
         self.assertIn("legacy-method--hard", v3_lab)
