@@ -56,6 +56,31 @@
         '. Đây là thống kê mô tả, không phải tín hiệu dự báo.</p>'
     ].join("");
   }
+  function renderPrediction(payload, game) {
+    const data = payload?.games?.[game];
+    if (!data) return '<p class="hint">Chưa có preview v3 cho game ' + esc(game) + '.</p>';
+    const draw = (value) => {
+      const match = String(value || "").match(/^(\\d{4})-(\\d{2})-(\\d{2})(?:T(\\d{2}))?$/);
+      return match ? match[3] + "/" + match[2] + "/" + match[1] +
+        (match[4] ? " · " + match[4] + "h" : "") : esc(value || "—");
+    };
+    const tickets = (data.tickets || []).map((ticket, index) => {
+      const balls = (ticket.numbers || []).map(number =>
+        '<span class="ball sm">' + esc(number) + '</span>'
+      ).join(" ");
+      const bonus = ticket.bonus == null ? "" :
+        ' <b>+</b> <span class="ball sm gold">' + esc(ticket.bonus) + '</span>';
+      return '<div class="ticket"><div class="tl"><b>Bộ ' + (index + 1) +
+        ' · ' + esc(ticket.label) + '</b><span class="badge">' +
+        esc(ticket.strategy) + '</span></div><div class="balls">' + balls +
+        bonus + '</div></div>';
+    }).join("");
+    return '<p class="hint">Kỳ mục tiêu: <b>' + draw(data.target_draw) +
+      '</b> · dữ liệu nguồn đến: ' + draw(data.source_latest_draw) +
+      ' · pool ' + esc(data.parameters?.candidate_pool_per_strategy ?? "—") +
+      ' ứng viên/chiến lược.</p>' + tickets +
+      '<p class="hint">' + esc(data.disclaimer || "Preview nghiên cứu; không phải vé đã khóa.") + '</p>';
+  }
   function renderEvaluation(payload, game) {
     const data = payload?.games?.[game];
     if (!data) return '<p class="hint">Chưa có kiểm định v3 cho game ' + esc(game) + '.</p>';
@@ -89,18 +114,26 @@
     if (!panel || !status || !analyticsNode || !evaluationNode || !panel.open) return;
     const game = gameNow();
     status.textContent = "Đang tải dữ liệu Vietlott2 3.0…";
+    const predictionNode = $("#labV3Prediction");
     const results = await Promise.allSettled([
-      readJson("analytics_v3.json"), readJson("evaluation_v3.json")
+      readJson("analytics_v3.json"),
+      readJson("evaluation_v3.json"),
+      readJson("predictions_v3_preview.json")
     ]);
     if (results[0].status === "fulfilled") {
       analyticsNode.innerHTML = renderAnalytics(results[0].value, game);
     } else {
-      analyticsNode.textContent = "Chưa có analytics_v3.json. Cần chạy workflow v3 để tạo snapshot.";
+      analyticsNode.textContent = "Chưa có analytics_v3.json. Cần chạy workflow snapshot v3.";
     }
     if (results[1].status === "fulfilled") {
       evaluationNode.innerHTML = renderEvaluation(results[1].value, game);
     } else {
-      evaluationNode.textContent = "Chưa có evaluation_v3.json. Cần chạy backtest v3 để tạo snapshot.";
+      evaluationNode.textContent = "Chưa có evaluation_v3.json. Cần chạy workflow snapshot v3.";
+    }
+    if (predictionNode) {
+      predictionNode.innerHTML = results[2].status === "fulfilled"
+        ? renderPrediction(results[2].value, game)
+        : "Chưa có predictions_v3_preview.json. Đây chỉ là bản xem trước, không phải vé đã khóa.";
     }
     status.textContent = "Game " + game + " · " + new Date().toLocaleString("vi-VN");
   }
