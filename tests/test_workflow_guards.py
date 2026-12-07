@@ -1,10 +1,8 @@
-"""Regression tests for workflow data-integrity gating.
+"""Regression tests for fail-closed production workflow and safe persistence.
 
-These assertions intentionally match the current update.yml contract:
-- post-sync validator step id: validate_data
-- the five pre-existing continue-on-error directives remain unchanged
-- failed validation prevents downstream engines (when sync succeeded),
-  prediction, and the save step through GitHub Actions' default success() gate.
+The updater must run only on main, gate each engine on the successful outcomes
+of its prerequisites, and stage only an explicit allowlist after every
+critical step has succeeded.
 """
 from pathlib import Path
 import unittest
