@@ -50,3 +50,27 @@ This is a deterministic test of the workflow's declared gate expressions; it doe
 ## Safety statement
 
 All Phase 7 changes are confined to `bigupdate-3.0`. Legacy production data files, locked prediction history, and `main` were not intentionally modified by this phase.
+
+
+## Final post-fix results (2026-12-07)
+
+- V3 validation #35: **success, 56 tests passed**, plus JS syntax, Analytics output, prediction preview, and bounded Evaluation smoke validation.  
+  https://github.com/byetvn-ui/Vietlott2/actions/runs/47822973615
+- Snapshot publisher #15: **success**. Its first push was rejected as non-fast-forward; the workflow fetched the remote feature branch, rebased successfully, and the second push updated the branch. No force-push was used.  
+  https://github.com/byetvn-ui/Vietlott2/actions/runs/47821909899
+- Snapshot publisher #16: **success, no snapshot changes**. This confirms a clean repeat run is idempotent for the current source state.  
+  https://github.com/byetvn-ui/Vietlott2/actions/runs/47821919102
+- Validation #34 had one test-only failure because the new trigger-filter assertion initially searched for escaped newline text instead of actual line boundaries. The assertion was corrected; #35 passed.  
+  https://github.com/byetvn-ui/Vietlott2/actions/runs/47822922024
+
+The publisher trigger has now been narrowed to actual v3 engines, the read-only history audit script, the three ODS files, and `data.js`. Changes to UI, tests, or workflow presentation no longer cause a full-history snapshot rebuild. Validation remains responsible for test/UI/workflow changes.
+
+## Repository isolation check
+
+At final verification:
+- `main` remained at baseline commit `5b621610ca42776659262a943885486246bf9cfd`.
+- `bigupdate-3.0` was 77 commits ahead, 0 behind.
+- Compare reported 24 changed paths and 0 removed paths.
+- No merge or deployment was performed.
+
+Browser end-to-end verification remains outstanding; the current green CI evidence is static/UI-structure plus JS syntax and engine smoke tests, not a real browser session.
