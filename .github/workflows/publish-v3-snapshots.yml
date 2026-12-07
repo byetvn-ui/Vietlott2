@@ -22,7 +22,7 @@ permissions:
 
 concurrency:
   group: bigupdate-v3-snapshot-publish
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   publish-v3-snapshots:
