@@ -34,7 +34,7 @@ The co-occurrence tail probabilities are approximations, not exact randomization
 
 - Strict walk-forward: target at index t sees only rows[t+1:].
 - Uses five-ticket v3 production portfolios and uniform random portfolios with the same ticket count and pairwise overlap cap.
-- Adds a coverage-matched random comparison: random portfolios are sampled under the same overlap cap and the closest unique-number coverage to the v3 portfolio is selected within a stated tolerance. If the sample budget cannot supply enough portfolios inside tolerance, the closest available portfolios are used; match rate and mean coverage distance are reported.
+- Adds an exact-coverage-conditioned random comparison: randomized portfolios use the same overlap cap and exactly the same unique-main-number coverage as the v3 portfolio for every target draw. The construction is randomized under explicit constraints; it is not described as uniform over all feasible portfolio arrangements.
 - Reports paired per-target differences, normal-approximation confidence intervals/p-values and 100-draw stability segments.
 - These are exploratory historical diagnostics, not proof of predictive advantage.
 
