@@ -130,3 +130,12 @@ At this checkpoint:
 The current committed `evaluation_v3.json` is still the earlier family-size-9 snapshot. The code/UI now expect family size 3 and two-sided p-values. Do not close the release gate until publisher #28 (or #27 after queue release) publishes the corrected snapshot and a follow-up Chromium/WebKit E2E run verifies the family-size-3/two-sided-p/q schema.
 
 **Disposition remains HOLD.** No merge, rebase onto main, production updater execution or intentional Pages deployment was performed.
+## 9. Last defensive UI guard and exact current state
+
+- V3 Lab now checks `legacy_multiple_testing.family_size === 3` and requires a two-sided p plus BH q for all three games before rendering the legacy inferential panel. Until the corrected snapshot exists, it explicitly states that the old q-values are hidden; legacy number previews remain visible.
+- The same contract is required by the Playwright E2E legacy snapshot readiness guard. It will only execute the comparison assertions when the publisher has emitted the correct family-size-3 schema.
+- Current feature head: `f4d582b861cacfa4621ad435899316cf444ec712`.
+- Current compare to main: 131 ahead / 7 behind; 41 changed paths; 0 deleted paths.
+- Main head after restoration: `f11e1997680fa628ab3e55ce263d53eace2bee86`. Its tree has 0 changed paths versus the pre-incident parent `18e660dcfd09b66f5fa77d36d0a5eda7f465cc19`.
+- Pages run for the temporary add commit `47900244064` remains queued; Pages run for the revert commit `47900414190` ended with `startup_failure` before building. The current main tree is restored; no successful Pages deployment for the temporary file is recorded.
+- Publisher #18 remains in progress without log progress; Publisher #27 pending and #28 queued. The corrected family-size-3 snapshot has not yet been published. Final release remains HOLD.
