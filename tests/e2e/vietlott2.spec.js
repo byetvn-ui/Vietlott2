@@ -50,7 +50,7 @@ test("v3 Lab loads analytics, evaluation and five previews for every game", asyn
 
   for (const game of ["655", "645", "535"]) {
     if (game !== "655") await page.locator(`#gp button[data-g="${game}"]`).click();
-    await expect(page.locator("#labV3Status")).toContainText(`Game ${game}`);
+    await expect(page.locator("#labV3Status")).toContainText(`Trò chơi ${game}`);
     await expect(page.locator("#labV3Analytics")).toContainText("Nguồn:");
     await expect(page.locator("#labV3Evaluation")).toContainText("Kiểm định cuốn chiếu");
     await expect(page.locator("#labV3Prediction .v3-ticket")).toHaveCount(5);
