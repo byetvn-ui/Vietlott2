@@ -2345,6 +2345,7 @@ function setTab(t) {
   for (const k of ["check", "stats", "pred", "hist", "lab", "tools"]) $("#t-" + k).hidden = k !== t;
   if (t === "check") renderPick(); if (t === "stats") renderStats(); if (t === "pred") renderPred(); if (t === "hist") renderHist(); if (t === "tools") setTool(S.tool || "cage");
   if (t === "lab" && window.VietlottLab) window.VietlottLab.refresh();
+  if (t === "lab" && window.VietlottV3Lab) window.VietlottV3Lab.refresh();
 }
 function setGame(g) {
   lcStop(); L.sets = null; L.shown = 0; lhStop(); LH.sets = null; LH.shown = 0; S.game = g; S.mode = "main"; S.pick = []; S.pickB = null; S.tickets = store("tk" + g) || []; $("#checkRes").innerHTML = "";
@@ -2536,6 +2537,7 @@ async function pullStatic() {
     if (!r.ok) return;
     const txt = (await r.text()).trim().replace(/^window\.LOTTO_DATA=/, "").replace(/;$/, "");
     const j = JSON.parse(txt);
+    window.LOTTO_DATA = j;
     const before = GS.map(g => rowsOf(g).length), after = GS.map(g => j.games[g] ? j.games[g].rows.length : 0), gs = GS.filter((g, i) => after[i] !== before[i]);
     if (gs.length) {
       DATA = j; renderTop(); setTab(S.tab); notifyTickets(gs);
