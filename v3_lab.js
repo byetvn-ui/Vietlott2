@@ -119,9 +119,11 @@
         '<span class="ball sm">' + esc(number) + '</span>'
       ).join(" ");
       const heading = "Bộ " + (index + 1) + " · " + esc(ticket.label || "Chiến lược");
+      const special = game === "535" && ticket.bonus != null
+        ? ' <b>+</b> <span class="ball sm gold">' + esc(ticket.bonus) + '</span>' : "";
       return '<div class="ticket v3-ticket"><div class="tl"><b>' + heading +
         '</b><span class="badge">' + esc(ticket.strategy || "") + '</span></div><div class="balls">' +
-        balls + '</div></div>';
+        balls + special + '</div></div>';
     }).join("");
     return '<p class="hint">Kỳ mục tiêu: <b>' + drawLabel(data.target_draw) +
       '</b> · dữ liệu nguồn đến: ' + drawLabel(data.source_latest_draw) +
