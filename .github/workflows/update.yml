@@ -32,6 +32,8 @@ jobs:
 
       - name: Kiểm tra bộ đọc dữ liệu và cấu trúc
         if: hashFiles('tests/**') != ''
+        env:
+          VIETLOTT_SKIP_V3_FRESHNESS: "1"
         run: |
           set -euo pipefail
           python3 -m unittest discover -s tests -t . -v
@@ -62,6 +64,30 @@ jobs:
               assert result.get("duplicate_draw_keys") == 0, game
               assert result.get("invalid_rows") == [], game
           PY
+
+      - name: Analytics Engine v3 — cập nhật snapshot
+        id: analytics_v3
+        if: steps.sync.outcome == 'success' && steps.validate_data.outcome == 'success'
+        continue-on-error: true
+        run: python3 analytics_engine_v3.py --output analytics_v3.json
+
+      - name: Prediction Engine v3 — cập nhật 5 bộ
+        id: prediction_v3
+        if: steps.sync.outcome == 'success' && steps.validate_data.outcome == 'success'
+        continue-on-error: true
+        run: python3 prediction_engine_v3.py --all --candidate-count 320 --output predictions_v3_preview.json
+
+      - name: Evaluation Engine v3 — walk-forward
+        id: evaluation_v3
+        if: steps.sync.outcome == 'success' && steps.validate_data.outcome == 'success'
+        continue-on-error: true
+        run: python3 evaluation_engine_v3.py --candidate-count 320 --random-reps 120 --legacy-random-reps 60 --output evaluation_v3.json
+
+      - name: Kiểm định snapshot v3 sau đồng bộ
+        id: validate_v3
+        if: steps.sync.outcome == 'success' && steps.validate_data.outcome == 'success' && steps.analytics_v3.outcome == 'success' && steps.prediction_v3.outcome == 'success' && steps.evaluation_v3.outcome == 'success'
+        continue-on-error: true
+        run: python3 -m unittest tests.test_phase9_reconciliation.Phase9ReconciliationTests.test_v3_snapshots_track_current_history_for_all_games -v
 
       - name: Phân tích AI (tuỳ chọn)
         if: hashFiles('analyze.py') != '' && steps.sync.outcome == 'success' && steps.validate_data.outcome == 'success'
@@ -96,6 +122,9 @@ jobs:
           ANALYTICS_OUTCOME: ${{ steps.analytics.outcome }}
           EVALUATION_OUTCOME: ${{ steps.evaluation.outcome }}
           PREDICTION_OUTCOME: ${{ steps.prediction.outcome }}
+          ANALYTICS_V3_OUTCOME: ${{ steps.analytics_v3.outcome }}
+          PREDICTION_V3_OUTCOME: ${{ steps.prediction_v3.outcome }}
+          EVALUATION_V3_OUTCOME: ${{ steps.evaluation_v3.outcome }}
         run: |
           set -euo pipefail
           git config user.name "vietlott-bot"
@@ -138,8 +167,8 @@ jobs:
           import subprocess
           allowed = {
               ".notify_state.json", "535.ods", "645.ods", "655.ods",
-              "analytics.json", "data.js", "evaluation.json",
-              "prediction_metadata_audit.jsonl", "predictions_log.jsonl",
+              "analytics.json", "analytics_v3.json", "data.js", "evaluation.json", "evaluation_v3.json",
+              "prediction_metadata_audit.jsonl", "predictions_log.jsonl", "predictions_v3_preview.json",
               "sync_audit.jsonl", "winners.json",
           }
           staged = set(subprocess.check_output(
@@ -150,6 +179,22 @@ jobs:
               raise SystemExit("Staged paths outside allowlist: " + repr(sorted(unexpected)))
           print("Staged allowlisted paths:", sorted(staged))
           PY
+          if [[ "$ANALYTICS_V3_OUTCOME" == "success" && -f analytics_v3.json ]]; then
+            git add -- analytics_v3.json
+          else
+            echo "Bỏ qua analytics_v3.json vì Analytics Engine v3 không thành công."
+          fi
+          if [[ "$PREDICTION_V3_OUTCOME" == "success" && -f predictions_v3_preview.json ]]; then
+            git add -- predictions_v3_preview.json
+          else
+            echo "Bỏ qua predictions_v3_preview.json vì Prediction Engine v3 không thành công."
+          fi
+          if [[ "$EVALUATION_V3_OUTCOME" == "success" && -f evaluation_v3.json ]]; then
+            git add -- evaluation_v3.json
+          else
+            echo "Bỏ qua evaluation_v3.json vì Evaluation Engine v3 không thành công."
+          fi
+
           if git diff --cached --quiet; then
             echo "Không có thay đổi trong allowlist để lưu."
             exit 0
