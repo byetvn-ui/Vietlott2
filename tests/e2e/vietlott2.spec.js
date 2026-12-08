@@ -103,6 +103,34 @@ test("v3 tracker locks immutable predictions and reconciles the actual draw", as
   await expect(page.locator("#labV3Prediction")).not.toContainText("Lồng cầu");
 });
 
+test("v3 tracker applies the Lotto 5/35 special-number prize rules", async ({ app }) => {
+  const { page } = app;
+  await page.route("**/predictions_v3_preview.json*", async route => {
+    const response = await route.fetch();
+    const payload = await response.json();
+    payload.games["535"].target_draw = "2099-01-01T13";
+    payload.games["535"].target_time = "2099-01-01T13:00+07:00";
+    await route.fulfill({ response, json: payload });
+  });
+  await page.evaluate(() => localStorage.removeItem("vietlott2_v3_locked_predictions_v1"));
+  await page.locator('.tab[data-t="lab"]').click();
+  await page.locator("#labV3 > summary").click();
+  await page.locator("#gp button[data-g='535']").click();
+  await expect(page.locator("#labV3Lock")).toBeVisible();
+  await page.locator("#labV3Lock").click();
+
+  await page.evaluate(() => {
+    const item = JSON.parse(localStorage.getItem("vietlott2_v3_locked_predictions_v1"))[0];
+    const ticket = item.tickets[0];
+    window.LOTTO_DATA.games["535"].rows.unshift({
+      d: "2099-01-01", h: 13, n: ticket.numbers.slice(), b: ticket.bonus
+    });
+    window.VietlottV3Lab.refresh();
+  });
+  await expect(page.locator("#labV3Tracker")).toContainText("5/5");
+  await expect(page.locator("#labV3Tracker")).toContainText("Độc đắc (5 số + ĐB)");
+});
+
 test("v3 snapshot files are reachable and schema-consistent", async ({ app }) => {
   const { page } = app;
   const result = await page.evaluate(async () => {
