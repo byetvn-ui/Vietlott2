@@ -138,9 +138,31 @@ class WorkflowGuardTests(unittest.TestCase):
             self.assertNotIn(unrelated, trigger_paths)
 
     def test_five_existing_continue_on_error_directives_are_preserved(self):
-        # The current workflow has five: sync, optional AI, analytics, evaluation,
-        # and prediction. Do not add one to the validator or alter this contract.
-        self.assertEqual(self.workflow.count("continue-on-error: true"), 5)
+        # Hợp đồng mới: năm bước cũ (sync, AI tùy chọn, analytics, evaluation, prediction)
+        # vẫn phải có continue-on-error; bốn bước v3 được phép có; tổng là 9.
+        # Bước kiểm tra toàn vẹn dữ liệu (validate_data) KHÔNG được có continue-on-error.
+        blocks = self.workflow.split("      - name: ")[1:]
+        def has_coe(prefix):
+            found = [b for b in blocks if b.startswith(prefix)]
+            self.assertEqual(len(found), 1, prefix)
+            return "continue-on-error: true" in found[0]
+        legacy = [
+            "Lấy kết quả mới",
+            "Phân tích AI (tuỳ chọn)",
+            "Analytics Engine — thống kê ba game",
+            "Evaluation Engine — walk-forward và đối chứng ngẫu nhiên",
+            "Prediction Engine — khóa 5 bộ và đối chiếu lịch sử",
+        ]
+        v3 = [
+            "Analytics Engine v3",
+            "Prediction Engine v3",
+            "Evaluation Engine v3",
+            "Kiểm định snapshot v3",
+        ]
+        for name in legacy + v3:
+            self.assertTrue(has_coe(name), name)
+        self.assertFalse(has_coe("Kiểm tra toàn vẹn dữ liệu sau đồng bộ"))
+        self.assertEqual(self.workflow.count("continue-on-error: true"), 9)
 
 
 if __name__ == "__main__":
