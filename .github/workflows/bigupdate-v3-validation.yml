@@ -2,7 +2,7 @@ name: Big Update 3.0 — v3 engine validation
 
 on:
   push:
-    branches: [bigupdate-3.0]
+    branches: [bigupdate-3.0, phase11-v3-result-tracker]
     paths:
       - "analytics_engine_v3.py"
       - "prediction_engine_v3.py"
@@ -10,6 +10,7 @@ on:
       - "legacy_random_methods.py"
       - "tests/test_engines_v3.py"
       - "tests/test_ui_structure.py"
+      - "tests/e2e/**"
       - "tests/test_workflow_guards.py"
       - "tests/test_workflow_failure_injection.py"
       - "tests/test_phase9_reconciliation.py"
@@ -36,7 +37,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: bigupdate-3.0
+          ref: ${{ github.ref }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"

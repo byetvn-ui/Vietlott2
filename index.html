@@ -1477,7 +1477,7 @@ html:not([data-season="tet"]) th{font-weight:800;letter-spacing:.03em}
     <details class="fold secondary-detail"><summary>🧮 Bộ máy kiểm định · Đánh giá hiệu quả</summary><div id="labEvaluation" class="hint">Chưa có evaluation.json.</div></details>
     <details class="fold secondary-detail" id="labV3">
       <summary>🧪 Vietlott2 3.0 · Phân tích và kiểm định song song</summary>
-      <p class="hint">Bản v3 chỉ đọc bản chụp dữ liệu riêng, không thay thế dữ liệu v2 và không tự khóa dự đoán. Kết quả kiểm định là mô tả lịch sử, không phải cam kết xác suất.</p>
+      <p class="hint">Bản v3 chỉ đọc bản chụp dữ liệu riêng, không thay thế dữ liệu v2. Dự đoán chỉ được lưu khi bấm khóa trước giờ quay; bản khóa nằm trên trình duyệt hiện tại. Kết quả kiểm định là mô tả lịch sử, không phải cam kết xác suất.</p>
       <div id="labV3Status" class="hint" role="status">Mở mục này để tải dữ liệu v3.</div>
       <section aria-labelledby="labV3AnalyticsTitle">
         <h3 id="labV3AnalyticsTitle">📊 Bộ máy phân tích v3</h3>
@@ -1490,6 +1490,10 @@ html:not([data-season="tet"]) th{font-weight:800;letter-spacing:.03em}
       <section aria-labelledby="labV3PredictionTitle">
         <h3 id="labV3PredictionTitle">🎟️ Bộ máy dự đoán v3 · Xem trước 5 bộ</h3>
         <div id="labV3Prediction" class="hint">Chưa tải predictions_v3_preview.json.</div>
+      </section>
+      <section aria-labelledby="labV3TrackerTitle" id="labV3TrackerSection">
+        <h3 id="labV3TrackerTitle">🎯 Đối chiếu kết quả 5 bộ v3</h3>
+        <div id="labV3Tracker" class="hint">Chưa tải bộ theo dõi kết quả.</div>
       </section>
       <p class="hint">Các kỳ quay độc lập. Không chọn tập ứng viên hay chiến lược chỉ vì một đoạn kiểm định hồi cứu thuận lợi; cần kiểm định ngoài mẫu và hiệu chỉnh đa kiểm định.</p>
     </details>
@@ -2341,6 +2345,7 @@ function setTab(t) {
   for (const k of ["check", "stats", "pred", "hist", "lab", "tools"]) $("#t-" + k).hidden = k !== t;
   if (t === "check") renderPick(); if (t === "stats") renderStats(); if (t === "pred") renderPred(); if (t === "hist") renderHist(); if (t === "tools") setTool(S.tool || "cage");
   if (t === "lab" && window.VietlottLab) window.VietlottLab.refresh();
+  if (t === "lab" && window.VietlottV3Lab) window.VietlottV3Lab.refresh();
 }
 function setGame(g) {
   lcStop(); L.sets = null; L.shown = 0; lhStop(); LH.sets = null; LH.shown = 0; S.game = g; S.mode = "main"; S.pick = []; S.pickB = null; S.tickets = store("tk" + g) || []; $("#checkRes").innerHTML = "";
@@ -2532,6 +2537,7 @@ async function pullStatic() {
     if (!r.ok) return;
     const txt = (await r.text()).trim().replace(/^window\.LOTTO_DATA=/, "").replace(/;$/, "");
     const j = JSON.parse(txt);
+    window.LOTTO_DATA = j;
     const before = GS.map(g => rowsOf(g).length), after = GS.map(g => j.games[g] ? j.games[g].rows.length : 0), gs = GS.filter((g, i) => after[i] !== before[i]);
     if (gs.length) {
       DATA = j; renderTop(); setTab(S.tab); notifyTickets(gs);

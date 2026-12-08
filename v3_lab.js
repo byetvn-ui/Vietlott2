@@ -1,4 +1,4 @@
-/* Vietlott2 3.0 Lab: side-by-side, read-only display of versioned v3 outputs. */
+/* Vietlott2 3.0 Lab: versioned v3 outputs and local prediction result tracking. */
 (() => {
   "use strict";
   const $ = (selector) => document.querySelector(selector);
@@ -56,62 +56,81 @@
         '. Đây là thống kê mô tả, không phải tín hiệu dự báo.</p>'
     ].join("");
   }
+  const LOCKED_KEY = "vietlott2_v3_locked_predictions_v1";
+  const TIER_LABELS = {
+    "655": {j1:"Jackpot 1 (6 số)",j2:"Jackpot 2 (5 số + số phụ)",m5:"Giải nhất (5 số)",m4:"Giải nhì (4 số)",m3:"Giải ba (3 số)"},
+    "645": {j1:"Jackpot (6 số)",m5:"Giải nhất (5 số)",m4:"Giải nhì (4 số)",m3:"Giải ba (3 số)"},
+    "535": {j1:"Độc đắc (5 số + ĐB)",g1:"Giải nhất (5 số)",g2:"Giải nhì (4 số + ĐB)",g3:"Giải ba (4 số)",g4:"Giải tư (3 số + ĐB)",g5:"Giải năm (3 số)",kk:"Khuyến khích (≤2 số + ĐB)"}
+  };
+  function readLocked() {
+    try {
+      const value = JSON.parse(localStorage.getItem(LOCKED_KEY) || "[]");
+      return Array.isArray(value) ? value : [];
+    } catch (_) { return []; }
+  }
+  function writeLocked(items) {
+    try { localStorage.setItem(LOCKED_KEY, JSON.stringify(items)); return true; }
+    catch (_) { return false; }
+  }
+  function targetKey(game, target) { return game + "|" + target; }
+  function targetTime(data) {
+    if (data.target_time) return Date.parse(data.target_time);
+    const match = String(data.target_draw || "").match(/^(\d{4}-\d{2}-\d{2})(?:T(\d{2}))?$/);
+    return match ? Date.parse(match[1] + "T" + (match[2] || "18") + ":00:00+07:00") : NaN;
+  }
+  function drawLabel(value) {
+    const match = String(value || "").match(/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}))?$/);
+    return match ? match[3] + "/" + match[2] + "/" + match[1] +
+      (match[4] ? " · " + match[4] + "h" : "") : esc(value || "—");
+  }
+  function findDraw(game, target) {
+    const rows = window.LOTTO_DATA?.games?.[game]?.rows || [];
+    return rows.find(row => {
+      const key = game === "535" ? row.d + "T" + String(row.h).padStart(2, "0") : row.d;
+      return key === target;
+    }) || null;
+  }
+  function evaluateTicket(game, ticket, draw) {
+    const main = Array.isArray(ticket.numbers) ? ticket.numbers : [];
+    const hits = draw.n.filter(number => main.includes(number));
+    const specialHit = game === "535"
+      ? ticket.bonus != null && ticket.bonus === draw.b
+      : game === "655" && draw.b != null && main.includes(draw.b);
+    let tier = null;
+    if (game === "535") {
+      tier = hits.length === 5 ? (specialHit ? "j1" : "g1")
+        : hits.length === 4 ? (specialHit ? "g2" : "g3")
+        : hits.length === 3 ? (specialHit ? "g4" : "g5")
+        : specialHit ? "kk" : null;
+    } else if (game === "655") {
+      tier = hits.length === 6 ? "j1"
+        : hits.length === 5 && specialHit ? "j2"
+        : hits.length >= 3 ? "m" + hits.length : null;
+    } else {
+      tier = hits.length === 6 ? "j1" : hits.length >= 3 ? "m" + hits.length : null;
+    }
+    return {hits, specialHit, tier, label: tier ? TIER_LABELS[game][tier] : "Không trúng giải"};
+  }
   function renderPrediction(payload, game) {
     const data = payload?.games?.[game];
     if (!data) return '<p class="hint">Chưa có bản xem trước v3 cho game ' + esc(game) + '.</p>';
-    const draw = (value) => {
-      const match = String(value || "").match(/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}))?$/);
-      return match ? match[3] + "/" + match[2] + "/" + match[1] +
-        (match[4] ? " · " + match[4] + "h" : "") : esc(value || "—");
-    };
-    const renderTicket = (ticket, index, kind) => {
+    const tickets = (data.tickets || []).map((ticket, index) => {
       const balls = (ticket.numbers || []).map(number =>
         '<span class="ball sm">' + esc(number) + '</span>'
       ).join(" ");
-      const bonus = ticket.bonus == null ? "" :
-        ' <b>+</b> <span class="ball sm gold">' + esc(ticket.bonus) + '</span>';
-      const strategy = ticket.strategy
-        ? '<span class="badge">' + esc(ticket.strategy) + '</span>' : "";
-      const klass = kind === "v3" ? "ticket v3-ticket" : "ticket legacy-ticket";
-      const heading = kind === "v3"
-        ? "Bộ " + (index + 1) + " · " + esc(ticket.label || "Chiến lược")
-        : esc(ticket.label || ("Dãy " + (index + 1)));
-      return '<div class="' + klass + '"><div class="tl"><b>' + heading +
-        '</b>' + strategy + '</div><div class="balls">' + balls + bonus + '</div></div>';
-    };
-    const tickets = (data.tickets || []).map((ticket, index) =>
-      renderTicket(ticket, index, "v3")
-    ).join("");
-    const legacy = data.legacy_methods || {};
-    const renderLegacyGroup = (key, title, className, subtitle) => {
-      const group = legacy[key];
-      if (!group || !Array.isArray(group.tickets)) {
-        return '<p class="hint">Chưa có bản xem trước ' + esc(title) + '.</p>';
-      }
-      const items = group.tickets.map((ticket, index) =>
-        renderTicket(ticket, index, "legacy")
-      ).join("");
-      const detail = key === "lottery_cage_hard"
-        ? "Cửa sổ Hard: " + esc(group.window ?? 20) + " kỳ gần nhất."
-        : "Bốc đều, không ép các dãy khác nhau.";
-      return '<div class="legacy-method ' + className + '"><div class="tl"><b>' +
-        esc(title) + '</b><span class="badge">' + esc(subtitle) +
-        '</span></div><p class="hint">' + detail +
-        ' Mặc định không bắt buộc các dãy khác nhau.</p>' + items + '</div>';
-    };
-    const legacyHtml = legacy.lottery_cage && legacy.lottery_cage_hard
-      ? '<section id="labV3LegacyPreview" class="xt"><b>Hai phương pháp Lồng cầu cũ</b>' +
-        '<p class="hint">Tái lập quy tắc sinh số trong index.html. Đây là bản xem trước phục vụ nghiên cứu, không ghi vào lịch sử vé đã khóa.</p>' +
-        renderLegacyGroup("lottery_cage", "Lồng cầu", "legacy-method--cage", "Ngẫu nhiên đều") +
-        renderLegacyGroup("lottery_cage_hard", "Lồng cầu Hard", "legacy-method--hard", "5 bộ trọng số") +
-        '</section>'
-      : '<p class="hint">Bản chụp dữ liệu chưa có bản xem trước Lồng cầu cũ; cần chạy lại bộ xuất bản bản chụp dữ liệu.</p>';
-    return '<p class="hint">Kỳ mục tiêu: <b>' + draw(data.target_draw) +
-      '</b> · dữ liệu nguồn đến: ' + draw(data.source_latest_draw) +
+      const heading = "Bộ " + (index + 1) + " · " + esc(ticket.label || "Chiến lược");
+      const special = game === "535" && ticket.bonus != null
+        ? ' <b>+</b> <span class="ball sm gold">' + esc(ticket.bonus) + '</span>' : "";
+      return '<div class="ticket v3-ticket"><div class="tl"><b>' + heading +
+        '</b><span class="badge">' + esc(ticket.strategy || "") + '</span></div><div class="balls">' +
+        balls + special + '</div></div>';
+    }).join("");
+    return '<p class="hint">Kỳ mục tiêu: <b>' + drawLabel(data.target_draw) +
+      '</b> · dữ liệu nguồn đến: ' + drawLabel(data.source_latest_draw) +
       ' · tập ứng viên ' + esc(data.parameters?.candidate_pool_per_strategy ?? "—") +
       ' ứng viên/chiến lược.</p>' +
       '<section id="labV3CurrentPreview"><b>Bộ máy dự đoán v3 — 5 dãy</b>' +
-      tickets + '</section>' + legacyHtml +
+      tickets + '</section>' +
       '<p class="hint">' + esc(data.disclaimer || "Bản xem trước phục vụ nghiên cứu; không phải vé đã khóa.") + '</p>';
   }
   function renderEvaluation(payload, game) {
@@ -122,48 +141,6 @@
     const paired = data.paired_comparison || {};
     const bonus = data.bonus_evaluation;
     const mainQ = paired.any_ticket_ge2_bh_q_value;
-    const legacy = data.legacy_method_comparison;
-    const legacySnapshotReady = payload.legacy_multiple_testing?.family_size === 3 &&
-      ["655", "645", "535"].every(code => {
-        const metric = payload.games?.[code]?.legacy_method_comparison
-          ?.paired_comparisons?.hard_minus_cage?.any_ticket_ge2;
-        return metric?.two_sided_p_approx != null && metric?.bh_q_value != null;
-      });
-    const methodSummary = (name, method) => {
-      if (!method) return "";
-      const meanHits = method.mean_hits_per_ticket == null
-        ? "—" : Number(method.mean_hits_per_ticket).toFixed(3);
-      return '<div class="nrow"><b>' + esc(name) + '</b><p class="hint">' +
-        'Có vé trúng ≥2 số chính: <b>' + pct(method.any_ticket_ge2_rate) + '</b>' +
-        ' · Có ít nhất một vé trúng giải: <b>' + pct(method.any_ticket_prize_rate) + '</b><br>' +
-        'Giải nhất trở lên: ' + pct(method.first_prize_or_better_rate) +
-        ' · Jackpot/Độc đắc: ' + pct(method.top_prize_rate) +
-        ' · Bình quân số trúng/vé: ' + esc(meanHits) + '</p></div>';
-    };
-    const legacyComparison = legacySnapshotReady && legacy?.paired_comparisons ? (() => {
-      const comparisons = legacy.paired_comparisons;
-      // The Hard-versus-cage comparison displays the two-sided p-value produced by the walk-forward evaluation.
-      const line = (label, key) => {
-        const metric = comparisons[key]?.any_ticket_ge2;
-        if (!metric) return "";
-        return '<p class="hint"><b>' + esc(label) + ':</b> ' +
-          pp(metric.rate_diff) + ' · CI95 ' + range(metric.ci95_normal) +
-          ' · p hai phía=' + esc(metric.two_sided_p_approx ?? "—") +
-          ' · BH q=' + esc(metric.bh_q_value ?? "—") + '</p>';
-      };
-      return '<section id="labV3LegacyEvaluation" class="note"><b>Kiểm định hồi cứu Lồng cầu cũ — cùng 5 vé mỗi kỳ</b>' +
-        '<p class="hint">Kiểm định cuốn chiếu ' + esc(legacy.draws_evaluated) +
-        ' kỳ · ' + esc(legacy.protocol?.simulations_per_target) +
-        ' mô phỏng/ngày mục tiêu · Hard dùng cửa sổ ' +
-        esc(legacy.protocol?.legacy_hard_window ?? 20) + ' kỳ.</p>' +
-        methodSummary("Lồng cầu — ngẫu nhiên đều", legacy.lottery_cage) +
-        methodSummary("Lồng cầu Hard — ngẫu nhiên có trọng số", legacy.lottery_cage_hard) +
-        methodSummary("Bộ máy dự đoán v3", legacy.v3_current) +
-        '<b>So sánh khả năng có ít nhất một vé trúng từ 2 số chính</b>' +
-        line("Hard − Lồng cầu (p hai phía)", "hard_minus_cage") +
-        '<p class="hint">V3 có độ phủ số và giới hạn trùng khác hai phương pháp cũ, nên tỷ lệ V3 ở trên chỉ mang tính mô tả trong bảng này. V3 được kiểm định bằng đối chứng ngẫu nhiên ghép đúng độ phủ ở phần trên.</p>' +
-        '<p class="hint">Q-value đã hiệu chỉnh Benjamini–Hochberg trên 3 phép so sánh Hard-vs-Lồng-cầu (mỗi game một phép). Python dùng PRNG có seed để tái lập phân phối lấy mẫu, không tái tạo đúng chuỗi crypto ngẫu nhiên từng lần bấm trên trình duyệt.</p></section>';
-    })() : '<section id="labV3LegacyEvaluation" class="note"><b>Kiểm định hồi cứu Lồng cầu cũ</b><p class="hint">Bản chụp dữ liệu p hai phía / nhóm BH gồm 3 giả thuyết đang chờ bộ xuất bản cập nhật. Tạm ẩn q-value của bản chụp cũ để tránh diễn giải sai; các dãy bản xem trước vẫn hoạt động.</p></section>';
     return [
       '<p class="hint">Kiểm định cuốn chiếu ' + esc(data.draws_evaluated) +
         ' kỳ · tập ứng viên ' + esc(data.candidate_pool_per_strategy) + ' ứng viên/chiến lược.</p>',
@@ -179,10 +156,95 @@
         pp(bonus.any_ticket_bonus_hit_rate_diff) + ' · BH q=' +
         esc(bonus.any_ticket_bonus_hit_bh_q_value ?? "—") + '</div>' : "",
       '<p class="hint">Đối chứng ngẫu nhiên giữ 5 vé, giới hạn mức trùng lặp và số lượng số chính duy nhất được phủ giống hệt danh mục v3. Đối chứng được lấy mẫu dưới các ràng buộc này, không khẳng định phân phối đều trên mọi danh mục khả thi.</p>',
-      legacyComparison,
       '<p class="hint">Các p-value/khoảng tin cậy dùng xấp xỉ chuẩn; kết quả lịch sử không chứng minh lợi thế ở kỳ quay tương lai. ' +
         esc(payload.multiple_testing?.interpretation || "") + '</p>'
     ].join("");
+  }
+  function renderTracker(preview, game) {
+    const node = $("#labV3Tracker");
+    if (!node) return;
+    const data = preview?.games?.[game];
+    if (!data) { node.innerHTML = '<p class="hint">Chưa có bộ dự đoán để theo dõi.</p>'; return; }
+    const locked = readLocked();
+    const key = targetKey(game, data.target_draw);
+    const existing = locked.find(item => item.key === key);
+    const now = Date.now(), deadline = targetTime(data);
+    const canLock = !existing && Number.isFinite(deadline) && now < deadline && !findDraw(game, data.target_draw);
+    const lockButton = existing
+      ? '<span class="badge new">Đã khóa · không ghi đè</span>'
+      : '<button class="btn gold" id="labV3Lock" type="button" ' + (canLock ? "" : "disabled") +
+        '>🔒 Khóa 5 bộ cho kỳ này</button>';
+    const lockMessage = existing
+      ? 'Đã lưu trên thiết bị này lúc ' + esc(new Date(existing.locked_at).toLocaleString("vi-VN")) + '.'
+      : canLock ? 'Khóa trước giờ quay để giữ nguyên 5 bộ, kể cả khi bản xem trước được cập nhật.'
+      : 'Đã qua giờ mục tiêu hoặc kỳ đã có kết quả; không cho khóa muộn để tránh sai lệch hồi cứu.';
+    const records = locked.filter(item => item.game === game).sort((a,b) =>
+      String(b.target_draw).localeCompare(String(a.target_draw)));
+    const evaluated = records.map(item => {
+      const draw = findDraw(game, item.target_draw);
+      return draw ? {item, draw, tickets:item.tickets.map(ticket => evaluateTicket(game,ticket,draw))} : {item, draw:null};
+    });
+    const complete = evaluated.filter(item => item.draw);
+    const strategyStats = new Map();
+    for (const record of complete) record.item.tickets.forEach((ticket,index) => {
+      const result = evaluateTicket(game,ticket,record.draw);
+      const stat = strategyStats.get(ticket.strategy) || {label:ticket.label, draws:0, hits:0, prizes:0};
+      stat.draws += 1; stat.hits += result.hits.length; stat.prizes += result.tier ? 1 : 0;
+      strategyStats.set(ticket.strategy,stat);
+    });
+    const stats = strategyStats.size ? '<h4>Hiệu suất tích lũy theo chiến lược</h4><div class="table-scroll"><table><thead><tr><th>Chiến lược</th><th>Kỳ</th><th>TB số chính trúng/kỳ</th><th>Số vé có giải</th></tr></thead><tbody>' +
+      Array.from(strategyStats.values()).map(stat => '<tr><td>' + esc(stat.label) + '</td><td>' + stat.draws +
+        '</td><td>' + (stat.hits / stat.draws).toFixed(2) + '</td><td>' + stat.prizes +
+        '</td></tr>').join("") + '</tbody></table></div>' : '<p class="hint">Chưa có kỳ nào được đối chiếu. Kết quả sẽ xuất hiện khi dữ liệu quay thực tế có kỳ đã khóa.</p>';
+    const history = evaluated.length ? evaluated.map(record => {
+      const title = '<b>Kỳ ' + drawLabel(record.item.target_draw) + '</b>';
+      if (!record.draw) return '<div class="note">' + title + '<p class="hint">Đang chờ kết quả · 5 bộ đã khóa.</p></div>';
+      const resultLine = '<p class="hint">Kết quả: ' + record.draw.n.map(n => '<span class="ball sm">' + esc(n) + '</span>').join(" ") +
+        (record.draw.b != null ? ' <b>+ ' + esc(record.draw.b) + '</b>' : '') + '</p>';
+      const rows = record.item.tickets.map((ticket,index) => {
+        const outcome = record.tickets[index];
+        return '<tr><td>' + esc(ticket.label) + '</td><td>' + outcome.hits.length + '/' +
+          (game === "535" ? 5 : 6) + '</td><td>' + (outcome.specialHit ? "Có" : "Không") +
+          '</td><td>' + esc(outcome.label) + '</td></tr>';
+      }).join("");
+      return '<div class="note">' + title + resultLine +
+        '<div class="table-scroll"><table><thead><tr><th>Bộ v3</th><th>Số chính</th><th>ĐB / phụ</th><th>Phân loại</th></tr></thead><tbody>' +
+        rows + '</tbody></table></div></div>';
+    }).join("") : '<p class="hint">Chưa có dự đoán nào được khóa trên thiết bị này.</p>';
+    node.innerHTML = '<div class="note"><div class="tl"><b>Kỳ mục tiêu: ' + drawLabel(data.target_draw) +
+      '</b>' + lockButton + '</div><p class="hint">' + lockMessage +
+      '</p><p class="hint">Bản lưu khóa chỉ chứa đúng 5 bộ của Prediction Engine v3 cho game này.</p></div>' +
+      stats + '<h4>Lịch sử đối chiếu</h4>' + history +
+      '<p class="hint">Lưu trữ bằng bộ nhớ cục bộ của trình duyệt trên thiết bị này (localStorage), không tự đồng bộ sang thiết bị khác. Xóa dữ liệu trang hoặc đổi trình duyệt có thể làm mất bản khóa.</p>';
+  }
+  function lockCurrentPrediction() {
+    const status = $("#labV3Status");
+    const button = $("#labV3Lock");
+    if (!button || button.disabled) return;
+    const game = gameNow();
+    const preview = window.__vietlottV3Preview?.games?.[game];
+    if (!preview) { status.textContent = "Chưa có bộ dự đoán để khóa."; return; }
+    const key = targetKey(game, preview.target_draw);
+    const items = readLocked();
+    if (items.some(item => item.key === key)) { status.textContent = "Kỳ này đã được khóa trước đó; không ghi đè."; return; }
+    if (!Number.isFinite(targetTime(preview)) || Date.now() >= targetTime(preview) || findDraw(game,preview.target_draw)) {
+      status.textContent = "Không thể khóa sau giờ quay hoặc sau khi đã có kết quả.";
+      return;
+    }
+    const item = {
+      key, game, target_draw: preview.target_draw, target_time: preview.target_time,
+      prediction_id: preview.prediction_id, algorithm_version: preview.algorithm_version,
+      source_latest_draw: preview.source_latest_draw, locked_at: new Date().toISOString(),
+      tickets: (preview.tickets || []).map(ticket => ({
+        strategy: ticket.strategy, label: ticket.label,
+        numbers: ticket.numbers.slice(), bonus: ticket.bonus ?? null
+      }))
+    };
+    if (item.tickets.length !== 5 || !writeLocked(items.concat(item))) {
+      status.textContent = "Không lưu được bản khóa. Kiểm tra quyền lưu trữ của trình duyệt.";
+      return;
+    }
+    refresh();
   }
   async function refresh() {
     const panel = $("#labV3"), status = $("#labV3Status");
@@ -207,9 +269,14 @@
       evaluationNode.textContent = "Chưa có evaluation_v3.json. Cần chạy quy trình tạo bản chụp v3.";
     }
     if (predictionNode) {
-      predictionNode.innerHTML = results[2].status === "fulfilled"
-        ? renderPrediction(results[2].value, game)
-        : "Chưa có predictions_v3_preview.json. Đây chỉ là bản xem trước, không phải vé đã khóa.";
+      if (results[2].status === "fulfilled") {
+        window.__vietlottV3Preview = results[2].value;
+        predictionNode.innerHTML = renderPrediction(results[2].value, game);
+        renderTracker(results[2].value, game);
+      } else {
+        predictionNode.textContent = "Chưa có predictions_v3_preview.json. Đây chỉ là bản xem trước, không phải vé đã khóa.";
+        renderTracker(null, game);
+      }
     }
     status.textContent = "Trò chơi " + game + " · " + new Date().toLocaleString("vi-VN");
   }
@@ -217,6 +284,7 @@
     if (event.target?.id === "labV3" && event.target.open) refresh();
   }, true);
   document.addEventListener("click", event => {
+    if (event.target.closest("#labV3Lock")) lockCurrentPrediction();
     if (event.target.closest("#gp button") && $("#labV3")?.open) {
       setTimeout(refresh, 100);
     }
