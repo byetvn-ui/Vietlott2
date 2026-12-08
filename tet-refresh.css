@@ -1,0 +1,179 @@
+/* Vietlott2 · Tết refresh — presentation-only layer
+   Keeps game logic, datasets, predictions, storage and controls untouched. */
+
+/* Effects are atmospheric, never a foreground layer over controls or text. */
+#fx,
+#tetFxCanvas {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+}
+.app {
+  position: relative !important;
+  z-index: 2 !important;
+}
+#notif, .notif { z-index: 50 !important; }
+.toast { z-index: 1100 !important; }
+.tabs { z-index: 1000 !important; }
+.fab { z-index: 1002 !important; }
+
+/* Warm parchment, soft apricot glow and restrained festive texture. */
+html[data-season="tet"] body {
+  background-color: #f4e4cf !important;
+  background-image:
+    linear-gradient(180deg, rgba(255,247,229,.40), rgba(255,244,226,.18) 38%, rgba(248,229,204,.32)),
+    radial-gradient(ellipse at 8% 7%, rgba(183,24,34,.16), transparent 28%),
+    radial-gradient(ellipse at 94% 24%, rgba(218,164,65,.20), transparent 30%),
+    url("tet-light.webp") !important;
+  background-position: center top, left top, right top, center top !important;
+  background-size: cover, auto, auto, cover !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+
+/* Premium paper cards with a fine gold double frame. */
+html[data-season="tet"] .card {
+  position: relative !important;
+  overflow: hidden;
+  border: 1px solid rgba(190,143,57,.68) !important;
+  border-radius: 22px !important;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(213,166,77,.10) 0 1.5px, transparent 2px),
+    linear-gradient(145deg, rgba(255,253,246,.985), rgba(255,244,221,.975)) !important;
+  background-size: 24px 24px, auto !important;
+  box-shadow:
+    0 9px 24px rgba(106,49,25,.095),
+    inset 0 1px 0 rgba(255,255,255,.95) !important;
+}
+html[data-season="tet"] .card:not(.tet-results)::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  z-index: 0;
+  border: 1px solid rgba(198,157,83,.24);
+  border-radius: 16px;
+  pointer-events: none;
+}
+html[data-season="tet"] .card:not(.tet-results)::after {
+  content: "✿";
+  position: absolute;
+  top: 8px;
+  right: 13px;
+  color: rgba(187, forty,  forty, .10);
+  color: rgba(187,40,40,.10);
+  font-size: 25px;
+  line-height: 1;
+  pointer-events: none;
+}
+html[data-season="tet"] .card:not(.tet-results) > *,
+html[data-season="tet"] .tet-results > * {
+  position: relative;
+  z-index: 1;
+}
+html[data-season="tet"] .tet-results {
+  border: 1px solid #d5ad62 !important;
+  border-radius: 22px !important;
+  background: linear-gradient(145deg,#fff7e4 0%,#fffdf7 52%,#ffedca 100%) !important;
+  box-shadow: 0 12px 28px rgba(119,37,24,.13), inset 0 1px 0 #fff !important;
+}
+html[data-season="tet"] .tet-results::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5px;
+  background: linear-gradient(90deg,#861018,#d8a744,#fff0b8,#b71c24,#d8a744);
+  pointer-events: none;
+}
+
+/* Secondary panels use a quieter paper tone so the hierarchy stays clear. */
+html[data-season="tet"] .pickbox,
+html[data-season="tet"] .ticket,
+html[data-season="tet"] .xt,
+html[data-season="tet"] .cgl,
+html[data-season="tet"] .fold,
+html[data-season="tet"] .secondary-detail {
+  border-color: rgba(190,143,57,.48) !important;
+  border-radius: 17px !important;
+  background: linear-gradient(145deg,rgba(255,252,243,.96),rgba(250,237,211,.94)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.85);
+}
+html[data-season="tet"] .lc {
+  border: 1px solid #e0c17f !important;
+  border-radius: 17px !important;
+  background: linear-gradient(145deg,#fffdf5,#fff0d4) !important;
+}
+html[data-season="tet"] .lc .lh {
+  border-radius: 10px 10px 0 0;
+  background: linear-gradient(100deg,#94121c,#c92a2b 65%,#9d171e) !important;
+}
+html[data-season="tet"] .lc .nm,
+html[data-season="tet"] .lc .lh .dt { color: #fff8e8 !important; }
+
+/* Gold detailing stays subtle; red remains reserved for primary actions. */
+html[data-season="tet"] h1,
+html[data-season="tet"] h2 { color: #97141d !important; }
+html[data-season="tet"] .tab,
+html[data-season="tet"] .gp button,
+html[data-season="tet"] .btn,
+html[data-season="tet"] .chip {
+  border-color: #d9bd7e;
+}
+html[data-season="tet"] .tab[aria-selected="true"],
+html[data-season="tet"] .gp button[aria-pressed="true"],
+html[data-season="tet"] .btn.red,
+html[data-season="tet"] .fab {
+  background: linear-gradient(135deg,#94111b 0%,#c6262b 65%,#d6a13d 100%) !important;
+  border-color: #d7b45e !important;
+  color: #fffaf0 !important;
+}
+html[data-season="tet"] .ball.gold {
+  box-shadow: 0 4px 10px rgba(168,112,16,.28), inset 0 1px 2px rgba(255,255,255,.45);
+}
+
+/* Dark mode remains legible without losing the Lunar New Year palette. */
+html[data-season="tet"][data-theme="dark"] body {
+  background-color: #1b100e !important;
+  background-image:
+    linear-gradient(180deg,rgba(27,10,11,.58),rgba(22,12,10,.76)),
+    url("tet-dark.webp") !important;
+  background-position: center top !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+html[data-season="tet"][data-theme="dark"] .card {
+  border-color: #765b38 !important;
+  background: linear-gradient(145deg,#30221c,#211713) !important;
+  box-shadow: 0 10px 25px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,222,166,.045) !important;
+}
+html[data-season="tet"][data-theme="dark"] .card:not(.tet-results)::before {
+  border-color: rgba(214,174,102,.18);
+}
+html[data-season="tet"][data-theme="dark"] .tet-results {
+  border-color: #a78243 !important;
+  background: linear-gradient(145deg,#3a281c,#241814 65%,#342117) !important;
+}
+html[data-season="tet"][data-theme="dark"] .pickbox,
+html[data-season="tet"][data-theme="dark"] .ticket,
+html[data-season="tet"][data-theme="dark"] .xt,
+html[data-season="tet"][data-theme="dark"] .cgl,
+html[data-season="tet"][data-theme="dark"] .fold,
+html[data-season="tet"][data-theme="dark"] .secondary-detail,
+html[data-season="tet"][data-theme="dark"] .lc {
+  background: linear-gradient(145deg,#302019,#241713) !important;
+  border-color: #705238 !important;
+}
+html[data-season="tet"][data-theme="dark"] h1,
+html[data-season="tet"][data-theme="dark"] h2 { color: #ffd18a !important; }
+
+/* Respect reduced motion and mobile browser viewport behavior. */
+@media (max-width: 680px) {
+  html[data-season="tet"] body,
+  html[data-season="tet"][data-theme="dark"] body { background-attachment: scroll !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #fx, #tetFxCanvas { display: none !important; }
+}
