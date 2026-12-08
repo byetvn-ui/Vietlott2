@@ -269,9 +269,14 @@
       evaluationNode.textContent = "Chưa có evaluation_v3.json. Cần chạy quy trình tạo bản chụp v3.";
     }
     if (predictionNode) {
-      predictionNode.innerHTML = results[2].status === "fulfilled"
-        ? renderPrediction(results[2].value, game)
-        : "Chưa có predictions_v3_preview.json. Đây chỉ là bản xem trước, không phải vé đã khóa.";
+      if (results[2].status === "fulfilled") {
+        window.__vietlottV3Preview = results[2].value;
+        predictionNode.innerHTML = renderPrediction(results[2].value, game);
+        renderTracker(results[2].value, game);
+      } else {
+        predictionNode.textContent = "Chưa có predictions_v3_preview.json. Đây chỉ là bản xem trước, không phải vé đã khóa.";
+        renderTracker(null, game);
+      }
     }
     status.textContent = "Trò chơi " + game + " · " + new Date().toLocaleString("vi-VN");
   }
@@ -279,6 +284,7 @@
     if (event.target?.id === "labV3" && event.target.open) refresh();
   }, true);
   document.addEventListener("click", event => {
+    if (event.target.closest("#labV3Lock")) lockCurrentPrediction();
     if (event.target.closest("#gp button") && $("#labV3")?.open) {
       setTimeout(refresh, 100);
     }
