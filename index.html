@@ -1294,11 +1294,6 @@ html[data-season="tet"][data-theme="dark"] .nbox {
 }
 </style>
 
-<style id="tet-assets-v7">
-/* Tết 2027: bóng số trong Kết quả mới nhất (chỉ khi bật chủ đề Tết) */
-html[data-season="tet"] .live .ball.tetimg{width:38px!important;height:32px!important;border-radius:0!important;border:0!important;outline:0!important;box-shadow:none!important;font-size:0!important;color:transparent!important;text-shadow:none!important;background:var(--tb) center/100% 100% no-repeat!important;filter:drop-shadow(0 2px 2px rgba(120,20,10,.35))}
-html[data-season="tet"] .live .balls{gap:3px!important}
-</style>
 <style id="fit-v8">
 /* Vừa khung hình điện thoại: không phải vuốt ngang */
 .hd{display:block}
@@ -2666,26 +2661,6 @@ async function init() {
 }
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
 init();
-</script>
-<script id="tet-assets-v7-js">
-(function(){
-  var live=document.getElementById("live");if(!live)return;
-  function run(){
-    try{
-      if(document.documentElement.getAttribute("data-season")!=="tet")return;
-      live.querySelectorAll(".ball").forEach(function(b){
-        if(b.classList.contains("tetimg")||b.classList.contains("gold")||b.classList.contains("plain")||b.classList.contains("dash"))return;
-        var t=(b.textContent||"").trim();if(!/^\d{1,2}$/.test(t))return;
-        var n=+t;if(n<1||n>55)return;
-        b.style.setProperty("--tb",'url("tet-ball-'+(n<10?"0":"")+n+'.webp")');
-        b.setAttribute("aria-label","Số "+t);b.classList.add("tetimg");
-      });
-    }catch(e){}
-  }
-  new MutationObserver(run).observe(live,{childList:true,subtree:true});
-  new MutationObserver(run).observe(document.documentElement,{attributes:true,attributeFilter:["data-season"]});
-  run();
-})();
 </script>
 <script src="analytics.js" defer></script>
 <script src="v3_lab.js" defer></script>
