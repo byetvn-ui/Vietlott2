@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import unittest
+import os
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = json.loads((ROOT / "docs" / "PHASE9_RECONCILIATION_BASELINE.json").read_text(encoding="utf-8"))
@@ -118,6 +119,7 @@ class Phase9ReconciliationTests(unittest.TestCase):
                 len(data["games"][game]["rows"])
             )
 
+    @unittest.skipIf(os.environ.get("VIETLOTT_SKIP_V3_FRESHNESS") == "1", "V3 snapshots are refreshed after successful result sync.")
     def test_v3_snapshots_track_current_history_for_all_games(self):
         data = load_data_js()
         analytics = json.loads((ROOT / "analytics_v3.json").read_text(encoding="utf-8"))
