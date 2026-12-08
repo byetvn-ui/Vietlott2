@@ -211,7 +211,7 @@
     }).join("") : '<p class="hint">Chưa có dự đoán nào được khóa trên thiết bị này.</p>';
     node.innerHTML = '<div class="note"><div class="tl"><b>Kỳ mục tiêu: ' + drawLabel(data.target_draw) +
       '</b>' + lockButton + '</div><p class="hint">' + lockMessage +
-      '</p><p class="hint">Bản lưu khóa chỉ chứa 5 bộ Prediction Engine v3 của game này; không lấy dữ liệu Lồng cầu hoặc Lồng cầu Hard.</p></div>' +
+      '</p><p class="hint">Bản lưu khóa chỉ chứa đúng 5 bộ của Prediction Engine v3 cho game này.</p></div>' +
       stats + '<h4>Lịch sử đối chiếu</h4>' + history +
       '<p class="hint">Lưu trữ bằng bộ nhớ cục bộ của trình duyệt trên thiết bị này (localStorage), không tự đồng bộ sang thiết bị khác. Xóa dữ liệu trang hoặc đổi trình duyệt có thể làm mất bản khóa.</p>';
   }
