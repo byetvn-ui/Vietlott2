@@ -1,4 +1,4 @@
-/* Vietlott2 3.0 Lab: side-by-side, read-only display of versioned v3 outputs. */
+/* Vietlott2 3.0 Lab: versioned v3 outputs and local prediction result tracking. */
 (() => {
   "use strict";
   const $ = (selector) => document.querySelector(selector);
