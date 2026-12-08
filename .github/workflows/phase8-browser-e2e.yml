@@ -2,7 +2,7 @@ name: Phase 8 — Browser E2E & regression
 
 on:
   push:
-    branches: [bigupdate-3.0]
+    branches: [bigupdate-3.0, phase11-v3-result-tracker]
     paths:
       - "index.html"
       - "data.js"
