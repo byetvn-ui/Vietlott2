@@ -168,6 +168,43 @@ html[data-season="tet"][data-theme="dark"] .lc {
 html[data-season="tet"][data-theme="dark"] h1,
 html[data-season="tet"][data-theme="dark"] h2 { color: #ffd18a !important; }
 
+/* Auto theme: preserve the dark Tet palette when the device is in dark mode. */
+@media (prefers-color-scheme: dark) {
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) body {
+    background-color: #1b100e !important;
+    background-image:
+      linear-gradient(180deg,rgba(27,10,11,.58),rgba(22,12,10,.76)),
+      url("tet-dark.webp") !important;
+    background-position: center top !important;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+  }
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .card {
+    border-color: #765b38 !important;
+    background: linear-gradient(145deg,#30221c,#211713) !important;
+    box-shadow: 0 10px 25px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,222,166,.045) !important;
+  }
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .tet-results {
+    border-color: #a78243 !important;
+    background: linear-gradient(145deg,#3a281c,#241814 65%,#342117) !important;
+  }
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .pickbox,
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .ticket,
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .xt,
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .cgl,
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .fold,
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .secondary-detail,
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .lc {
+    background: linear-gradient(145deg,#302019,#241713) !important;
+    border-color: #705238 !important;
+  }
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) h1,
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) h2 {
+    color: #ffd18a !important;
+  }
+}
+
 /* Respect reduced motion and mobile browser viewport behavior. */
 @media (max-width: 680px) {
   html[data-season="tet"] body,
