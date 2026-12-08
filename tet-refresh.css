@@ -62,7 +62,6 @@ html[data-season="tet"] .card:not(.tet-results)::after {
   position: absolute;
   top: 8px;
   right: 13px;
-  color: rgba(187, forty,  forty, .10);
   color: rgba(187,40,40,.10);
   font-size: 25px;
   line-height: 1;
