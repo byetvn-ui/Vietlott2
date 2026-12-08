@@ -229,17 +229,24 @@
         '</td></tr>').join("") + '</tbody></table></div>' : '<p class="hint">Chưa có kỳ nào được đối chiếu. Kết quả sẽ xuất hiện khi dữ liệu quay thực tế có kỳ đã khóa.</p>';
     const history = evaluated.length ? evaluated.map(record => {
       const title = '<label class="lab-history-row"><input class="lab-history-select" type="checkbox" value="' + esc(record.item.key) + '"><b>Kỳ ' + drawLabel(record.item.target_draw) + '</b></label>';
-      if (!record.draw) return '<div class="note">' + title + '<p class="hint">Đang chờ kết quả · 5 bộ đã khóa.</p></div>';
-      const resultLine = '<p class="hint">Kết quả: ' + record.draw.n.map(n => '<span class="ball sm">' + esc(n) + '</span>').join(" ") +
-        (record.draw.b != null ? ' <b>+ ' + esc(record.draw.b) + '</b>' : '') + '</p>';
+      const resultLine = record.draw
+        ? '<p class="hint">Kết quả thực tế: ' + record.draw.n.map(n => '<span class="ball sm">' + esc(n) + '</span>').join(" ") +
+          (record.draw.b != null ? ' <b>+ ' + esc(record.draw.b) + '</b>' : '') + '</p>'
+        : '<p class="hint">Đang chờ kết quả · 5 bộ đã khóa được lưu bên dưới.</p>';
       const rows = record.item.tickets.map((ticket,index) => {
-        const outcome = record.tickets[index];
-        return '<tr><td>' + esc(ticket.label) + '</td><td>' + outcome.hits.length + '/' +
-          (game === "535" ? 5 : 6) + '</td><td>' + (outcome.specialHit ? "Có" : "Không") +
-          '</td><td>' + esc(outcome.label) + '</td></tr>';
+        const outcome = record.draw ? record.tickets[index] : null;
+        const balls = (ticket.numbers || []).map(number =>
+          '<span class="ball sm">' + esc(number) + '</span>'
+        ).join(" ");
+        const bonus = game === "535" && ticket.bonus != null
+          ? ' <b>+</b> <span class="ball sm gold">' + esc(ticket.bonus) + '</span>' : "";
+        return '<tr><td>' + esc(ticket.label || ("Bộ " + (index + 1))) + '</td><td><div class="balls">' + balls + bonus + '</div></td><td>' +
+          (outcome ? outcome.hits.length + '/' + (game === "535" ? 5 : 6) : "—") +
+          '</td><td>' + (outcome ? (outcome.specialHit ? "Có" : "Không") : "Chưa quay") +
+          '</td><td>' + (outcome ? esc(outcome.label) : "Đang chờ kết quả") + '</td></tr>';
       }).join("");
       return '<div class="note">' + title + resultLine +
-        '<div class="table-scroll"><table><thead><tr><th>Bộ v3</th><th>Số chính</th><th>ĐB / phụ</th><th>Phân loại</th></tr></thead><tbody>' +
+        '<p><b>5 dãy dự đoán đã khóa</b></p><div class="table-scroll"><table><thead><tr><th>Bộ v3</th><th>Dãy số đã khóa</th><th>Số chính</th><th>ĐB / phụ</th><th>Phân loại</th></tr></thead><tbody>' +
         rows + '</tbody></table></div></div>';
     }).join("") : '<p class="hint">Chưa có dự đoán nào được khóa trên thiết bị này.</p>';
     const historyTools = evaluated.length
