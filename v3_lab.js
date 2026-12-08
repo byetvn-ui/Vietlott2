@@ -62,15 +62,46 @@
     "645": {j1:"Jackpot (6 số)",m5:"Giải nhất (5 số)",m4:"Giải nhì (4 số)",m3:"Giải ba (3 số)"},
     "535": {j1:"Độc đắc (5 số + ĐB)",g1:"Giải nhất (5 số)",g2:"Giải nhì (4 số + ĐB)",g3:"Giải ba (4 số)",g4:"Giải tư (3 số + ĐB)",g5:"Giải năm (3 số)",kk:"Khuyến khích (≤2 số + ĐB)"}
   };
+  const MAX_LOCKED_PER_GAME = 40;
+  function pruneLocked(items) {
+    const groups = new Map();
+    (Array.isArray(items) ? items : []).forEach(item => {
+      if (!item || !item.game || !item.key) return;
+      const list = groups.get(item.game) || [];
+      list.push(item); groups.set(item.game, list);
+    });
+    return Array.from(groups.values()).flatMap(list =>
+      list.sort((a,b) => String(b.target_draw || "").localeCompare(String(a.target_draw || "")))
+        .slice(0, MAX_LOCKED_PER_GAME)
+    ).sort((a,b) => String(a.target_draw || "").localeCompare(String(b.target_draw || "")));
+  }
   function readLocked() {
     try {
-      const value = JSON.parse(localStorage.getItem(LOCKED_KEY) || "[]");
-      return Array.isArray(value) ? value : [];
+      const raw = JSON.parse(localStorage.getItem(LOCKED_KEY) || "[]");
+      const value = Array.isArray(raw) ? raw : [];
+      const trimmed = pruneLocked(value);
+      if (trimmed.length !== value.length) localStorage.setItem(LOCKED_KEY, JSON.stringify(trimmed));
+      return trimmed;
     } catch (_) { return []; }
   }
   function writeLocked(items) {
-    try { localStorage.setItem(LOCKED_KEY, JSON.stringify(items)); return true; }
+    try { localStorage.setItem(LOCKED_KEY, JSON.stringify(pruneLocked(items))); return true; }
     catch (_) { return false; }
+  }
+  function deleteSelectedLocked() {
+    const game = gameNow();
+    const selected = Array.from(document.querySelectorAll("#labV3Tracker .lab-history-select:checked"))
+      .map(input => input.value);
+    if (!selected.length) return;
+    if (!window.confirm("Xóa " + selected.length + " lịch sử đã chọn? Thao tác này không thể hoàn tác.")) return;
+    const remove = new Set(selected);
+    const remaining = readLocked().filter(item => item.game !== game || !remove.has(item.key));
+    if (!writeLocked(remaining)) {
+      const status = $("#labV3Status");
+      if (status) status.textContent = "Không thể cập nhật lịch sử trong bộ nhớ trình duyệt.";
+      return;
+    }
+    refresh();
   }
   function targetKey(game, target) { return game + "|" + target; }
   function targetTime(data) {
@@ -197,7 +228,7 @@
         '</td><td>' + (stat.hits / stat.draws).toFixed(2) + '</td><td>' + stat.prizes +
         '</td></tr>').join("") + '</tbody></table></div>' : '<p class="hint">Chưa có kỳ nào được đối chiếu. Kết quả sẽ xuất hiện khi dữ liệu quay thực tế có kỳ đã khóa.</p>';
     const history = evaluated.length ? evaluated.map(record => {
-      const title = '<b>Kỳ ' + drawLabel(record.item.target_draw) + '</b>';
+      const title = '<label class="lab-history-row"><input class="lab-history-select" type="checkbox" value="' + esc(record.item.key) + '"><b>Kỳ ' + drawLabel(record.item.target_draw) + '</b></label>';
       if (!record.draw) return '<div class="note">' + title + '<p class="hint">Đang chờ kết quả · 5 bộ đã khóa.</p></div>';
       const resultLine = '<p class="hint">Kết quả: ' + record.draw.n.map(n => '<span class="ball sm">' + esc(n) + '</span>').join(" ") +
         (record.draw.b != null ? ' <b>+ ' + esc(record.draw.b) + '</b>' : '') + '</p>';
@@ -211,10 +242,13 @@
         '<div class="table-scroll"><table><thead><tr><th>Bộ v3</th><th>Số chính</th><th>ĐB / phụ</th><th>Phân loại</th></tr></thead><tbody>' +
         rows + '</tbody></table></div></div>';
     }).join("") : '<p class="hint">Chưa có dự đoán nào được khóa trên thiết bị này.</p>';
+    const historyTools = evaluated.length
+      ? '<div class="tl lab-history-tools"><label><input id="labV3SelectAll" type="checkbox"> Chọn tất cả</label><button class="btn" id="labV3DeleteSelected" type="button">🗑️ Xóa mục đã chọn</button></div><p class="hint">Đang lưu tối đa 40 kỳ cho mỗi trò chơi. Khi vượt giới hạn, lịch sử cũ nhất tự động bị xóa.</p>'
+      : "";
     node.innerHTML = '<div class="note"><div class="tl"><b>Kỳ mục tiêu: ' + drawLabel(data.target_draw) +
       '</b>' + lockButton + '</div><p class="hint">' + lockMessage +
       '</p><p class="hint">Bản lưu khóa chỉ chứa đúng 5 bộ của Prediction Engine v3 cho game này.</p></div>' +
-      stats + '<h4>Lịch sử đối chiếu</h4>' + history +
+      stats + '<h4>Lịch sử đối chiếu</h4>' + historyTools + history +
       '<p class="hint">Lưu trữ bằng bộ nhớ cục bộ của trình duyệt trên thiết bị này (localStorage), không tự đồng bộ sang thiết bị khác. Xóa dữ liệu trang hoặc đổi trình duyệt có thể làm mất bản khóa.</p>';
   }
   function lockCurrentPrediction() {
@@ -285,6 +319,11 @@
   }, true);
   document.addEventListener("click", event => {
     if (event.target.closest("#labV3Lock")) lockCurrentPrediction();
+    if (event.target.closest("#labV3DeleteSelected")) deleteSelectedLocked();
+    if (event.target.closest("#labV3SelectAll")) {
+      const checked = event.target.checked;
+      document.querySelectorAll("#labV3Tracker .lab-history-select").forEach(input => { input.checked = checked; });
+    }
     if (event.target.closest("#gp button") && $("#labV3")?.open) {
       setTimeout(refresh, 100);
     }
