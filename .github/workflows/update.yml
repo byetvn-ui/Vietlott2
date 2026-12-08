@@ -220,5 +220,5 @@ jobs:
           done
 
       - name: Báo lỗi nếu thất bại
-        if: always() && (steps.branch_guard.outcome == 'failure' || steps.sync.outcome == 'failure' || steps.validate_data.outcome == 'failure' || steps.analytics.outcome == 'failure' || steps.evaluation.outcome == 'failure' || steps.prediction.outcome == 'failure' || steps.save.outcome == 'failure')
+        if: always() && (steps.branch_guard.outcome == 'failure' || steps.sync.outcome == 'failure' || steps.validate_data.outcome == 'failure' || steps.analytics.outcome == 'failure' || steps.evaluation.outcome == 'failure' || steps.prediction.outcome == 'failure' || steps.analytics_v3.outcome == 'failure' || steps.prediction_v3.outcome == 'failure' || steps.evaluation_v3.outcome == 'failure' || steps.validate_v3.outcome == 'failure' || steps.save.outcome == 'failure')
         run: exit 1
