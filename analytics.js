@@ -50,24 +50,55 @@
       ${result ? `<div class="badge new">Đã tự động đối chiếu kết quả</div>` : `<div class="badge wait">Đang chờ kết quả kỳ mục tiêu</div>`}
     </div>`;
   }
+  const HISTORY_LIMIT_PER_GAME = 40;
+  const HISTORY_HIDDEN_KEY = "vietlott2_prediction_history_hidden_v1";
+  function historyId(p) {
+    return String(p.prediction_id || [p.game,p.target_draw,p.created_at,p.algorithm_version].join("|"));
+  }
+  function readHiddenHistory() {
+    try {
+      const value = JSON.parse(localStorage.getItem(HISTORY_HIDDEN_KEY) || "[]");
+      return new Set(Array.isArray(value) ? value.map(String) : []);
+    } catch (_) { return new Set(); }
+  }
   function renderHistory(events, game) {
-    const preds = events.filter(e => e.event_type === "prediction" && e.game === game).slice(-12).reverse();
+    const allPreds = events.filter(e => e.event_type === "prediction" && e.game === game);
+    const retained = allPreds.slice(-HISTORY_LIMIT_PER_GAME);
+    const hidden = readHiddenHistory();
+    const preds = retained.filter(p => !hidden.has(historyId(p))).reverse();
     const evals = new Map(events.filter(e => e.event_type === "evaluation").map(e => [e.prediction_id,e]));
-    if (!preds.length) return `<p class="hint">Chưa có dự đoán được khóa trong lịch sử.</p>`;
-    return preds.map((p,i) => {
+    if (!preds.length) return '<p class="hint">Không còn lịch sử đang hiển thị trong 40 kỳ gần nhất của trò chơi này.</p>';
+    const controls = '<div class="tl history-tools"><label><input type="checkbox" id="predictionHistorySelectAll"> Chọn tất cả</label><button class="btn" id="predictionHistoryDelete" type="button">🗑️ Xóa mục đã chọn</button></div><p class="hint">Hiển thị tối đa ' + Math.min(retained.length,HISTORY_LIMIT_PER_GAME) + '/40 kỳ gần nhất. Với 5/35 (2 kỳ/ngày), 40 kỳ tương đương khoảng 20 ngày.</p>';
+    const rows = preds.map((p) => {
+      const id = historyId(p);
       const ev = evals.get(p.prediction_id);
       const ticketCount = (p.tickets || []).length;
       const hits = ev ? (ev.tickets || []).reduce((n,t)=>n+(t.main_hits||0),0) : null;
       const hitSet = new Set(ev?.result_numbers || []);
       const tk = (p.tickets || []).map((t,j) => {
         const sc = ev?.tickets?.find(x => x.strategy === t.strategy);
-        const nums = (t.numbers || []).map(n => `<span class="ball sm${hitSet.has(n) ? "" : " plain"}">${n}</span>`).join(" ");
-        const bonus = t.bonus != null ? ` <span class="ball sm plain" title="Số phụ/đặc biệt">+${t.bonus}</span>` : "";
-        return `<div class="pc"><b>Bộ ${j+1}</b> · ${esc(t.label || t.strategy)}<div class="balls">${nums}${bonus}</div>${sc ? `<small>Trùng ${sc.main_hits}/${(t.numbers||[]).length}${sc.bonus_hit ? " · trúng số phụ" : ""}</small>` : ""}</div>`;
-      }).join("");
-      const res = ev ? `<div class="pc">Kết quả quay: <div class="balls">${(ev.result_numbers||[]).map(n=>`<span class="ball sm">${n}</span>`).join(" ")}${ev.result_bonus != null ? ` <span class="ball sm plain">+${ev.result_bonus}</span>` : ""}</div></div>` : "";
-      return `<div class="nrow"><b>${fmtDraw(p.target_draw)}</b> · ${ticketCount} vé · <span class="badge ${ev ? "new" : "wait"}">${ev ? "Đã đối chiếu" : "Đang chờ"}</span>${ev ? `<div class="pc">Tổng số chính trùng trên danh mục: ${hits}</div>` : ""}${res}${tk}<div class="pc">Tạo lúc ${esc(p.created_at || "—")} · phiên bản ${esc(p.algorithm_version || "—")}</div></div>`;
-    }).join("");
+        const nums = (t.numbers || []).map(n => '<span class="ball sm' + (hitSet.has(n) ? '' : ' plain') + '">' + n + '</span>').join(' ');
+        const bonus = t.bonus != null ? ' <span class="ball sm plain" title="Số phụ/đặc biệt">+' + t.bonus + '</span>' : '';
+        return '<div class="pc"><b>Bộ ' + (j+1) + '</b> · ' + esc(t.label || t.strategy) + '<div class="balls">' + nums + bonus + '</div>' + (sc ? '<small>Trùng ' + sc.main_hits + '/' + (t.numbers||[]).length + (sc.bonus_hit ? ' · trúng số phụ' : '') + '</small>' : '') + '</div>';
+      }).join('');
+      const res = ev ? '<div class="pc">Kết quả quay: <div class="balls">' + (ev.result_numbers||[]).map(n=>'<span class="ball sm">' + n + '</span>').join('') + (ev.result_bonus != null ? ' <span class="ball sm plain">+' + ev.result_bonus + '</span>' : '') + '</div></div>' : '';
+      return '<div class="nrow"><label class="history-select-row"><input class="prediction-history-check" type="checkbox" value="' + esc(id) + '"><b>' + fmtDraw(p.target_draw) + '</b></label> · ' + ticketCount + ' vé · <span class="badge ' + (ev ? 'new' : 'wait') + '">' + (ev ? 'Đã đối chiếu' : 'Đang chờ') + '</span>' + (ev ? '<div class="pc">Tổng số chính trùng trên danh mục: ' + hits + '</div>' : '') + res + tk + '<div class="pc">Tạo lúc ' + esc(p.created_at || '—') + ' · phiên bản ' + esc(p.algorithm_version || '—') + '</div></div>';
+    }).join('');
+    return controls + rows;
+  }
+  function deleteSelectedPredictionHistory() {
+    const checks = Array.from(document.querySelectorAll("#labHistory .prediction-history-check:checked"));
+    if (!checks.length) return;
+    if (!window.confirm("Ẩn " + checks.length + " kỳ đã chọn khỏi lịch sử trên thiết bị này? Dữ liệu nguồn trên GitHub không bị xóa.")) return;
+    const hidden = readHiddenHistory();
+    checks.forEach(input => hidden.add(input.value));
+    try {
+      localStorage.setItem(HISTORY_HIDDEN_KEY, JSON.stringify(Array.from(hidden)));
+      refresh();
+    } catch (_) {
+      const node = $("#labHistory");
+      if (node) node.insertAdjacentHTML("afterbegin", '<p class="hint">Không thể lưu lựa chọn xóa trong bộ nhớ trình duyệt.</p>');
+    }
   }
   function renderAnalytics(data, game) {
     const g = data?.games?.[game];
@@ -162,6 +193,11 @@
   }
   window.VietlottLab={refresh};
   document.addEventListener("click",e=>{
+    if (e.target.closest("#predictionHistoryDelete")) deleteSelectedPredictionHistory();
+    if (e.target.closest("#predictionHistorySelectAll")) {
+      const checked = e.target.checked;
+      document.querySelectorAll("#labHistory .prediction-history-check").forEach(input => { input.checked = checked; });
+    }
     if (e.target.closest("#gp button")) setTimeout(refresh,100);
     if (e.target.closest(".tab") || e.target.closest('[data-tab="pred"]')) setTimeout(refresh,150);
   });
