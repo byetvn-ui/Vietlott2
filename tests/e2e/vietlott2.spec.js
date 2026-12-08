@@ -70,7 +70,7 @@ test("v3 Lab loads analytics, evaluation and five previews for every game", asyn
     }
     await expect(page.locator("#labV3Prediction")).not.toContainText("Lồng cầu");
     await expect(page.locator("#labV3Prediction")).not.toContainText("Lồng cầu Hard");
-    await expect(page.locator("#labV3Tracker")).toContainText("Đối chiếu kết quả 5 bộ v3");
+    await expect(page.locator("#labV3Tracker")).toContainText("Kỳ mục tiêu:");
     await expect(page.locator("#labV3Tracker")).toContainText("Khóa 5 bộ cho kỳ này");
   }
 });
@@ -116,7 +116,7 @@ test("v3 tracker applies the Lotto 5/35 special-number prize rules", async ({ ap
     const item = JSON.parse(localStorage.getItem("vietlott2_v3_locked_predictions_v1"))[0];
     const ticket = item.tickets[0];
     window.LOTTO_DATA.games["535"].rows.unshift({
-      d: "2099-01-01", h: 13, n: ticket.numbers.slice(), b: ticket.bonus
+      d: item.target_draw.slice(0, 10), h: 13, n: ticket.numbers.slice(), b: ticket.bonus
     });
     window.VietlottV3Lab.refresh();
   });
