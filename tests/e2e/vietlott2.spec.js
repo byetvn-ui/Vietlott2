@@ -72,13 +72,7 @@ test("v3 Lab loads analytics, evaluation and five previews for every game", asyn
 
 test("v3 tracker locks immutable predictions and reconciles the actual draw", async ({ app }) => {
   const { page } = app;
-  await page.route("**/predictions_v3_preview.json*", async route => {
-    const response = await route.fetch();
-    const payload = await response.json();
-    payload.games["655"].target_draw = "2099-01-01";
-    payload.games["655"].target_time = "2099-01-01T18:00+07:00";
-    await route.fulfill({ response, json: payload });
-  });
+  await page.clock.install({ time: new Date("2026-12-08T08:00:00+07:00") });
   await page.evaluate(() => localStorage.removeItem("vietlott2_v3_locked_predictions_v1"));
   await page.locator('.tab[data-t="lab"]').click();
   await page.locator("#labV3 > summary").click();
@@ -105,13 +99,7 @@ test("v3 tracker locks immutable predictions and reconciles the actual draw", as
 
 test("v3 tracker applies the Lotto 5/35 special-number prize rules", async ({ app }) => {
   const { page } = app;
-  await page.route("**/predictions_v3_preview.json*", async route => {
-    const response = await route.fetch();
-    const payload = await response.json();
-    payload.games["535"].target_draw = "2099-01-01T13";
-    payload.games["535"].target_time = "2099-01-01T13:00+07:00";
-    await route.fulfill({ response, json: payload });
-  });
+  await page.clock.install({ time: new Date("2026-12-08T08:00:00+07:00") });
   await page.evaluate(() => localStorage.removeItem("vietlott2_v3_locked_predictions_v1"));
   await page.locator('.tab[data-t="lab"]').click();
   await page.locator("#labV3 > summary").click();
