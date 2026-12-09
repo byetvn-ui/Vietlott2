@@ -2332,10 +2332,12 @@ function setDensity(mode, announce = false) {
   store("uiDensity", density);
   const b = $("#densityToggle");
   if (b) { b.textContent = density === "compact" ? "Chế độ: Gọn" : "Chế độ: Đầy đủ"; b.setAttribute("aria-pressed", density === "full" ? "true" : "false"); }
-  document.querySelectorAll("details.secondary-detail").forEach(d => { if (density === "full") d.open = true; else d.open = false; });
+  document.querySelectorAll("details.fold, details.secondary-detail, details.info-fold").forEach(d => { d.open = false; });
   if (announce) toast(density === "compact" ? "Đã bật chế độ Gọn" : "Đã bật chế độ Đầy đủ");
 }
 function setTab(t) {
+  // Các mục thu gọn luôn trở về trạng thái đóng khi chuyển tab chính.
+  document.querySelectorAll("details.fold, details.secondary-detail, details.info-fold").forEach(d => { d.open = false; });
   S.tab = t;
   document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", b.dataset.t === t ? "true" : "false"));
   for (const k of ["check", "stats", "pred", "hist", "lab", "tools"]) $("#t-" + k).hidden = k !== t;
