@@ -67,12 +67,13 @@ class UIStructureTests(unittest.TestCase):
 
         # Popup mobile uses the actual #notif .nbox override (multi-line CSS).
         # Check declarations rather than relying on one exact minified string.
-        nbox = re.search(r"#notif\s+\.nbox\s*\{([^}]*)\}", html)
-        self.assertIsNotNone(nbox, "Missing mobile popup overflow rule for #notif .nbox")
-        declarations = re.sub(r"\s+", "", nbox.group(1)).lower()
-        self.assertIn("overflow-x:hidden!important", declarations)
-        self.assertIn("touch-action:pan-y!important", declarations)
-        self.assertIn("min-width:0!important", declarations)
+        nbox_rules = re.findall(r"#notif\s+\.nbox\s*\{([^}]*)\}", html)
+        self.assertTrue(nbox_rules, "Missing #notif .nbox CSS rules")
+        # There are base and responsive overrides; inspect all rules, not only the first.
+        declarations = [re.sub(r"\s+", "", rule).lower() for rule in nbox_rules]
+        self.assertTrue(any("overflow-x:hidden!important" in rule for rule in declarations))
+        self.assertTrue(any("touch-action:pan-y!important" in rule for rule in declarations))
+        self.assertTrue(any("min-width:0!important" in rule for rule in declarations))
 
 
 if __name__ == "__main__":
