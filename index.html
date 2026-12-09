@@ -1646,7 +1646,7 @@ html:not([data-season="tet"]) th{font-weight:800;letter-spacing:.03em}
     <h2 id="prTitle"></h2>
     <div id="predOfficial" class="res"><p class="hint">Đang tải 5 bộ dự đoán đã khóa…</p></div>
     <details class="fold secondary-detail"><summary>⚙️ Bộ dự đoán nghiên cứu trên trình duyệt</summary>
-    <p class="hint">Bộ số được <b>cố định theo từng kỳ</b>: thoát ra vào lại vẫn y nguyên, chỉ đổi khi có kết quả mới hoặc khi bạn đổi số kỳ bên dưới. Đây là nhóm phương pháp tham khảo, tách biệt với 5 bộ đã khóa bởi bot.</p>
+    <p class="hint">Bộ số được <b>cố định theo từng kỳ</b>: thoát ra vào lại vẫn y nguyên, chỉ đổi khi có kết quả mới hoặc khi bạn đổi số kỳ bên dưới. Đây là nhóm phương pháp nghiên cứu độc lập trên trình duyệt, tách biệt với 5 bộ đã khóa bởi bot.</p>
     <div class="row"><label for="predN">Số kỳ gần nhất:</label><input type="number" id="predN" min="5" value="20"><button class="chip" id="predAllBtn" type="button">Tất cả</button><span class="hint" id="predOf" style="margin:0"></span></div>
     <div class="row"><label for="predM">Phương thức:</label><select id="predM"></select></div>
     <div class="hint" id="predDesc" style="margin-top:12px"></div>
@@ -1728,7 +1728,7 @@ html:not([data-season="tet"]) th{font-weight:800;letter-spacing:.03em}
     <div id="tool-cage">
   <div class="card" id="t-cage">
     <div class="flex" style="justify-content:space-between"><h2 id="cgTitle" style="margin:0"></h2><button class="btn" id="cgSnd" aria-label="Âm thanh">🔇</button></div>
-    <p class="hint">5 dãy được bốc <b>hoàn toàn ngẫu nhiên</b> bằng <code>crypto.getRandomValues</code> của trình duyệt (không dùng thống kê — phần thống kê nằm ở tab Dự đoán). Mỗi bộ số đều có cơ hội trúng như nhau! 😄</p>
+    <p class="hint">5 dãy được tạo bằng bộ sinh số ngẫu nhiên mật mã <code>crypto.getRandomValues</code> của trình duyệt. Phương thức này được dùng làm đường cơ sở để đối chiếu với các phương pháp có trọng số. Mọi tổ hợp hợp lệ trong cùng kỳ quay có xác suất cơ bản như nhau.</p>
     <div class="modes" id="cgModes"></div>
     <label class="hint" style="display:flex;gap:8px;align-items:center;margin-top:0"><input type="checkbox" id="cgDistinct"> 5 dãy không trùng số nào</label>
     <div id="cgLines"></div><div class="hint" id="cgNote"></div><div id="cgBless"></div>
@@ -1740,7 +1740,7 @@ html:not([data-season="tet"]) th{font-weight:800;letter-spacing:.03em}
     <div id="tool-cageh" hidden>
   <div class="card" id="t-cageh">
     <div class="flex" style="justify-content:space-between"><h2 id="chTitle" style="margin:0"></h2><button class="btn" id="chSnd" aria-label="Âm thanh">🔇</button></div>
-    <p class="hint">5 dãy bốc ngẫu nhiên <b>có trọng số theo thống kê</b> (mỗi dãy một cách: số nóng, lâu chưa ra, toàn thời gian, điểm tổng hợp, pha trộn; dùng số kỳ gần nhất đặt ở tab Dự đoán). Giải trí thôi — bộ số nào cũng có cơ hội trúng như nhau! 😄</p>
+    <p class="hint">5 dãy được tạo bằng lấy mẫu ngẫu nhiên có trọng số từ các chỉ báo thống kê: tần suất gần đây, khoảng vắng mặt, tần suất toàn thời gian, điểm tổng hợp và phương pháp pha trộn. Cửa sổ dữ liệu được lấy từ thiết lập tại tab Dự đoán. Trọng số thay đổi cơ chế lựa chọn, không làm thay đổi xác suất toán học của tổ hợp trong kỳ quay.</p>
     <div class="modes" id="chModes"></div>
     <label class="hint" style="display:flex;gap:8px;align-items:center;margin-top:0"><input type="checkbox" id="chDistinct"> 5 dãy không trùng số nào</label>
     <div id="chLines"></div><div class="hint" id="chNote"></div><div id="chBless"></div>
@@ -1987,7 +1987,7 @@ async function aiCard(g) {
   try {
     const r = await fetch("analysis.json?_=" + Date.now(), {cache: "no-store"}); if (!r.ok) return "";
     const a = await r.json(), t = a[g] && a[g].text; if (!t) return "";
-    return `<div class="xt"><b>🤖 Phân tích AI</b><div class="pc" style="white-space:pre-wrap">${esc(t)}</div><div class="hint" style="margin-top:6px">Chỉ là nhận xét thống kê ${esc(a.updated || "")}. Xổ số hoàn toàn ngẫu nhiên — AI không thể dự đoán số.</div></div>`;
+    return `<div class="xt"><b>🤖 Phân tích AI</b><div class="pc" style="white-space:pre-wrap">${esc(t)}</div><div class="hint" style="margin-top:6px">Phân tích dựa trên dữ liệu lịch sử cập nhật ${esc(a.updated || "")}; nội dung AI diễn giải thống kê, không xác lập khả năng dự báo chắc chắn.</div></div>`;
   } catch (e) { return ""; }
 }
 function renderExtra(g, sub, max) {
@@ -2360,7 +2360,7 @@ function renderCage() {
   }).join("");
   if (done) $("#cgLines").insertAdjacentHTML("beforeend", quickBtn(g, cur));
   { const nt = nextDraw(g, nowVN()); $("#cgNote").textContent = done ? `🔎 Bộ số này sẽ tự đối chiếu với kết quả kỳ ${WD[nt.getDay()]}, ${pad(nt.getDate())}/${pad(nt.getMonth() + 1)} ${pad(nt.getHours())}:00 (xem ở Lịch sử bên dưới).` : ""; }
-  $("#cgBless").innerHTML = L.mode === "tt" && done && L.sets.bless ? `<div class="ttbless">🧧 ${L.sets.bless}<br><span style="font-weight:600;color:var(--mute)">Giải trí thôi — Thần Tài cũng bốc ngẫu nhiên như mọi dãy khác.</span></div>` : "";
+  $("#cgBless").innerHTML = L.mode === "tt" && done && L.sets.bless ? `<div class="ttbless">🧧 ${L.sets.bless}<br><span style="font-weight:600;color:var(--mute)">Thông điệp chúc mừng không tham gia vào thuật toán tạo số hoặc đánh giá kết quả.</span></div>` : "";
   $("#cgGo").textContent = L.mode === "tt" ? "🧧 THẦN TÀI BAN 5 DÃY" : L.mode === "full" ? "🎰 QUAY 5 DÃY" : (!cur || done ? "🎯 QUAY QUẢ ĐẦU TIÊN" : `🎯 QUAY QUẢ ${L.shown + 1}/${per}`);
   $("#cgGo").disabled = L.busy;
   const h = store("lc" + g) || [];
@@ -2476,7 +2476,7 @@ function renderCageH() {
   }).join("");
   if (done) $("#chLines").insertAdjacentHTML("beforeend", quickBtn(g, cur));
   { const nt = nextDraw(g, nowVN()); $("#chNote").textContent = done ? `🔎 Bộ số này sẽ tự đối chiếu với kết quả kỳ ${WD[nt.getDay()]}, ${pad(nt.getDate())}/${pad(nt.getMonth() + 1)} ${pad(nt.getHours())}:00 (xem ở Lịch sử bên dưới).` : ""; }
-  $("#chBless").innerHTML = LH.mode === "tt" && done && LH.sets.bless ? `<div class="ttbless">🧧 ${LH.sets.bless}<br><span style="font-weight:600;color:var(--mute)">Giải trí thôi — Thần Tài cũng bốc ngẫu nhiên như mọi dãy khác.</span></div>` : "";
+  $("#chBless").innerHTML = LH.mode === "tt" && done && LH.sets.bless ? `<div class="ttbless">🧧 ${LH.sets.bless}<br><span style="font-weight:600;color:var(--mute)">Thông điệp chúc mừng không tham gia vào thuật toán tạo số hoặc đánh giá kết quả.</span></div>` : "";
   $("#chGo").textContent = LH.mode === "tt" ? "🧧 THẦN TÀI BAN 5 DÃY" : LH.mode === "full" ? "🎰 QUAY 5 DÃY" : (!cur || done ? "🎯 QUAY QUẢ ĐẦU TIÊN" : `🎯 QUAY QUẢ ${LH.shown + 1}/${per}`);
   $("#chGo").disabled = LH.busy;
   const h = store("lh" + g) || [];
@@ -2642,7 +2642,7 @@ function noticeHtml(list) {
   const totalGood = goodRows.length;
   const bestHit = goodRows.reduce((m, x) => Math.max(m, x.it.hits), 0);
   const title = totalGood ? "Có dãy số trùng kết quả!" : "Đã có kết quả đối chiếu";
-  const subtitle = totalGood ? "Thần Tài gửi lời chúc may mắn — xem chi tiết từng dãy bên dưới." : "Kỳ này chưa ghi nhận dãy nào đạt ngưỡng đối chiếu từ " + HIT_MIN + " số.";
+  const subtitle = totalGood ? "Đã ghi nhận các dãy trùng kết quả — xem chi tiết đối chiếu bên dưới." : "Kỳ này chưa ghi nhận dãy nào đạt ngưỡng đối chiếu từ " + HIT_MIN + " số.";
   const header = `<section class="notice-hero ${totalGood ? "has-hit" : "no-hit"}">
     <div class="notice-mascot">${ttMascot(74, true)}</div>
     <div class="notice-hero-copy"><div class="notice-kicker">VIETLOTT2 · KẾT QUẢ ĐỐI CHIẾU</div><h2>${title}</h2><p>${subtitle}</p></div>
@@ -2754,7 +2754,7 @@ ${body}
 }
 // Muốn dùng ảnh Thần Tài của riêng bạn: bỏ file thantai.png (nền trong suốt) vào repo, web tự dùng ảnh đó thay cho hình vẽ.
 (() => { const im = new Image(); im.onload = () => { window.TT_IMG = true; try { $("#mascotH").innerHTML = ttMascot(44); } catch (e) {} }; im.src = "thantai.png"; })();
-const TT_BLESS = ["Lộc đến, tài đến, vận may rước về!", "Tiền vô như nước — chúc bạn kỳ này thật vui!", "Thần Tài ghé thăm, ngày mới nhiều may mắn!", "Cầu được ước thấy, vạn sự như ý!", "Phát tài phát lộc, an khang thịnh vượng!"];
+const TT_BLESS = ["Đã hoàn tất tạo bộ số.", "Bộ số đã được tạo thành công.", "Đã hoàn tất quá trình sinh số.", "Dữ liệu bộ số đã sẵn sàng.", "Đã tạo xong bộ số theo cấu hình hiện tại."];
 let winRainRaf = 0;
 function coinRain(level) {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
