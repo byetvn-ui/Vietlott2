@@ -1349,6 +1349,71 @@ html:not([data-season="tet"]) .lc .nm{text-transform:none;font-weight:900;font-s
 html:not([data-season="tet"]) .pill,html:not([data-season="tet"]) .badge,html:not([data-season="tet"]) .foot,html:not([data-season="tet"]) .hlb .v{font-weight:700}
 html:not([data-season="tet"]) .ball,html:not([data-season="tet"]) .plus,html:not([data-season="tet"]) td.c,html:not([data-season="tet"]) .nums button,html:not([data-season="tet"]) .slot,html:not([data-season="tet"]) .wtab,html:not([data-season="tet"]) .tier b{font-variant-numeric:tabular-nums;font-weight:800}
 html:not([data-season="tet"]) th{font-weight:800;letter-spacing:.03em}
+
+/* Vietlott2 result notice redesign */
+#notif{align-items:center!important;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))!important}
+#notif .nbox{width:min(100%,560px)!important;max-height:min(88dvh,900px)!important;padding:16px!important;border-radius:24px!important;overscroll-behavior:contain}
+#notif .nbox::before{margin:-18px -18px 14px!important;padding:10px 8px!important;font-size:11px!important}
+#nbody{display:flex;flex-direction:column;gap:12px}
+.notice-hero{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--warmb);border-radius:18px;background:linear-gradient(120deg,var(--warm),var(--paper));min-width:0}
+.notice-hero.has-hit{background:linear-gradient(120deg,#fff0c8,#ffe2a1);border-color:#d5a13b}
+.notice-hero.no-hit{background:var(--paper);border-color:var(--line)}
+.notice-mascot{flex:0 0 76px;display:flex;align-items:center;justify-content:center}
+.notice-mascot .mascot{width:auto!important;height:78px!important;margin:0!important}
+.notice-hero-copy{min-width:0}.notice-kicker{font:800 10px/1.3 "Space Mono",monospace;letter-spacing:.07em;color:var(--mute);margin-bottom:4px}
+.notice-hero h2{font-size:clamp(17px,4.5vw,21px)!important;line-height:1.2;margin:0 0 5px!important;color:var(--red)!important}
+.notice-hero p{font-size:13px;line-height:1.4;margin:0;color:var(--ink)}
+.notice-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.notice-stat{background:var(--warm);border:1px solid var(--warmb);border-radius:13px;padding:9px 5px;text-align:center;min-width:0}
+.notice-stat strong{display:block;font:900 clamp(18px,5vw,23px)/1.15 "Nunito",sans-serif;color:var(--red)}
+.notice-stat span{display:block;margin-top:4px;font-size:10px;line-height:1.25;color:var(--mute);font-weight:800}
+.notice-section-label{font:900 11px "Space Mono",monospace;letter-spacing:.06em;color:var(--mute);padding:3px 2px}
+.notice-game{border:1px solid var(--line);border-radius:17px;padding:12px;background:var(--card);min-width:0}
+.notice-game.game-hit{border-color:#d4a13c;background:linear-gradient(145deg,rgba(255,224,157,.18),var(--card))}
+.notice-game-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.notice-game-head h3{font-size:17px!important;margin:0!important;color:var(--red)!important}
+.notice-game-head p{font-size:11px;color:var(--mute);margin:2px 0 0}
+.notice-status{flex:none;border-radius:999px;padding:4px 8px;font-size:10px;font-weight:900}
+.notice-status.status-hit{background:#dcf5e5;color:#176b3b}.notice-status.status-miss{background:var(--warm);color:var(--mute)}
+.notice-result-balls,.notice-ticket-balls{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-top:8px}
+.notice-result-meta{font-size:11px;color:var(--mute);margin-top:4px}
+.notice-section-state{font-size:12px;font-weight:900;margin-top:10px;padding:7px 9px;border-radius:10px}
+.notice-section-state.hit{background:#e7f7ec;color:#176b3b}.notice-section-state.miss{background:var(--warm);color:var(--mute)}
+.notice-ticket{border-top:1px dashed var(--line);padding:9px 0 2px;margin-top:7px}
+.notice-ticket-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--ink)}
+.notice-hit{font-weight:900;color:var(--red);white-space:nowrap}
+.notice-tier{font-size:11px;font-weight:800;color:var(--mute);margin-top:5px}
+.notice-best,.notice-more{font-size:11px;color:var(--mute);margin:7px 0 0}
+#notif #nclose{position:sticky;bottom:0}
+:root[data-theme="dark"] #notif .notice-hero.has-hit{background:linear-gradient(120deg,#49331a,#382418);border-color:#a9853e}
+:root[data-theme="dark"] #notif .notice-hero.no-hit{background:linear-gradient(145deg,#302019,#211510);border-color:#705238}
+:root[data-theme="dark"] #notif .notice-hero h2{color:#ffcb77!important}
+:root[data-theme="dark"] #notif .notice-hero p,:root[data-theme="dark"] #notif .notice-kicker{color:#e6cdb0}
+:root[data-theme="dark"] #notif .notice-stat{background:#3b291e;border-color:#705238}
+:root[data-theme="dark"] #notif .notice-stat strong{color:#ffcf75}
+:root[data-theme="dark"] #notif .notice-stat span,:root[data-theme="dark"] #notif .notice-result-meta,:root[data-theme="dark"] #notif .notice-tier,:root[data-theme="dark"] #notif .notice-best,:root[data-theme="dark"] #notif .notice-more{color:#d9c2a8}
+:root[data-theme="dark"] #notif .notice-game{background:linear-gradient(145deg,#302019,#211510);border-color:#705238}
+:root[data-theme="dark"] #notif .notice-game.game-hit{border-color:#a9853e}
+:root[data-theme="dark"] #notif .notice-game-head h3{color:#ff987c!important}
+:root[data-theme="dark"] #notif .notice-ticket-head{color:#f7e7d1}
+:root[data-theme="dark"] #notif .notice-section-state.hit{background:#173d2b;color:#a8efbf}
+:root[data-theme="dark"] #notif .notice-section-state.miss{background:#3b291e;color:#d9c2a8}
+@media(prefers-color-scheme:dark){
+ html:not([data-theme="light"]) #notif .notice-hero.has-hit{background:linear-gradient(120deg,#49331a,#382418);border-color:#a9853e}
+ html:not([data-theme="light"]) #notif .notice-hero.no-hit{background:linear-gradient(145deg,#302019,#211510);border-color:#705238}
+ html:not([data-theme="light"]) #notif .notice-hero h2{color:#ffcb77!important}
+ html:not([data-theme="light"]) #notif .notice-hero p,html:not([data-theme="light"]) #notif .notice-kicker{color:#e6cdb0}
+ html:not([data-theme="light"]) #notif .notice-stat{background:#3b291e;border-color:#705238}
+ html:not([data-theme="light"]) #notif .notice-stat strong{color:#ffcf75}
+ html:not([data-theme="light"]) #notif .notice-stat span,html:not([data-theme="light"]) #notif .notice-result-meta,html:not([data-theme="light"]) #notif .notice-tier,html:not([data-theme="light"]) #notif .notice-best,html:not([data-theme="light"]) #notif .notice-more{color:#d9c2a8}
+ html:not([data-theme="light"]) #notif .notice-game{background:linear-gradient(145deg,#302019,#211510);border-color:#705238}
+ html:not([data-theme="light"]) #notif .notice-game-head h3{color:#ff987c!important}
+ html:not([data-theme="light"]) #notif .notice-ticket-head{color:#f7e7d1}
+ html:not([data-theme="light"]) #notif .notice-section-state.hit{background:#173d2b;color:#a8efbf}
+ html:not([data-theme="light"]) #notif .notice-section-state.miss{background:#3b291e;color:#d9c2a8}
+}
+@media(max-width:390px){#notif .nbox{padding:13px!important}.notice-hero{padding:9px;gap:8px}.notice-mascot{flex-basis:62px}.notice-mascot .mascot{height:64px!important}.notice-stat{padding:8px 3px}.notice-stat span{font-size:9px}}
+
 </style>
 <link rel="stylesheet" href="tet-refresh.css?v=2">
 </head>
@@ -2413,14 +2478,29 @@ function noticeDraws(force) {   // các kỳ mới chưa báo (tối đa 3 kỳ/
   return out;
 }
 function noticeHtml(list) {
-  return list.map(({g, idx}) => {
-    const rep = drawReport(g, idx), r = rep.r, w = WD[new Date(r.d + "T00:00:00").getDay()], best = rep.items[0];
-    const row = it => `<div class="nrow"><div class="pc" style="font-size:14px"><b>${it.src}</b> · trúng <b>${it.hits}/${G[g].k}</b>${it.bonusHit ? (G[g].pickB ? " + số ĐB" : " + số phụ") : ""}</div><div class="flex" style="gap:4px;margin-top:4px">${it.n.map(v => ball(v, "sm" + (r.n.includes(v) ? " hit" : " miss"))).join("")}${it.b ? '<span class="plus">+</span>' + ball(it.b, "gold sm" + (r.b === it.b ? " hit" : " miss")) : ""}</div></div>`;
-    const body = rep.good.length
-      ? `<div class="hint" style="margin:8px 0 0;color:var(--red)"><b>🎯 ${rep.good.length} dãy trúng từ ${HIT_MIN} số trở lên:</b></div>${rep.good.slice(0, 12).map(row).join("")}${rep.good.length > 12 ? `<div class="hint">…và ${rep.good.length - 12} dãy nữa</div>` : ""}`
-      : `<div class="hint" style="margin:8px 0 0">Không dãy nào trùng từ ${HIT_MIN} số.${best ? ` Cao nhất: ${best.src} (${best.hits}/${G[g].k}).` : ""}</div>`;
-    return `<div style="margin-bottom:14px"><h3 style="margin:0;font-size:18px;color:var(--red)">🔔 ${G[g].name} · ${w} ${fmtDraw(r)} · kỳ #${kyNo(g, r, idx)}</h3><div class="flex" style="gap:5px;margin:8px 0 2px">${ballsHtml(r, "sm")}</div><div class="hint" style="margin:2px 0 0">${setInfo(r.n)}</div>${body}</div>`;
+  const reports = list.map(({g, idx}) => ({g, idx, rep: drawReport(g, idx)}));
+  const goodRows = reports.flatMap(({g, idx, rep}) => rep.good.map(it => ({g, idx, r: rep.r, it})));
+  const winningGames = new Set(goodRows.map(x => x.g));
+  const totalGood = goodRows.length;
+  const bestHit = goodRows.reduce((m, x) => Math.max(m, x.it.hits), 0);
+  const title = totalGood ? "Có dãy số trùng kết quả!" : "Đã có kết quả đối chiếu";
+  const subtitle = totalGood ? "Thần Tài gửi lời chúc may mắn — xem chi tiết từng dãy bên dưới." : "Kỳ này chưa ghi nhận dãy nào đạt ngưỡng đối chiếu từ " + HIT_MIN + " số.";
+  const header = `<section class="notice-hero ${totalGood ? "has-hit" : "no-hit"}">
+    <div class="notice-mascot">${ttMascot(74, true)}</div>
+    <div class="notice-hero-copy"><div class="notice-kicker">VIETLOTT2 · KẾT QUẢ ĐỐI CHIẾU</div><h2>${title}</h2><p>${subtitle}</p></div>
+  </section>
+  <div class="notice-summary"><div class="notice-stat"><strong>${winningGames.size}/${reports.length}</strong><span>trò có dãy trùng</span></div><div class="notice-stat"><strong>${totalGood}</strong><span>dãy đạt ngưỡng ≥ ${HIT_MIN}</span></div><div class="notice-stat"><strong>${bestHit ? bestHit + " số" : "—"}</strong><span>mức trùng cao nhất</span></div></div>`;
+  const sections = reports.map(({g, idx, rep}) => {
+    const r = rep.r, w = WD[new Date(r.d + "T00:00:00").getDay()], best = rep.items[0];
+    const row = it => {
+      const tier = tierFor(g, new Set(it.n), it.b, r);
+      const tierLabel = tier ? (TIERS(g).find(x => x[0] === tier)?.[1] || "Đạt điều kiện giải") : "Trùng số · cần đối chiếu";
+      return `<article class="notice-ticket"><div class="notice-ticket-head"><b>${it.src}</b><span class="notice-hit">${it.hits}/${G[g].k} số</span></div><div class="notice-ticket-balls">${it.n.map(v => ball(v, "sm" + (r.n.includes(v) ? " hit" : " miss"))).join("")}${it.b ? '<span class="plus">+</span>' + ball(it.b, "gold sm" + (r.b === it.b ? " hit" : " miss")) : ""}</div><div class="notice-tier">${tierLabel}${it.bonusHit ? " · trùng số phụ/ĐB" : ""}</div></article>`;
+    };
+    const body = rep.good.length ? `<div class="notice-section-state hit">🎯 ${rep.good.length} dãy trùng từ ${HIT_MIN} số trở lên</div>${rep.good.slice(0, 12).map(row).join("")}${rep.good.length > 12 ? `<p class="notice-more">…còn ${rep.good.length - 12} dãy khác</p>` : ""}` : `<div class="notice-section-state miss">Chưa có dãy đạt ngưỡng ${HIT_MIN} số.</div>${best ? `<div class="notice-best">Dãy gần nhất: <b>${best.src}</b> · ${best.hits}/${G[g].k} số.</div>` : ""}`;
+    return `<section class="notice-game ${rep.good.length ? "game-hit" : "game-miss"}"><div class="notice-game-head"><div><h3>${G[g].name}</h3><p>${w} ${fmtDraw(r)} · kỳ #${kyNo(g, r, idx)}</p></div><span class="notice-status ${rep.good.length ? "status-hit" : "status-miss"}">${rep.good.length ? "Có dãy trùng" : "Chưa trùng"}</span></div><div class="notice-result-balls">${ballsHtml(r, "sm")}</div><div class="notice-result-meta">${setInfo(r.n)}</div>${body}</section>`;
   }).join("");
+  return header + '<div class="notice-section-label">CHI TIẾT THEO TRÒ CHƠI</div>' + sections;
 }
 // Hiệu ứng pháo hoa/confetti: level 1 = trúng từ 3 số, level 2 = trúng cao (từ K-1 số trở lên)
 let fxRaf = 0;
@@ -2521,11 +2601,12 @@ function checkJackpotRain() {
 function showNotice(force) {
   const list = noticeDraws(force);
   if (!list.length) { if (force) toast("Chưa có kết quả để đối chiếu", true); return; }
-  $("#nbody").innerHTML = noticeHtml(list); $("#notif").hidden = false;
-  const lv = winLevel(list), box = $("#notif .nbox");
+  const lv = winLevel(list);
+  $("#nbody").innerHTML = noticeHtml(list);
+  $("#notif").hidden = false;
+  const box = $("#notif .nbox");
   box.classList.remove("pop", "jack"); void box.offsetWidth;
-  if (lv) { box.classList.add("pop"); if (lv > 1) box.classList.add("jack"); burst(lv); if (lv > 1) setTimeout(() => coinRain(2), 500);
-    $("#nbody").insertAdjacentHTML("afterbegin", `<div class="ttwin">${ttMascot(64, true)}<span>${ttLine(list)}</span></div>`); }
+  if (lv) { box.classList.add("pop"); if (lv > 1) box.classList.add("jack"); burst(lv); if (lv > 1) setTimeout(() => coinRain(2), 500); }
 }
 function closeNotice() { $("#notif").hidden = true; for (const g of GS) { const rows = rowsOf(g); if (rows.length) store("seen" + g, rk(rows[0])); } }
 function notifyTickets() { settleTally(); showNotice(false); }
