@@ -163,6 +163,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:800;color:var(--red)}
 .lc .wn summary{margin:3px 0;font-size:13px}
 .lc .nx{margin-top:2px;font-size:12px;padding-top:5px;border-top:1px dashed var(--line)}
 #fx{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;pointer-events:none!important;z-index:100002!important;display:block!important}
+#winFx{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;pointer-events:none!important;z-index:100003!important;display:block!important}
 .nbox.pop{animation:popin .45s cubic-bezier(.2,1.4,.4,1)}
 .nbox.jack{box-shadow:0 0 0 4px #ffc233,0 0 40px 8px rgba(255,170,0,.55)}
 @keyframes popin{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
@@ -1787,6 +1788,7 @@ html:not([data-season="tet"]) th{font-weight:800;letter-spacing:.03em}
 </div>
 <button class="fab" id="fab" aria-label="Lên đầu trang">▲</button>
 <canvas id="fx"></canvas>
+<canvas id="winFx" aria-hidden="true"></canvas>
 <div class="notif" id="notif" hidden role="dialog" aria-modal="true" aria-label="Thông báo kết quả"><div class="nbox"><div id="nbody"></div><button class="btn red" id="nclose" style="width:100%;margin-top:12px">Đã xem</button></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="winnerSplash" class="winner-splash" hidden role="status" aria-live="assertive"><div class="winner-splash-card"><button type="button" class="winner-splash-close" aria-label="Đóng">×</button><img src="thantai.png" alt="Thần Tài"><div class="winner-splash-kicker">VIETLOTT2 · CHÚC MỪNG</div><div class="winner-splash-title">TRÚNG THƯỞNG!</div><div class="winner-splash-tier" id="winnerSplashTier">Có dãy số trúng từ 3 số</div></div></div>
@@ -2753,23 +2755,68 @@ ${body}
 // Muốn dùng ảnh Thần Tài của riêng bạn: bỏ file thantai.png (nền trong suốt) vào repo, web tự dùng ảnh đó thay cho hình vẽ.
 (() => { const im = new Image(); im.onload = () => { window.TT_IMG = true; try { $("#mascotH").innerHTML = ttMascot(44); } catch (e) {} }; im.src = "thantai.png"; })();
 const TT_BLESS = ["Lộc đến, tài đến, vận may rước về!", "Tiền vô như nước — chúc bạn kỳ này thật vui!", "Thần Tài ghé thăm, ngày mới nhiều may mắn!", "Cầu được ước thấy, vạn sự như ý!", "Phát tài phát lộc, an khang thịnh vượng!"];
+let winRainRaf = 0;
 function coinRain(level) {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const cv = $("#fx"); if (!cv) return;
-  const dpr = Math.min(devicePixelRatio || 1, 2), W = cv.width = innerWidth * dpr, H = cv.height = innerHeight * dpr, c = cv.getContext("2d"), P = [];
-  const n = level > 1 ? 90 : 50;
-  for (let i = 0; i < n; i++) P.push({x: Math.random() * W, y: -Math.random() * H * 0.8, vy: (2 + Math.random() * 3) * dpr, vx: (Math.random() - .5) * dpr, r: (7 + Math.random() * 6) * dpr, ph: Math.random() * 6, sp: .08 + Math.random() * .1, env: Math.random() < 0.22});
-  cancelAnimationFrame(fxRaf); const t0 = performance.now();
-  const step = t => {
-    c.clearRect(0, 0, W, H); let alive = 0;
-    for (const p of P) { p.y += p.vy; p.x += p.vx; p.ph += p.sp; if (p.y > H + 30) continue; alive++;
-      c.save(); c.translate(p.x, p.y);
-      if (p.env) { c.rotate(Math.sin(p.ph) * .5); c.fillStyle = "#d9242b"; c.fillRect(-p.r * .7, -p.r, p.r * 1.4, p.r * 2); c.fillStyle = "#ffcb3a"; c.fillRect(-p.r * .7, -p.r * .2, p.r * 1.4, p.r * .3); }
-      else { c.scale(Math.abs(Math.cos(p.ph)) * .8 + .2, 1); c.beginPath(); c.arc(0, 0, p.r, 0, 7); c.fillStyle = "#ffcb3a"; c.fill(); c.lineWidth = 2 * dpr; c.strokeStyle = "#b8860b"; c.stroke(); c.beginPath(); c.arc(0, 0, p.r * .55, 0, 7); c.stroke(); }
-      c.restore(); }
-    if (t - t0 < 5200 && alive) fxRaf = requestAnimationFrame(step); else c.clearRect(0, 0, W, H);
+  const cv = $("#winFx"); if (!cv) return;
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  const W = innerWidth, H = innerHeight;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  cv.style.width = W + "px"; cv.style.height = H + "px";
+  const c = cv.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const count = level >= 3 ? 150 : level === 2 ? 105 : 72;
+  const envelopes = level >= 3 ? 58 : level === 2 ? 40 : 26;
+  const P = [];
+  for (let i = 0; i < count; i++) P.push({
+    kind: i < envelopes ? "envelope" : "coin",
+    x: Math.random() * W, y: -Math.random() * H * 1.1,
+    vy: 2.7 + Math.random() * (level >= 2 ? 3.6 : 2.8),
+    vx: (Math.random() - .5) * 1.5,
+    size: i < envelopes ? 13 + Math.random() * 7 : 9 + Math.random() * 7,
+    phase: Math.random() * 6.28, spin: (Math.random() - .5) * .16
+  });
+  cancelAnimationFrame(winRainRaf);
+  const t0 = performance.now();
+  const drawEnvelope = p => {
+    const w = p.size * 1.35, h = p.size * 1.05;
+    c.save(); c.translate(p.x, p.y); c.rotate(Math.sin(p.phase) * .28);
+    c.shadowColor = "rgba(0,0,0,.6)"; c.shadowBlur = 9; c.shadowOffsetY = 3;
+    c.fillStyle = "#c91524"; c.strokeStyle = "#ffe08a"; c.lineWidth = 1.8;
+    c.beginPath(); c.roundRect(-w/2, -h/2, w, h, 3); c.fill(); c.stroke();
+    c.shadowColor = "transparent"; c.fillStyle = "#f7c94d";
+    c.beginPath(); c.moveTo(-w/2, -h/2); c.lineTo(0, h*.12); c.lineTo(w/2, -h/2); c.closePath(); c.fill();
+    c.strokeStyle = "#fff0b8"; c.lineWidth = 1.1;
+    c.beginPath(); c.moveTo(-w*.34, h*.35); c.lineTo(0, -h*.02); c.lineTo(w*.34, h*.35); c.stroke();
+    c.restore();
   };
-  fxRaf = requestAnimationFrame(step);
+  const drawCoin = p => {
+    c.save(); c.translate(p.x, p.y);
+    c.scale(.72 + Math.abs(Math.cos(p.phase)) * .48, 1);
+    c.shadowColor = "rgba(0,0,0,.58)"; c.shadowBlur = 10; c.shadowOffsetY = 3;
+    const grad = c.createRadialGradient(-p.size*.35,-p.size*.4,1,0,0,p.size*1.2);
+    grad.addColorStop(0,"#fff6b0"); grad.addColorStop(.38,"#ffd84d"); grad.addColorStop(1,"#d98208");
+    c.beginPath(); c.arc(0,0,p.size,0,Math.PI*2); c.fillStyle=grad; c.fill();
+    c.lineWidth=2.2; c.strokeStyle="#fff0a0"; c.stroke();
+    c.shadowColor="transparent"; c.beginPath(); c.arc(0,0,p.size*.62,0,Math.PI*2);
+    c.lineWidth=1.5; c.strokeStyle="#9b5708"; c.stroke();
+    c.fillStyle="#8e4b08"; c.font="900 "+Math.max(10,p.size*.9)+"px system-ui";
+    c.textAlign="center"; c.textBaseline="middle"; c.fillText("福",0,.5);
+    c.restore();
+  };
+  const step = t => {
+    c.clearRect(0,0,W,H);
+    let alive=0;
+    for (const p of P) {
+      p.y += p.vy; p.x += p.vx + Math.sin(p.phase)*.55; p.phase += p.spin;
+      if (p.y > H + 35) continue;
+      alive++; c.globalAlpha=1;
+      if (p.kind==="envelope") drawEnvelope(p); else drawCoin(p);
+    }
+    c.globalAlpha=1;
+    if (t-t0 < 5600 && alive) winRainRaf=requestAnimationFrame(step);
+    else c.clearRect(0,0,W,H);
+  };
+  winRainRaf=requestAnimationFrame(step);
 }
 // Jackpot có người trúng → mưa tiền vàng (mỗi kỳ chỉ báo 1 lần trên máy này, chỉ với kỳ vừa quay)
 function checkJackpotRain() {
@@ -2777,7 +2824,7 @@ function checkJackpotRain() {
     const r = rowsOf(g)[0]; if (!r || !r.w) continue;
     const hit = [r.w.j1, r.w.j2].some(x => x && x[0] > 0);
     if (!hit || Date.now() - drawTs(r.d, r.h) > 36 * 3600e3 || store("jpseen" + g) === rk(r)) continue;
-    store("jpseen" + g, rk(r)); coinRain(2); toast(`🧧 ${G[g].name}: Jackpot có người trúng!`); break;
+    store("jpseen" + g, rk(r)); coinRain(3); toast(`🧧 ${G[g].name}: Jackpot có người trúng!`); break;
   }
 }
 function showNotice(force) {
@@ -2803,7 +2850,7 @@ function showNotice(force) {
     if (lv >= 2) box.classList.add("jack");
     burst(lv);
     showWinnerSplash(lv);
-    if (lv >= 2) setTimeout(() => coinRain(lv >= 3 ? 3 : 2), 500);
+    setTimeout(() => coinRain(lv), 250);
   }
 }
 function closeNotice() { $("#notif").hidden = true; for (const g of GS) { const rows = rowsOf(g); if (rows.length) store("seen" + g, rk(rows[0])); } }
@@ -2858,7 +2905,7 @@ async function init() {
     const level = Math.max(1, Math.min(3, Number(b.dataset.testWinner) || 1));
     burst(level);
     showWinnerSplash(level);
-    if (level >= 2) setTimeout(() => coinRain(level), 500);
+    setTimeout(() => coinRain(level), 250);
   };
   $("#range").onchange = e => { S.range = e.target.value; renderStats(); };
   $("#sort").onchange = e => { S.sort = e.target.value; renderStats(); };
