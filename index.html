@@ -1641,6 +1641,7 @@ html:not([data-season="tet"]) th{font-weight:800;letter-spacing:.03em}
       <button class="btn" type="button" data-tool="cageh">🧠 Lồng cầu hard</button>
       <button class="btn" type="button" data-tool="tally">🏆 Bộ đếm trúng giải</button>
       <button class="btn" type="button" data-tool="backup">💾 Sao lưu</button>
+      <button class="btn" type="button" data-tool="fxTest">🧪 Test hiệu ứng</button>
     </div>
     <div id="tool-cage">
   <div class="card" id="t-cage">
@@ -1678,6 +1679,18 @@ html:not([data-season="tet"]) th{font-weight:800;letter-spacing:.03em}
     <div class="flex" style="margin-top:8px"><button class="btn" id="bkImport" type="button">Nhập từ ô dán</button></div>
     <div class="hint" id="bkMsg"></div>
   </div>
+    </div>
+    <div id="tool-fxTest" hidden>
+      <div class="card" id="t-fxTest">
+        <h2 style="margin:0 0 6px">🧪 Test hiệu ứng trúng thưởng</h2>
+        <p class="hint">Chỉ mô phỏng hình ảnh để kiểm tra popup Thần Tài, pháo hoa và mưa vàng. Không tạo vé, không ghi lịch sử và không thay đổi kết quả xổ số.</p>
+        <div class="flex" style="gap:8px;flex-wrap:wrap">
+          <button class="btn red" type="button" data-test-winner="1">🎉 Test trúng 3 số</button>
+          <button class="btn gold" type="button" data-test-winner="2">✨ Test trúng 5 số</button>
+          <button class="btn" type="button" data-test-winner="3">🏆 Test trúng 6 số</button>
+        </div>
+        <div class="note"><b>Cấp hiệu ứng:</b> 3–4 số: pháo hoa cơ bản · 5 số: pháo hoa mạnh + mưa vàng · 6 số: pháo hoa Jackpot + mưa vàng. Popup tự đóng sau 3 giây.</div>
+      </div>
     </div>
     <div id="tool-tally" hidden>
   <div class="card" id="t-tally">
@@ -2448,8 +2461,8 @@ function renderTally() {
 
 /* ───────── Điều khiển chung ───────── */
 function setTool(t) {
-  S.tool = ["cage", "cageh", "tally", "backup"].includes(t) ? t : (S.tool || "cage");
-  for (const k of ["cage", "cageh", "tally", "backup"]) $("#tool-" + k).hidden = k !== S.tool;
+  S.tool = ["cage", "cageh", "tally", "backup", "fxTest"].includes(t) ? t : (S.tool || "cage");
+  for (const k of ["cage", "cageh", "tally", "backup", "fxTest"]) $("#tool-" + k).hidden = k !== S.tool;
   document.querySelectorAll("#toolSwitch [data-tool]").forEach(b => b.setAttribute("aria-pressed", b.dataset.tool === S.tool));
   if (S.tool === "cage") renderCage(); if (S.tool === "cageh") renderCageH(); if (S.tool === "tally") renderTally(); if (S.tool === "backup") bkInfo();
 }
@@ -2758,6 +2771,14 @@ async function init() {
   $("#tabs").onclick = e => { const b = e.target.closest(".tab"); if (b) setTab(b.dataset.t); };
   $("#densityToggle").onclick = () => setDensity(document.body.dataset.density === "full" ? "compact" : "full", true);
   $("#toolSwitch").onclick = e => { const b = e.target.closest("[data-tool]"); if (b) setTool(b.dataset.tool); };
+  $("#t-fxTest").onclick = e => {
+    const b = e.target.closest("[data-test-winner]");
+    if (!b) return;
+    const level = Math.max(1, Math.min(3, Number(b.dataset.testWinner) || 1));
+    burst(level);
+    showWinnerSplash(level);
+    if (level >= 2) setTimeout(() => coinRain(level), 500);
+  };
   $("#range").onchange = e => { S.range = e.target.value; renderStats(); };
   $("#sort").onchange = e => { S.sort = e.target.value; renderStats(); };
   $("#modes").onclick = e => { const b = e.target.closest(".mode"); if (b) { S.mode = b.dataset.m; renderStats(); } };
