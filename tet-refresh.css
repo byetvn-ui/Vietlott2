@@ -320,3 +320,238 @@ html[data-season="tet"][data-theme="dark"] .wn .wtab tr.hit td b {
 @media (prefers-reduced-motion: reduce) {
   #fx, #tetFxCanvas { display: none !important; }
 }
+
+
+/* ── SITE-WIDE TẾT CONTRAST AUDIT · 2026-12-09 ──
+   One semantic foreground system for light, dark and device-auto modes.
+   Keep this block last: it repairs legacy hard-coded foreground overrides. */
+
+/* Light Tết surfaces */
+html[data-season="tet"]:not([data-theme="dark"]) .card,
+html[data-season="tet"]:not([data-theme="dark"]) .tet-results,
+html[data-season="tet"]:not([data-theme="dark"]) .pickbox,
+html[data-season="tet"]:not([data-theme="dark"]) .ticket,
+html[data-season="tet"]:not([data-theme="dark"]) .xt,
+html[data-season="tet"]:not([data-theme="dark"]) .cgl,
+html[data-season="tet"]:not([data-theme="dark"]) .fold,
+html[data-season="tet"]:not([data-theme="dark"]) .secondary-detail,
+html[data-season="tet"]:not([data-theme="dark"]) .lc,
+html[data-season="tet"]:not([data-theme="dark"]) .nbox {
+  color: #40251b !important;
+}
+html[data-season="tet"]:not([data-theme="dark"]) .card .hint,
+html[data-season="tet"]:not([data-theme="dark"]) .card .dataline,
+html[data-season="tet"]:not([data-theme="dark"]) .card .rule,
+html[data-season="tet"]:not([data-theme="dark"]) .card .foot,
+html[data-season="tet"]:not([data-theme="dark"]) .card .pc,
+html[data-season="tet"]:not([data-theme="dark"]) .card th,
+html[data-season="tet"]:not([data-theme="dark"]) .card .hlb .v {
+  color: #80614c !important;
+}
+html[data-season="tet"]:not([data-theme="dark"]) .card td,
+html[data-season="tet"]:not([data-theme="dark"]) .card td small,
+html[data-season="tet"]:not([data-theme="dark"]) .card .note,
+html[data-season="tet"]:not([data-theme="dark"]) .card .tier,
+html[data-season="tet"]:not([data-theme="dark"]) .card .xt,
+html[data-season="tet"]:not([data-theme="dark"]) .card .cgl {
+  color: #40251b !important;
+}
+html[data-season="tet"]:not([data-theme="dark"]) .card .note {
+  background: #fff2d8 !important;
+  border: 1px solid #e2c58a !important;
+}
+html[data-season="tet"]:not([data-theme="dark"]) .card input,
+html[data-season="tet"]:not([data-theme="dark"]) .card select,
+html[data-season="tet"]:not([data-theme="dark"]) .card textarea,
+html[data-season="tet"]:not([data-theme="dark"]) .card .nums button {
+  color: #40251b !important;
+  background-color: #fffaf0 !important;
+  border-color: #d9b66b !important;
+}
+html[data-season="tet"]:not([data-theme="dark"]) .card .nums button[aria-pressed="true"],
+html[data-season="tet"]:not([data-theme="dark"]) .card .mode[aria-pressed="true"] {
+  color: #fff8e8 !important;
+  background: linear-gradient(135deg,#94111b,#c6262b 65%,#d6a13d) !important;
+}
+html[data-season="tet"]:not([data-theme="dark"]) .card .hlrow td {
+  color: #40251b !important;
+}
+
+/* Explicit dark Tết surfaces: all ordinary text inherits a warm, readable foreground. */
+html[data-season="tet"][data-theme="dark"] body,
+html[data-season="tet"][data-theme="dark"] .card,
+html[data-season="tet"][data-theme="dark"] .tet-results,
+html[data-season="tet"][data-theme="dark"] .pickbox,
+html[data-season="tet"][data-theme="dark"] .ticket,
+html[data-season="tet"][data-theme="dark"] .xt,
+html[data-season="tet"][data-theme="dark"] .cgl,
+html[data-season="tet"][data-theme="dark"] .fold,
+html[data-season="tet"][data-theme="dark"] .secondary-detail,
+html[data-season="tet"][data-theme="dark"] .lc,
+html[data-season="tet"][data-theme="dark"] .nbox {
+  color: #f5e8d8 !important;
+}
+html[data-season="tet"][data-theme="dark"] .card .hint,
+html[data-season="tet"][data-theme="dark"] .card .dataline,
+html[data-season="tet"][data-theme="dark"] .card .rule,
+html[data-season="tet"][data-theme="dark"] .card .foot,
+html[data-season="tet"][data-theme="dark"] .card .pc,
+html[data-season="tet"][data-theme="dark"] .card th,
+html[data-season="tet"][data-theme="dark"] .card .hlb .v,
+html[data-season="tet"][data-theme="dark"] .lc .nx {
+  color: #d8c2aa !important;
+}
+html[data-season="tet"][data-theme="dark"] .card td,
+html[data-season="tet"][data-theme="dark"] .card td small,
+html[data-season="tet"][data-theme="dark"] .card .note,
+html[data-season="tet"][data-theme="dark"] .card .tier,
+html[data-season="tet"][data-theme="dark"] .card .xt,
+html[data-season="tet"][data-theme="dark"] .card .cgl,
+html[data-season="tet"][data-theme="dark"] #stBody td,
+html[data-season="tet"][data-theme="dark"] #stBody td small,
+html[data-season="tet"][data-theme="dark"] #stBody td .pc,
+html[data-season="tet"][data-theme="dark"] .wtab td,
+html[data-season="tet"][data-theme="dark"] .wtab td b {
+  color: #f5e8d8 !important;
+}
+html[data-season="tet"][data-theme="dark"] .card .note {
+  background: linear-gradient(145deg,#302019,#241712) !important;
+  border: 1px solid #705238 !important;
+}
+html[data-season="tet"][data-theme="dark"] .card input,
+html[data-season="tet"][data-theme="dark"] .card select,
+html[data-season="tet"][data-theme="dark"] .card textarea,
+html[data-season="tet"][data-theme="dark"] .card .nums button {
+  color: #f5e8d8 !important;
+  background: #211713 !important;
+  border-color: #80613a !important;
+}
+html[data-season="tet"][data-theme="dark"] .card .nums button[aria-pressed="true"],
+html[data-season="tet"][data-theme="dark"] .card .mode[aria-pressed="true"],
+html[data-season="tet"][data-theme="dark"] .card .tab[aria-selected="true"],
+html[data-season="tet"][data-theme="dark"] .card .gp button[aria-pressed="true"] {
+  color: #fff8e8 !important;
+  background: linear-gradient(135deg,#94111b,#c6262b 65%,#9b712e) !important;
+}
+html[data-season="tet"][data-theme="dark"] .card .hl.most {
+  color: #ffe8d5 !important;
+  background: linear-gradient(135deg,#48201d,#351a17) !important;
+  border-color: #a94a3e !important;
+}
+html[data-season="tet"][data-theme="dark"] .card .hl.least {
+  color: #f8e8c7 !important;
+  background: linear-gradient(135deg,#302a1b,#252016) !important;
+  border-color: #88703b !important;
+}
+html[data-season="tet"][data-theme="dark"] .card .hl.gap {
+  color: #ffedbd !important;
+  background: linear-gradient(135deg,#413016,#302311) !important;
+  border-color: #a78336 !important;
+}
+html[data-season="tet"][data-theme="dark"] .card .hlrow td {
+  color: #40251b !important;
+  background: #f3dfaa !important;
+}
+html[data-season="tet"][data-theme="dark"] .tabs {
+  background: rgba(38,22,16,.97) !important;
+  border-color: #765631 !important;
+}
+html[data-season="tet"][data-theme="dark"] .tabs .tab {
+  color: #f7e7d1 !important;
+  background: linear-gradient(145deg,#352219,#241710) !important;
+  border-color: #654a31 !important;
+}
+html[data-season="tet"][data-theme="dark"] .tabs .tab[aria-selected="true"] {
+  color: #fff8e8 !important;
+  background: linear-gradient(135deg,#a40e19,#d82b27 62%,#e4a12d) !important;
+}
+html[data-season="tet"][data-theme="dark"] .tet-hero h1,
+html[data-season="tet"][data-theme="dark"] .tet-hero .tet-kicker,
+html[data-season="tet"][data-theme="dark"] .tet-hero .tet-subtitle,
+html[data-season="tet"][data-theme="dark"] .lc .lh .nm,
+html[data-season="tet"][data-theme="dark"] .lc .lh .dt {
+  color: #fff8e8 !important;
+}
+html[data-season="tet"][data-theme="dark"] a,
+html[data-season="tet"][data-theme="dark"] .card summary,
+html[data-season="tet"][data-theme="dark"] .card h3,
+html[data-season="tet"][data-theme="dark"] .card h4 {
+  color: #ffd18a !important;
+}
+
+/* Device-auto dark mode uses the exact same foreground and surface palette. */
+@media (prefers-color-scheme: dark) {
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) body,
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .card,
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .tet-results,
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .pickbox,
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .ticket,
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .xt,
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .cgl,
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .fold,
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .secondary-detail,
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .lc,
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .nbox {
+    color: #f5e8d8 !important;
+  }
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .card .hint,
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .card .dataline,
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .card .rule,
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .card .foot,
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .card .pc,
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .card th,
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .card .hlb .v,
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .lc .nx {
+    color: #d8c2aa !important;
+  }
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .card td,
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .card td small,
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .card .note,
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .wtab td,
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .wtab td b {
+    color: #f5e8d8 !important;
+  }
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .card .note {
+    background: linear-gradient(145deg,#302019,#241712) !important;
+    border-color: #705238 !important;
+  }
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .card input,
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .card select,
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .card textarea,
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .card .nums button {
+    color: #f5e8d8 !important;
+    background: #211713 !important;
+    border-color: #80613a !important;
+  }
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .card .nums button[aria-pressed="true"],
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .card .mode[aria-pressed="true"] {
+    color: #fff8e8 !important;
+    background: linear-gradient(135deg,#94111b,#c6262b 65%,#9b712e) !important;
+  }
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .tabs {
+    background: rgba(38,22,16,.97) !important;
+    border-color: #765631 !important;
+  }
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .tabs .tab {
+    color: #f7e7d1 !important;
+    background: linear-gradient(145deg,#352219,#241710) !important;
+    border-color: #654a31 !important;
+  }
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .tabs .tab[aria-selected="true"] {
+    color: #fff8e8 !important;
+    background: linear-gradient(135deg,#a40e19,#d82b27 62%,#e4a12d) !important;
+  }
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .tet-hero h1,
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .tet-hero .tet-kicker,
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .tet-hero .tet-subtitle,
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .lc .lh .nm,
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .lc .lh .dt {
+    color: #fff8e8 !important;
+  }
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) a,
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .card summary,
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .card h3,
+  html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) .card h4 {
+    color: #ffd18a !important;
+  }
+}
