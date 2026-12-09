@@ -67,9 +67,9 @@ class UIStructureTests(unittest.TestCase):
 
         # Popup mobile uses the actual #notif .nbox override (multi-line CSS).
         # Check declarations rather than relying on one exact minified string.
-        nbox = re.search(r"#notif\\s+\\.nbox\\s*\\{([^}]*)\\}", html)
+        nbox = re.search(r"#notif\s+\.nbox\s*\{([^}]*)\}", html)
         self.assertIsNotNone(nbox, "Missing mobile popup overflow rule for #notif .nbox")
-        declarations = re.sub(r"\\s+", "", nbox.group(1)).lower()
+        declarations = re.sub(r"\s+", "", nbox.group(1)).lower()
         self.assertIn("overflow-x:hidden!important", declarations)
         self.assertIn("touch-action:pan-y!important", declarations)
         self.assertIn("min-width:0!important", declarations)
