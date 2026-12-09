@@ -230,27 +230,32 @@
     const history = evaluated.length ? evaluated.map(record => {
       const title = '<label class="lab-history-row"><input class="lab-history-select" type="checkbox" value="' + esc(record.item.key) + '"><b>Kỳ ' + drawLabel(record.item.target_draw) + '</b></label>';
       const resultLine = record.draw
-        ? '<p class="hint">Kết quả thực tế: ' + record.draw.n.map(n => '<span class="ball sm">' + esc(n) + '</span>').join(" ") +
-          (record.draw.b != null ? ' <b>+ ' + esc(record.draw.b) + '</b>' : '') + '</p>'
+        ? '<p class="hint">Kết quả thực tế: ' + record.draw.n.map(n => '<span class="ball sm">' + esc(String(n).padStart(2, "0")) + '</span>').join(" ") +
+          (record.draw.b != null ? ' <span class="plus">+</span> <span class="ball sm gold">' + esc(String(record.draw.b).padStart(2, "0")) + '</span>' : '') + '</p>'
         : '<p class="hint">Đang chờ kết quả · 5 bộ đã khóa được lưu bên dưới.</p>';
-      const rows = record.item.tickets.map((ticket,index) => {
+      const pad2 = n => String(n).padStart(2, "0");
+      const drawSet = record.draw ? new Set(record.draw.n) : null;
+      const max = game === "535" ? 5 : 6;
+      const lines = record.item.tickets.map((ticket,index) => {
         const outcome = record.draw ? record.tickets[index] : null;
-        const balls = (ticket.numbers || []).map(number =>
-          '<span class="ball sm">' + esc(number) + '</span>'
-        ).join(" ");
-        const bonus = game === "535" && ticket.bonus != null
-          ? ' <b>+</b> <span class="ball sm gold">' + esc(ticket.bonus) + '</span>' : "";
-        return '<tr><td>' + esc(ticket.label || ("Bộ " + (index + 1))) + '</td><td><div class="balls">' + balls + bonus + '</div></td><td>' +
-          (outcome ? outcome.hits.length + '/' + (game === "535" ? 5 : 6) : "—") +
-          '</td><td>' + (outcome ? (outcome.specialHit ? "Có" : "Không") : "Chưa quay") +
-          '</td><td>' + (outcome ? esc(outcome.label) : "Đang chờ kết quả") + '</td></tr>';
+        const main = (ticket.numbers || []).slice().sort((x, y) => x - y);
+        let balls = main.map(n => '<span class="ball sm' + (drawSet ? (drawSet.has(n) ? " hit" : " miss") : "") + '">' + esc(pad2(n)) + '</span>').join("");
+        if (game === "535" && ticket.bonus != null) {
+          balls += '<span class="plus">+</span><span class="ball sm gold' + (record.draw ? (ticket.bonus === record.draw.b ? " hit" : " miss") : "") + '">' + esc(pad2(ticket.bonus)) + '</span>';
+        }
+        const info = outcome
+          ? '<div class="pc">Trúng ' + outcome.hits.length + '/' + max +
+            (outcome.specialHit ? ' + ' + (game === "535" ? "ĐB" : "phụ") : '') +
+            (outcome.tier ? ' · ' + esc(outcome.label) : ' · Không trúng giải') + '</div>'
+          : '<div class="pc">Đang chờ kết quả</div>';
+        return '<div style="margin:8px 0"><div class="hint"><b>Dãy ' + (index + 1) + '</b></div>' +
+          '<div class="flex" style="gap:5px;flex-wrap:wrap">' + balls + '</div>' + info + '</div>';
       }).join("");
       return '<div class="note">' + title + resultLine +
-        '<p><b>5 dãy dự đoán đã khóa</b></p><div class="table-scroll"><table><thead><tr><th>Bộ v3</th><th>Dãy số đã khóa</th><th>Số chính</th><th>ĐB / phụ</th><th>Phân loại</th></tr></thead><tbody>' +
-        rows + '</tbody></table></div></div>';
+        '<p><b>5 dãy dự đoán đã khóa</b></p>' + lines + '</div>';
     }).join("") : '<p class="hint">Chưa có dự đoán nào được khóa trên thiết bị này.</p>';
     const historyTools = evaluated.length
-      ? '<div class="tl lab-history-tools"><label><input id="labV3SelectAll" type="checkbox"> Chọn tất cả</label><button class="btn" id="labV3DeleteSelected" type="button">🗑️ Xóa mục đã chọn</button></div><p class="hint">Đang lưu tối đa 40 kỳ cho mỗi trò chơi. Khi vượt giới hạn, lịch sử cũ nhất tự động bị xóa.</p>'
+      ? '<div class="tl lab-history-tools" style="flex-wrap:wrap;gap:8px"><label style="white-space:nowrap"><input id="labV3SelectAll" type="checkbox"> Chọn tất cả</label><button class="btn" id="labV3DeleteSelected" type="button">🗑️ Xóa mục đã chọn</button></div><p class="hint">Đang lưu tối đa 40 kỳ cho mỗi trò chơi. Khi vượt giới hạn, lịch sử cũ nhất tự động bị xóa.</p>'
       : "";
     node.innerHTML = '<div class="note"><div class="tl"><b>Kỳ mục tiêu: ' + drawLabel(data.target_draw) +
       '</b>' + lockButton + '</div><p class="hint">' + lockMessage +
