@@ -1032,6 +1032,26 @@ body {
   }
 }
 
+
+
+/* HOTFIX 2026-12-09: prevent the result modal from becoming a second
+   horizontal scroll surface on iOS. Data tables retain their own .table-scroll. */
+@media (max-width:680px) {
+  html, body { overflow-x: clip !important; }
+  .notif { overflow-x: clip !important; }
+  .nbox {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior-x: none !important;
+  }
+  .nbox > *, .nrow, .ttwin { min-width: 0; max-width: 100%; }
+  .nrow { overflow-wrap: anywhere; }
+  .winner-splash-card { min-width: 0; max-width: 100%; }
+  .winner-splash-title { overflow-wrap: anywhere; }
+}
+
 </style>
 
 <style id="tet-fixes-v5c">
