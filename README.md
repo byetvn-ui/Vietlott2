@@ -1,4 +1,4 @@
-# Vietlott2 — dữ liệu, thống kê, kiểm định và dự đoán tham khảo
+# Vietlott2 — nền tảng dữ liệu, phân tích thống kê, dự báo mô hình và kiểm định
 
 Website tĩnh chạy trên GitHub Pages, bot Python chạy qua GitHub Actions. Dự án xử lý riêng ba game:
 
@@ -6,7 +6,7 @@ Website tĩnh chạy trên GitHub Pages, bot Python chạy qua GitHub Actions. D
 - **Mega 6/45** — 6 số chính.
 - **Lotto 5/35** — 5 số chính và 1 số đặc biệt trong 1–12; số đặc biệt có thể trùng số chính; quay 13h và 21h mỗi ngày.
 
-Đây là dự án cá nhân, không phải website chính thức của Vietlott. Dự đoán chỉ mang tính tham khảo/giải trí.
+Đây là dự án cá nhân, không phải website chính thức của Vietlott. Hệ thống cung cấp phân tích dữ liệu lịch sử, dự báo theo mô hình và kiểm định bằng backtest. Kết quả lịch sử không bảo đảm hiệu quả ở kỳ quay tương lai; mọi tổ hợp hợp lệ của cùng game có xác suất cơ bản như nhau.
 
 ## Các thành phần
 
