@@ -205,6 +205,47 @@ html[data-season="tet"][data-theme="dark"] h2 { color: #ffd18a !important; }
   }
 }
 
+/* Statistics ranking contrast: count/period/gap values were inheriting dark
+   legacy text colors on the dark Tết panel. Keep all ranking data readable. */
+html[data-season="tet"][data-theme="dark"] #stBody td,
+html[data-season="tet"][data-theme="dark"] #stBody td.c,
+html[data-season="tet"][data-theme="dark"] #stBody td.c small,
+html[data-season="tet"][data-theme="dark"] #stBody td.c .pc,
+html[data-season="tet"][data-theme="dark"] #stBody td.rk,
+html[data-season="tet"][data-theme="dark"] #hls .hlb .v {
+  color: #f5e8d8 !important;
+}
+html[data-season="tet"][data-theme="dark"] #stBody td.c .pc,
+html[data-season="tet"][data-theme="dark"] #stBody td.c small {
+  color: #d8c2aa !important;
+}
+html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) #stBody td,
+html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) #stBody td.c,
+html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) #stBody td.c small,
+html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) #stBody td.c .pc,
+html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) #stBody td.rk,
+html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) #hls .hlb .v {
+  color: #f5e8d8 !important;
+}
+html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) #stBody td.c .pc,
+html[data-season="tet"]:not([data-theme="light"]):not([data-theme="dark"]) #stBody td.c small {
+  color: #d8c2aa !important;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-season="tet"]:not([data-theme="light"]) #stBody td,
+  html[data-season="tet"]:not([data-theme="light"]) #stBody td.c,
+  html[data-season="tet"]:not([data-theme="light"]) #stBody td.c small,
+  html[data-season="tet"]:not([data-theme="light"]) #stBody td.c .pc,
+  html[data-season="tet"]:not([data-theme="light"]) #stBody td.rk,
+  html[data-season="tet"]:not([data-theme="light"]) #hls .hlb .v {
+    color: #f5e8d8 !important;
+  }
+  html[data-season="tet"]:not([data-theme="light"]) #stBody td.c .pc,
+  html[data-season="tet"]:not([data-theme="light"]) #stBody td.c small {
+    color: #d8c2aa !important;
+  }
+}
+
 /* Comprehensive Tết contrast repair: hero title, draw metadata and jackpot.
    Explicitly override legacy dark text rules that were applied on dark/red surfaces. */
 html[data-season="tet"] .tet-hero h1,
