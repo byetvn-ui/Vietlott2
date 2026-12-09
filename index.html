@@ -2571,13 +2571,13 @@ function burst(level) {
   const cv = $("#fx"); if (!cv) return;
   const dpr = Math.min(devicePixelRatio || 1, 2), W = cv.width = innerWidth * dpr, H = cv.height = innerHeight * dpr, c = cv.getContext("2d");
   const cols = ["#ff3b30", "#ffc233", "#22a35a", "#3a78de", "#ff7ab6", "#fff"], P = [];
-  const shots = level > 1 ? 6 : 3, per = level > 1 ? 46 : 34;
+  const shots = level >= 3 ? 9 : level === 2 ? 6 : 3, per = level >= 3 ? 64 : level === 2 ? 46 : 34;
   for (let k = 0; k < shots; k++) setTimeout(() => {
     const x = (0.15 + Math.random() * 0.7) * W, y = (0.2 + Math.random() * 0.3) * H;
     for (let i = 0; i < per; i++) { const a = Math.PI * 2 * i / per + Math.random() * 0.2, v = (3 + Math.random() * 6) * dpr;
       P.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 2 * dpr, life: 1, col: cols[(Math.random() * cols.length) | 0], r: (2 + Math.random() * 3) * dpr, star: Math.random() < 0.15}); }
   }, k * 260);
-  for (let i = 0; i < (level > 1 ? 120 : 60); i++) P.push({x: Math.random() * W, y: -Math.random() * H * 0.4, vx: (Math.random() - .5) * 2 * dpr, vy: (2 + Math.random() * 3) * dpr, life: 1.6, col: cols[(Math.random() * cols.length) | 0], r: (3 + Math.random() * 4) * dpr, rect: true, rot: Math.random() * 6});
+  for (let i = 0; i < (level >= 3 ? 220 : level === 2 ? 120 : 60); i++) P.push({x: Math.random() * W, y: -Math.random() * H * 0.4, vx: (Math.random() - .5) * 2 * dpr, vy: (2 + Math.random() * 3) * dpr, life: 1.6, col: cols[(Math.random() * cols.length) | 0], r: (3 + Math.random() * 4) * dpr, rect: true, rot: Math.random() * 6});
   cancelAnimationFrame(fxRaf); const t0 = performance.now();
   const step = t => {
     c.clearRect(0, 0, W, H);
