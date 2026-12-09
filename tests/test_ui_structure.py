@@ -76,5 +76,16 @@ class UIStructureTests(unittest.TestCase):
         self.assertTrue(any("min-width:0!important" in rule for rule in declarations))
 
 
+    def test_winning_red_envelopes_and_coin_rain_are_foreground_for_all_tiers(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<canvas id="winFx" aria-hidden="true"></canvas>', html)
+        self.assertRegex(html, r"#winFx\{[^}]*z-index:100003!important")
+        self.assertIn('const cv = $("#winFx");', html)
+        self.assertIn('setTimeout(() => coinRain(lv), 250);', html)
+        self.assertIn('setTimeout(() => coinRain(level), 250);', html)
+        self.assertIn('coinRain(3);', html)
+        self.assertIn('kind: i < envelopes ? "envelope" : "coin"', html)
+
+
 if __name__ == "__main__":
     unittest.main()
