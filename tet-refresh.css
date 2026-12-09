@@ -205,6 +205,37 @@ html[data-season="tet"][data-theme="dark"] h2 { color: #ffd18a !important; }
   }
 }
 
+/* Contrast fix: prize-winner tables must remain readable in both themes.
+   The table sits inside dark Tết cards, so never inherit a low-contrast fixed color. */
+html[data-season="tet"] .wn .wtab,
+html[data-season="tet"] .wn .wtab td,
+html[data-season="tet"] .wn .wtab td b,
+html[data-season="tet"] .wn .pc {
+  color: var(--ink) !important;
+}
+html[data-season="tet"] .wn .wtab th {
+  color: var(--mute) !important;
+}
+html[data-season="tet"][data-theme="dark"] .wn .wtab tr.hit td,
+html[data-season="tet"][data-theme="dark"] .wn .wtab tr.hit td b {
+  color: #ffd18a !important;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-season="tet"]:not([data-theme="light"]) .wn .wtab,
+  html[data-season="tet"]:not([data-theme="light"]) .wn .wtab td,
+  html[data-season="tet"]:not([data-theme="light"]) .wn .wtab td b,
+  html[data-season="tet"]:not([data-theme="light"]) .wn .pc {
+    color: #f3e7d8 !important;
+  }
+  html[data-season="tet"]:not([data-theme="light"]) .wn .wtab th {
+    color: #c5b39f !important;
+  }
+  html[data-season="tet"]:not([data-theme="light"]) .wn .wtab tr.hit td,
+  html[data-season="tet"]:not([data-theme="light"]) .wn .wtab tr.hit td b {
+    color: #ffd18a !important;
+  }
+}
+
 /* Respect reduced motion and mobile browser viewport behavior. */
 @media (max-width: 680px) {
   html[data-season="tet"] body,
