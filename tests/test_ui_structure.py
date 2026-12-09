@@ -64,8 +64,15 @@ class UIStructureTests(unittest.TestCase):
         sw = (ROOT / "sw.js").read_text(encoding="utf-8")
         self.assertIn('const C = "vietlott-v12"', sw)
         self.assertIn('"v3_lab.js"', sw)
-        self.assertIn(".nbox{overflow-x:hidden!important;overflow-y:auto!important}", html)
 
+        # Popup mobile uses the actual #notif .nbox override (multi-line CSS).
+        # Check declarations rather than relying on one exact minified string.
+        nbox = re.search(r"#notif\\s+\\.nbox\\s*\\{([^}]*)\\}", html)
+        self.assertIsNotNone(nbox, "Missing mobile popup overflow rule for #notif .nbox")
+        declarations = re.sub(r"\\s+", "", nbox.group(1)).lower()
+        self.assertIn("overflow-x:hidden!important", declarations)
+        self.assertIn("touch-action:pan-y!important", declarations)
+        self.assertIn("min-width:0!important", declarations)
 
 
 if __name__ == "__main__":
