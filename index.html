@@ -166,6 +166,26 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:800;color:var(--red)}
 .nbox.pop{animation:popin .45s cubic-bezier(.2,1.4,.4,1)}
 .nbox.jack{box-shadow:0 0 0 4px #ffc233,0 0 40px 8px rgba(255,170,0,.55)}
 @keyframes popin{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+ 
+/* Winner celebration splash: 3 seconds, one trigger per new draw. */
+.winner-splash{position:fixed;inset:0;z-index:100001;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(22,5,7,.84);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.winner-splash[hidden]{display:none!important}
+.winner-splash-card{position:relative;width:min(100%,560px);overflow:hidden;text-align:center;padding:20px 18px 22px;border:2px solid #f4cf70;border-radius:24px;background:radial-gradient(ellipse at 50% 0%,#7f1a12 0%,#3b100d 56%,#210b09 100%);box-shadow:0 0 0 5px rgba(255,211,105,.18),0 0 55px rgba(255,177,43,.55);color:#fff1c9}
+.winner-splash-card:before,.winner-splash-card:after{content:"✦  ✧  ✦  ✧  ✦";display:block;color:#ffd66e;letter-spacing:.7em;font-size:18px;text-shadow:0 0 14px #ffbd3f}
+.winner-splash-card img{display:block;width:min(42%,190px);max-height:210px;object-fit:contain;margin:10px auto 5px;filter:drop-shadow(0 8px 18px rgba(255,194,61,.5))}
+.winner-splash-kicker{font:900 11px/1.4 system-ui,sans-serif;letter-spacing:.18em;color:#ffe3a0}
+.winner-splash-title{margin:5px 0;font:1000 clamp(27px,7vw,44px)/1.08 system-ui,sans-serif;color:#ffdc76;text-shadow:0 3px 0 #9c3711,0 0 20px rgba(255,192,54,.75)}
+.winner-splash-tier{margin-top:9px;font-weight:900;color:#fff3d7}
+.winner-splash-close{position:absolute;right:10px;top:10px;width:38px;height:38px;border:2px solid #ffdc76;border-radius:50%;background:#b20f1c;color:#fff;font-size:27px;line-height:1;z-index:2}
+.winner-splash[data-level="2"] .winner-splash-card{box-shadow:0 0 0 5px rgba(255,211,105,.24),0 0 75px rgba(255,190,54,.75)}
+.winner-splash[data-level="2"] .winner-splash-card img{filter:drop-shadow(0 0 22px #ffe27a) drop-shadow(0 8px 16px rgba(255,194,61,.6))}
+.winner-splash[data-level="3"] .winner-splash-card{border-color:#fff0a8;box-shadow:0 0 0 6px rgba(255,236,153,.32),0 0 100px 20px rgba(255,193,48,.85)}
+.winner-splash[data-level="3"] .winner-splash-card img{filter:drop-shadow(0 0 30px #fff0a8) drop-shadow(0 8px 18px #ffb62e)}
+.winner-splash.show .winner-splash-card{animation:winnerSplashIn .5s cubic-bezier(.18,1.45,.42,1)}
+@keyframes winnerSplashIn{0%{transform:scale(.72) translateY(24px);opacity:0}100%{transform:scale(1) translateY(0);opacity:1}}
+@media(max-width:420px){.winner-splash{padding:12px}.winner-splash-card{padding:17px 12px 18px;border-radius:20px}.winner-splash-card img{width:min(46%,160px);max-height:170px}.winner-splash-card:before,.winner-splash-card:after{letter-spacing:.4em;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.winner-splash.show .winner-splash-card{animation:none}}
+
 @media(prefers-reduced-motion:reduce){.nbox.pop{animation:none}}
 /* ═════════ GIAO DIỆN VÉ SỐ · sáng / tối ═════════ */
 :root{
@@ -1675,6 +1695,7 @@ html:not([data-season="tet"]) th{font-weight:800;letter-spacing:.03em}
 <canvas id="fx"></canvas>
 <div class="notif" id="notif" hidden role="dialog" aria-modal="true" aria-label="Thông báo kết quả"><div class="nbox"><div id="nbody"></div><button class="btn red" id="nclose" style="width:100%;margin-top:12px">Đã xem</button></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="winnerSplash" class="winner-splash" hidden role="status" aria-live="assertive"><div class="winner-splash-card"><button type="button" class="winner-splash-close" aria-label="Đóng">×</button><img src="thantai.png" alt="Thần Tài"><div class="winner-splash-kicker">VIETLOTT2 · CHÚC MỪNG</div><div class="winner-splash-title">TRÚNG THƯỞNG!</div><div class="winner-splash-tier" id="winnerSplashTier">Có dãy số trúng từ 3 số</div></div></div>
 
 <script src="data.js" onerror="void 0"></script>
 
@@ -2550,13 +2571,13 @@ function burst(level) {
   const cv = $("#fx"); if (!cv) return;
   const dpr = Math.min(devicePixelRatio || 1, 2), W = cv.width = innerWidth * dpr, H = cv.height = innerHeight * dpr, c = cv.getContext("2d");
   const cols = ["#ff3b30", "#ffc233", "#22a35a", "#3a78de", "#ff7ab6", "#fff"], P = [];
-  const shots = level > 1 ? 6 : 3, per = level > 1 ? 46 : 34;
+  const shots = level >= 3 ? 9 : level === 2 ? 6 : 3, per = level >= 3 ? 64 : level === 2 ? 46 : 34;
   for (let k = 0; k < shots; k++) setTimeout(() => {
     const x = (0.15 + Math.random() * 0.7) * W, y = (0.2 + Math.random() * 0.3) * H;
     for (let i = 0; i < per; i++) { const a = Math.PI * 2 * i / per + Math.random() * 0.2, v = (3 + Math.random() * 6) * dpr;
       P.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 2 * dpr, life: 1, col: cols[(Math.random() * cols.length) | 0], r: (2 + Math.random() * 3) * dpr, star: Math.random() < 0.15}); }
   }, k * 260);
-  for (let i = 0; i < (level > 1 ? 120 : 60); i++) P.push({x: Math.random() * W, y: -Math.random() * H * 0.4, vx: (Math.random() - .5) * 2 * dpr, vy: (2 + Math.random() * 3) * dpr, life: 1.6, col: cols[(Math.random() * cols.length) | 0], r: (3 + Math.random() * 4) * dpr, rect: true, rot: Math.random() * 6});
+  for (let i = 0; i < (level >= 3 ? 220 : level === 2 ? 120 : 60); i++) P.push({x: Math.random() * W, y: -Math.random() * H * 0.4, vx: (Math.random() - .5) * 2 * dpr, vy: (2 + Math.random() * 3) * dpr, life: 1.6, col: cols[(Math.random() * cols.length) | 0], r: (3 + Math.random() * 4) * dpr, rect: true, rot: Math.random() * 6});
   cancelAnimationFrame(fxRaf); const t0 = performance.now();
   const step = t => {
     c.clearRect(0, 0, W, H);
@@ -2586,9 +2607,35 @@ function ttLine(list) {
   return best < 0 ? "Thần Tài ghé thăm rồi!" : TT_LINES[TT_RANK[best]];
 }
 function winLevel(list) {
+  // Cấp hiệu ứng dựa trên số CHÍNH trùng trên từng vé: 3–4, 5, 6.
+  // 5/35 tối đa 5 số chính nên cấp cao nhất của game này là cấp 2.
   let lv = 0;
-  for (const {g, idx} of list) for (const it of drawReport(g, idx).good) lv = Math.max(lv, it.hits >= G[g].k - 1 ? 2 : 1);
+  for (const {g, idx} of list) {
+    const rep = drawReport(g, idx);
+    for (const it of rep.good) {
+      const h = it.hits;
+      const tier = h >= 6 ? 3 : h >= 5 ? 2 : h >= 3 ? 1 : 0;
+      lv = Math.max(lv, tier);
+    }
+  }
   return lv;
+}
+function showWinnerSplash(level) {
+  const el = $("#winnerSplash");
+  if (!el || !level) return;
+  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const label = level >= 3 ? "6 số trùng · Hiệu ứng Jackpot" : level === 2 ? "5 số trùng · Đại cát đại lợi" : "3–4 số trùng · Thần Tài ghé thăm";
+  $("#winnerSplashTier").textContent = label;
+  el.dataset.level = String(level);
+  el.hidden = false;
+  const close = () => { el.hidden = true; clearTimeout(el._hideTimer); };
+  el.querySelector(".winner-splash-close").onclick = close;
+  el.onclick = e => { if (e.target === el) close(); };
+  clearTimeout(el._hideTimer);
+  el._hideTimer = setTimeout(close, 3000);
+  if (!reduced) {
+    el.classList.remove("show"); void el.offsetWidth; el.classList.add("show");
+  } else el.classList.remove("show");
 }
 /* ───────── Thần Tài: linh vật, lời chúc, mưa tiền vàng ───────── */
 function ttMascot(size = 40, full = false) {
@@ -2643,11 +2690,27 @@ function showNotice(force) {
   const list = noticeDraws(force);
   if (!list.length) { if (force) toast("Chưa có kết quả để đối chiếu", true); return; }
   const lv = winLevel(list);
+  // Chỉ phát hiệu ứng khi phát hiện kỳ mới; mở lại popup hoặc cuộn trang không phát lại.
+  let freshWin = false;
+  if (!force && lv) {
+    for (const {g, idx} of list) {
+      const rep = drawReport(g, idx);
+      if (!rep.good.length) continue;
+      const key = "ttSplashSeen:" + g + ":" + rk(rep.r);
+      if (!store(key)) { store(key, true); freshWin = true; }
+    }
+  }
   $("#nbody").innerHTML = noticeHtml(list);
   $("#notif").hidden = false;
   const box = $("#notif .nbox");
   box.classList.remove("pop", "jack"); void box.offsetWidth;
-  if (lv) { box.classList.add("pop"); if (lv > 1) box.classList.add("jack"); burst(lv); if (lv > 1) setTimeout(() => coinRain(2), 500); }
+  if (freshWin && lv) {
+    box.classList.add("pop");
+    if (lv >= 2) box.classList.add("jack");
+    burst(lv);
+    showWinnerSplash(lv);
+    if (lv >= 2) setTimeout(() => coinRain(lv >= 3 ? 3 : 2), 500);
+  }
 }
 function closeNotice() { $("#notif").hidden = true; for (const g of GS) { const rows = rowsOf(g); if (rows.length) store("seen" + g, rk(rows[0])); } }
 function notifyTickets() { settleTally(); showNotice(false); }
