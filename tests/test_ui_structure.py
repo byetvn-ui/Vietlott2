@@ -62,8 +62,9 @@ class UIStructureTests(unittest.TestCase):
         self.assertNotIn("legacy_method_comparison", v3_lab)
         self.assertIn('id="labV3Tracker"', html)
         sw = (ROOT / "sw.js").read_text(encoding="utf-8")
-        self.assertIn('const C = "vietlott-v11"', sw)
+        self.assertIn('const C = "vietlott-v12"', sw)
         self.assertIn('"v3_lab.js"', sw)
+        self.assertIn(".nbox{overflow-x:hidden!important;overflow-y:auto!important}", html)
 
 
 
