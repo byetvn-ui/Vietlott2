@@ -205,6 +205,41 @@ html[data-season="tet"][data-theme="dark"] h2 { color: #ffd18a !important; }
   }
 }
 
+/* Comprehensive Tết contrast repair: hero title, draw metadata and jackpot.
+   Explicitly override legacy dark text rules that were applied on dark/red surfaces. */
+html[data-season="tet"] .tet-hero h1,
+html[data-season="tet"] .tet-hero h1 *,
+html[data-season="tet"] .tet-hero .tet-subtitle {
+  color: #fff8e8 !important;
+  text-shadow: 0 2px 0 #8f1710, 0 4px 12px rgba(0,0,0,.45) !important;
+}
+html[data-season="tet"] .lc .lh .nm,
+html[data-season="tet"] .lc .lh .dt {
+  color: #fff8e8 !important;
+}
+html[data-season="tet"]:not([data-theme="dark"]) .lc > .dt,
+html[data-season="tet"]:not([data-theme="dark"]) .lc > .dt b {
+  color: #684a36 !important;
+}
+html[data-season="tet"]:not([data-theme="dark"]) .hrow .dt,
+html[data-season="tet"]:not([data-theme="dark"]) .hrow .dt b {
+  color: #684a36 !important;
+}
+html[data-season="tet"][data-theme="dark"] .lc > .dt,
+html[data-season="tet"][data-theme="dark"] .lc > .dt b,
+html[data-season="tet"][data-theme="dark"] .hrow .dt,
+html[data-season="tet"][data-theme="dark"] .hrow .dt b {
+  color: #f3e7d8 !important;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-season="tet"]:not([data-theme="light"]) .lc > .dt,
+  html[data-season="tet"]:not([data-theme="light"]) .lc > .dt b,
+  html[data-season="tet"]:not([data-theme="light"]) .hrow .dt,
+  html[data-season="tet"]:not([data-theme="light"]) .hrow .dt b {
+    color: #f3e7d8 !important;
+  }
+}
+
 /* Contrast fix: prize-winner tables must remain readable in both themes.
    The table sits inside dark Tết cards, so never inherit a low-contrast fixed color. */
 html[data-season="tet"] .wn .wtab,
