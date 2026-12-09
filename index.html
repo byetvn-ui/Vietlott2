@@ -971,6 +971,47 @@ html[data-season="default"] body::before { display:none !important; }
   }
 }
 
+
+/* MOBILE FIX: prevent accidental horizontal page panning while preserving
+   intentional horizontal scrolling inside data tables. */
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+body {
+  overscroll-behavior-x: none;
+}
+.app {
+  width: 100%;
+  min-width: 0;
+  max-width: 720px;
+}
+.card, .notif, .nbox {
+  min-width: 0;
+}
+.notif {
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+.nbox {
+  width: 100%;
+  min-width: 0;
+  max-width: min(520px, 100%);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+.table-scroll {
+  max-width: 100%;
+  overscroll-behavior-x: contain;
+}
+@supports (overflow: clip) {
+  html, body {
+    overflow-x: clip;
+  }
+}
+
 </style>
 
 <style id="tet-fixes-v5c">
