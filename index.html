@@ -1477,6 +1477,67 @@ html:not([data-season="tet"]) th{font-weight:800;letter-spacing:.03em}
 
 </style>
 <link rel="stylesheet" href="tet-refresh.css?v=2">
+
+<style id="notice-mobile-overflow-fix">
+/* FIX dứt điểm tràn ngang trong popup đối chiếu trên mobile. */
+#notif {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100vw !important;
+  overflow-x: hidden !important;
+}
+#notif .nbox {
+  box-sizing: border-box !important;
+  flex: 0 1 560px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow-x: hidden !important;
+  overscroll-behavior-x: none !important;
+  touch-action: pan-y !important;
+}
+#notif .nbox::before {
+  margin-left: -16px !important;
+  margin-right: -16px !important;
+  max-width: none !important;
+}
+#notif #nbody,
+#notif #nbody > *,
+#notif .notice-hero,
+#notif .notice-hero-copy,
+#notif .notice-summary,
+#notif .notice-stat,
+#notif .notice-game,
+#notif .notice-game-head,
+#notif .notice-ticket,
+#notif .notice-ticket-head {
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+#notif .notice-hero-copy,
+#notif .notice-game-head > * {
+  overflow-wrap: anywhere !important;
+}
+#notif .notice-result-balls,
+#notif .notice-ticket-balls {
+  max-width: 100% !important;
+  min-width: 0 !important;
+  flex-wrap: wrap !important;
+}
+#notif #nclose {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+@media (max-width: 390px) {
+  #notif .nbox { padding: 13px !important; }
+  #notif .nbox::before {
+    margin-left: -13px !important;
+    margin-right: -13px !important;
+  }
+}
+</style>
 </head>
 <body>
 <canvas id="tetFxCanvas" aria-hidden="true"></canvas>
