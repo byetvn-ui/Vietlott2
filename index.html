@@ -2561,6 +2561,8 @@ function setDensity(mode, announce = false) {
 function setTab(t) {
   // Các mục thu gọn luôn trở về trạng thái đóng khi chuyển tab chính.
   document.querySelectorAll("details.fold, details.secondary-detail, details.info-fold").forEach(d => { d.open = false; });
+  // Kết quả và lịch sử đối chiếu luôn bắt đầu ở trạng thái đóng; người dùng tự mở từng mục cần xem.
+  document.querySelectorAll("#t-hist details, #t-tools details").forEach(d => { d.open = false; });
   S.tab = t;
   document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", b.dataset.t === t ? "true" : "false"));
   for (const k of ["check", "stats", "pred", "hist", "lab", "tools"]) $("#t-" + k).hidden = k !== t;
