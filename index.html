@@ -2990,7 +2990,12 @@ async function init() {
   $("#notif").onclick = e => { if (e.target.id === "notif") closeNotice(); };
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#notif").hidden) closeNotice(); });
   setDensity(store("uiDensity") || "compact");
-  setGame("655"); setTab("check"); setPill();
+  // Chọn game mặc định theo lịch quay tại Việt Nam khi khởi động app.
+  // Chỉ áp dụng một lần lúc mở app; thao tác đổi game của người dùng trong phiên không bị ghi đè.
+  const weekdayVN = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Ho_Chi_Minh", weekday: "short" }).format(new Date());
+  const scheduledGame = ({ Mon: "535", Tue: "655", Wed: "645", Thu: "655", Fri: "645", Sat: "655", Sun: "645" })[weekdayVN] || "655";
+  const initialGame = rowsOf(scheduledGame).length ? scheduledGame : (GS.find(g => rowsOf(g).length) || "655");
+  setGame(initialGame); setTab("check"); setPill();
   settleTally(); showNotice(false);
   setInterval(renderLive, 1000);
   if (serverMode) { $("#syncBtn").hidden = false; setInterval(() => pull(false), 20000); }
