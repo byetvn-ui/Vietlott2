@@ -2737,25 +2737,10 @@ function showWinnerSplash(level) {
 }
 /* ───────── Thần Tài: linh vật, lời chúc, mưa tiền vàng ───────── */
 function ttMascot(size = 40, full = false) {
-  if (window.TT_IMG) return `<img class="mascot" src="thantai.png" alt="Thần Tài" style="height:${Math.round(size * 1.35)}px;width:auto;margin-top:-4px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))">`;
-  const body = full ? `<path d="M30 80 Q26 128 44 136 L76 136 Q94 128 90 80 Q60 70 30 80Z" fill="#d9242b" stroke="#a5161d" stroke-width="1.5"/><path d="M34 126 Q60 132 86 126" fill="none" stroke="#ffcb3a" stroke-width="3.5"/><ellipse cx="48" cy="140" rx="11" ry="4.5" fill="#2a1a14"/><ellipse cx="72" cy="140" rx="11" ry="4.5" fill="#2a1a14"/>` : `<path d="M26 84 Q24 120 40 124 L80 124 Q96 120 94 84 Q60 72 26 84Z" fill="#d9242b" stroke="#a5161d" stroke-width="1.5"/>`;
-  return `<svg class="mascot" width="${size}" height="${size}" viewBox="0 0 120 ${full ? 146 : 122}" role="img" aria-label="Thần Tài" style="width:${size}px;height:${size}px">
-<rect x="1.5" y="21" width="42" height="14" rx="7" fill="#d9242b" stroke="#ffcb3a" stroke-width="3"/><rect x="76.5" y="21" width="42" height="14" rx="7" fill="#d9242b" stroke="#ffcb3a" stroke-width="3"/><path d="M14 22l2 5 5 1.5-5 1.5-2 5-2-5-5-1.5 5-1.5z" fill="#ffcb3a"/><path d="M106 22l2 5 5 1.5-5 1.5-2 5-2-5-5-1.5 5-1.5z" fill="#ffcb3a"/>
-${body}
-<rect x="34" y="96" width="52" height="9" rx="2" fill="#ffcb3a" stroke="#b8860b" stroke-width="1"/><circle cx="60" cy="100.5" r="5.5" fill="#2fb56a" stroke="#ffcb3a" stroke-width="2"/>
-<circle cx="29" cy="52" r="7" fill="#ffd1a6"/><circle cx="91" cy="52" r="7" fill="#ffd1a6"/><ellipse cx="60" cy="50" rx="32" ry="30" fill="#ffe3c2" stroke="#f1c79c" stroke-width="1.5"/>
-<path d="M34 34 Q34 6 60 6 Q86 6 86 34 Z" fill="#e0262d" stroke="#8a1218" stroke-width="2"/><rect x="33" y="27" width="54" height="8" rx="4" fill="#ffcb3a" stroke="#b8860b" stroke-width="1.5"/><circle cx="60" cy="16" r="6" fill="#2fb56a" stroke="#ffcb3a" stroke-width="2.5"/><circle cx="58" cy="14" r="1.8" fill="#bff5d6"/>
-<circle cx="40" cy="60" r="6.5" fill="#ff9d8a" opacity=".65"/><circle cx="80" cy="60" r="6.5" fill="#ff9d8a" opacity=".65"/>
-<path d="M44 49 Q50 42 56 49" fill="none" stroke="#2a1a14" stroke-width="3.2" stroke-linecap="round"/><path d="M64 49 Q70 42 76 49" fill="none" stroke="#2a1a14" stroke-width="3.2" stroke-linecap="round"/><path d="M44 40 Q49 36 55 39M65 39 Q71 36 76 40" fill="none" stroke="#2a1a14" stroke-width="2.4" stroke-linecap="round"/>
-<ellipse cx="60" cy="56" rx="4" ry="3.2" fill="#f2b08c"/>
-<path d="M48 67 Q60 84 72 67 Q60 71 48 67Z" fill="#9b2c2c"/><path d="M50 67.5 Q60 71 70 67.5 Q60 70 50 67.5Z" fill="#fff"/><path d="M54 77 Q60 73 66 77 Q60 82 54 77Z" fill="#ff8a8a"/>
-<path d="M60 62 Q52 56 40 63 Q44 69 54 66 Q58 66 60 64 Q62 66 66 66 Q76 69 80 63 Q68 56 60 62Z" fill="#2a1a14"/><path d="M55 79 Q60 98 65 79 Q60 83 55 79Z" fill="#2a1a14"/>
-<path d="M24 90 Q60 120 96 90 L90 108 Q60 122 30 108Z" fill="#ffc933" stroke="#b8860b" stroke-width="2"/><ellipse cx="60" cy="90" rx="19" ry="10" fill="#ffe27a" stroke="#b8860b" stroke-width="2"/><path d="M48 87 Q54 82 62 84" fill="none" stroke="#fff6c9" stroke-width="2.5" stroke-linecap="round"/>
-<circle cx="30" cy="101" r="7.5" fill="#ffe3c2" stroke="#f1c79c"/><circle cx="90" cy="101" r="7.5" fill="#ffe3c2" stroke="#f1c79c"/>
-</svg>`;
+  // Luôn dùng một asset duy nhất; không phụ thuộc trạng thái tải ảnh bất đồng bộ.
+  const h = Math.round(size * 1.35);
+  return `<img class="mascot" src="thantai.png?v=mascot-3d-1" alt="Thần Tài" loading="eager" decoding="async" style="height:${h}px;width:auto;max-width:100%;object-fit:contain;margin-top:-4px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))">`;
 }
-// Muốn dùng ảnh Thần Tài của riêng bạn: bỏ file thantai.png (nền trong suốt) vào repo, web tự dùng ảnh đó thay cho hình vẽ.
-(() => { const im = new Image(); im.onload = () => { window.TT_IMG = true; try { $("#mascotH").innerHTML = ttMascot(44); } catch (e) {} }; im.src = "thantai.png"; })();
 const TT_BLESS = ["Đã hoàn tất tạo bộ số.", "Bộ số đã được tạo thành công.", "Đã hoàn tất quá trình sinh số.", "Dữ liệu bộ số đã sẵn sàng.", "Đã tạo xong bộ số theo cấu hình hiện tại."];
 let winRainRaf = 0;
 function coinRain(level) {
