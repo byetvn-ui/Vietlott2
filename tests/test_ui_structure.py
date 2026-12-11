@@ -38,7 +38,7 @@ class UIStructureTests(unittest.TestCase):
         for el in ("tool-cage", "tool-cageh", "tool-tally"):
             self.assertGreater(html.index(f'id="{el}"'), tools_start)
 
-    def test_mobile_data_tables_scroll_without_squeezing_columns(self):
+    def test_mobile_data_tables_scroll_without_squeezing_columns_and_current_pwa_assets(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         analytics = (ROOT / "analytics.js").read_text(encoding="utf-8")
         self.assertIn(".table-scroll{width:100%;max-width:100%;overflow-x:auto", html)
@@ -62,7 +62,8 @@ class UIStructureTests(unittest.TestCase):
         self.assertNotIn("legacy_method_comparison", v3_lab)
         self.assertIn('id="labV3Tracker"', html)
         sw = (ROOT / "sw.js").read_text(encoding="utf-8")
-        self.assertIn('const C = "vietlott-v12"', sw)
+        self.assertIn('const C = "vietlott-v13"', sw)
+        self.assertIn('src="thantai.png?v=mascot-3d-1"', html)
         self.assertIn('"v3_lab.js"', sw)
 
         # Popup mobile uses the actual #notif .nbox override (multi-line CSS).
