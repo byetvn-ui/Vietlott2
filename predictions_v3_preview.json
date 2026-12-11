@@ -289,13 +289,13 @@
     },
     "645": {
       "event_type": "prediction_preview_v3",
-      "prediction_id": "05262a8c89fbfec4c069",
+      "prediction_id": "58be5298ad73e1fdbcb1",
       "game": "645",
       "target_draw": "2026-12-13",
       "target_time": "2026-12-13T18:00+07:00",
-      "source_latest_draw": "2026-12-09",
+      "source_latest_draw": "2026-12-11",
       "algorithm_version": "portfolio-v3.0",
-      "seed": 10539160345099936087,
+      "seed": 4290556564798495302,
       "parameters": {
         "ticket_count": 5,
         "candidate_pool_per_strategy": 320,
@@ -308,13 +308,13 @@
       "diversity": {
         "candidate_pool_per_strategy": 320,
         "max_pair_overlap": 3,
-        "unique_main_numbers_covered": 29,
+        "unique_main_numbers_covered": 30,
         "pairwise_overlap": [
           [
             6,
             0,
             0,
-            1,
+            0,
             0
           ],
           [
@@ -332,7 +332,7 @@
             0
           ],
           [
-            1,
+            0,
             0,
             0,
             6,
@@ -359,12 +359,12 @@
           "strategy": "random_control",
           "label": "Đối chứng ngẫu nhiên",
           "numbers": [
-            7,
-            8,
-            18,
+            2,
+            10,
             20,
-            31,
-            41
+            27,
+            36,
+            40
           ],
           "bonus": null
         },
@@ -373,11 +373,11 @@
           "label": "Ưu tiên tần suất gần đây",
           "numbers": [
             6,
-            10,
+            11,
             15,
-            19,
+            35,
             37,
-            40
+            44
           ],
           "bonus": null
         },
@@ -385,12 +385,12 @@
           "strategy": "hot_rank",
           "label": "Xếp hạng theo tần suất gần đây",
           "numbers": [
-            1,
-            9,
-            11,
             16,
-            36,
-            44
+            22,
+            30,
+            31,
+            33,
+            43
           ],
           "bonus": null
         },
@@ -398,12 +398,12 @@
           "strategy": "composite",
           "label": "Điểm tổng hợp lịch sử",
           "numbers": [
-            4,
-            8,
-            22,
-            24,
-            27,
-            33
+            1,
+            7,
+            17,
+            19,
+            23,
+            34
           ],
           "bonus": null
         },
@@ -411,11 +411,11 @@
           "strategy": "coverage",
           "label": "Đa dạng hóa độ phủ",
           "numbers": [
-            3,
             5,
-            12,
-            17,
-            42,
+            8,
+            25,
+            28,
+            29,
             45
           ],
           "bonus": null
@@ -433,10 +433,10 @@
               "numbers": [
                 5,
                 10,
-                16,
-                21,
-                38,
-                44
+                17,
+                25,
+                29,
+                43
               ],
               "bonus": null
             },
@@ -445,11 +445,11 @@
               "label": "Lồng cầu · Dãy 2",
               "numbers": [
                 5,
-                9,
-                10,
-                42,
-                44,
-                45
+                6,
+                21,
+                23,
+                35,
+                38
               ],
               "bonus": null
             },
@@ -457,12 +457,12 @@
               "strategy": "uniform",
               "label": "Lồng cầu · Dãy 3",
               "numbers": [
-                5,
-                10,
-                13,
-                16,
-                21,
-                36
+                6,
+                12,
+                24,
+                26,
+                39,
+                42
               ],
               "bonus": null
             },
@@ -470,12 +470,12 @@
               "strategy": "uniform",
               "label": "Lồng cầu · Dãy 4",
               "numbers": [
-                1,
                 6,
-                17,
-                30,
-                34,
-                45
+                19,
+                32,
+                36,
+                39,
+                44
               ],
               "bonus": null
             },
@@ -483,12 +483,12 @@
               "strategy": "uniform",
               "label": "Lồng cầu · Dãy 5",
               "numbers": [
-                8,
-                25,
+                1,
+                15,
+                22,
+                27,
                 29,
-                30,
-                31,
-                43
+                37
               ],
               "bonus": null
             }
@@ -505,10 +505,10 @@
               "numbers": [
                 2,
                 3,
-                17,
-                18,
-                25,
-                38
+                30,
+                32,
+                36,
+                39
               ],
               "bonus": null
             },
@@ -516,12 +516,12 @@
               "strategy": "overdue",
               "label": "⏳ Lâu chưa ra",
               "numbers": [
-                1,
-                2,
-                6,
+                5,
                 7,
-                18,
-                26
+                17,
+                20,
+                24,
+                37
               ],
               "bonus": null
             },
@@ -529,12 +529,12 @@
               "strategy": "all_time",
               "label": "📚 Toàn thời gian",
               "numbers": [
+                2,
+                3,
                 4,
-                8,
-                10,
-                28,
-                30,
-                40
+                11,
+                24,
+                37
               ],
               "bonus": null
             },
@@ -543,11 +543,11 @@
               "label": "⚖️ Điểm tổng hợp",
               "numbers": [
                 4,
-                7,
-                13,
+                17,
+                19,
                 20,
                 23,
-                30
+                28
               ],
               "bonus": null
             },
@@ -557,10 +557,10 @@
               "numbers": [
                 6,
                 17,
-                25,
-                29,
-                30,
-                33
+                21,
+                27,
+                28,
+                41
               ],
               "bonus": null
             }
