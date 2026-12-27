@@ -1,0 +1,34 @@
+name: Vietlott2 — regression tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tests/**"
+      - "server.py"
+      - "data.js"
+      - "winners.json"
+      - "*.ods"
+      - "docs/PHASE9_RECONCILIATION_BASELINE.json"
+      - ".github/workflows/regression-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: regression-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unittest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run regression suite
+        env:
+          VIETLOTT_SKIP_V3_FRESHNESS: "1"
+        run: python3 -m unittest discover -s tests -t . -v
