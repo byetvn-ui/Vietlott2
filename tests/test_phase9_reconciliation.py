@@ -7,6 +7,8 @@ from pathlib import Path
 import unittest
 import os
 
+import server
+
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = json.loads((ROOT / "docs" / "PHASE9_RECONCILIATION_BASELINE.json").read_text(encoding="utf-8"))
 
@@ -92,7 +94,7 @@ class Phase9ReconciliationTests(unittest.TestCase):
         self.assertTrue(fingerprints[0])
         self.assertEqual(fingerprints[0], fingerprints[1])
 
-    def test_reconciled_535_result_is_retained_in_history_and_winners(self):
+    def test_reconciled_535_result_is_retained_in_history_and_winners_cache_respects_retention(self):
         expected = MANIFEST["reconciled_draw"]
         data = load_data_js()
         rows = data["games"]["535"]["rows"]
@@ -103,10 +105,18 @@ class Phase9ReconciliationTests(unittest.TestCase):
         self.assertEqual(row["n"], expected["numbers"])
         self.assertEqual(row.get("b"), expected["bonus"])
 
+        # winners.json is deliberately a rolling cache, not the permanent draw history.
+        # Older winner records are pruned after WIN_KEEP entries; the canonical draw
+        # must remain in data.js even after its prize-count record leaves that cache.
         winners = json.loads((ROOT / "winners.json").read_text(encoding="utf-8"))
+        cached = winners["535"]
+        self.assertLessEqual(len(cached), server.WIN_KEEP)
         key = f'{expected["date"]}-{expected["hour"]:02d}'
-        self.assertIn(key, winners["535"])
-        self.assertEqual(winners["535"][key]["id"], expected["winner_draw_id"])
+        if key in cached:
+            self.assertEqual(cached[key]["id"], expected["winner_draw_id"])
+        else:
+            self.assertTrue(cached, "winner cache should retain recent draws")
+            self.assertLess(key, min(cached), "a missing reconciled draw must be older than the retained cache window")
 
     def test_v2_outputs_are_generated_from_the_reconciled_data(self):
         data = load_data_js()
