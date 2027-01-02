@@ -3,13 +3,13 @@
   "games": {
     "655": {
       "event_type": "prediction_preview_v3",
-      "prediction_id": "4fb72812e596ee36d471",
+      "prediction_id": "1c46ee01123b73b466af",
       "game": "655",
       "target_draw": "2027-01-05",
       "target_time": "2027-01-05T18:00+07:00",
-      "source_latest_draw": "2026-12-31",
+      "source_latest_draw": "2027-01-02",
       "algorithm_version": "portfolio-v3.0",
-      "seed": 13775944354639193738,
+      "seed": 9150129489402502866,
       "parameters": {
         "ticket_count": 5,
         "candidate_pool_per_strategy": 320,
@@ -76,66 +76,66 @@
           "strategy": "random_control",
           "label": "Đối chứng ngẫu nhiên",
           "numbers": [
-            9,
-            14,
-            18,
-            35,
+            11,
+            20,
             41,
-            43
+            43,
+            52,
+            54
           ],
-          "bonus": 24
+          "bonus": 9
         },
         {
           "strategy": "recent_weighted",
           "label": "Ưu tiên tần suất gần đây",
           "numbers": [
-            11,
-            23,
-            27,
-            44,
-            48,
-            55
+            14,
+            16,
+            18,
+            26,
+            34,
+            38
           ],
-          "bonus": 3
+          "bonus": 45
         },
         {
           "strategy": "hot_rank",
           "label": "Xếp hạng theo tần suất gần đây",
           "numbers": [
+            5,
             7,
+            21,
             24,
             25,
-            31,
-            34,
-            42
+            36
           ],
-          "bonus": 29
+          "bonus": 41
         },
         {
           "strategy": "composite",
           "label": "Điểm tổng hợp lịch sử",
           "numbers": [
-            5,
-            29,
-            36,
-            38,
-            47,
-            54
+            1,
+            23,
+            33,
+            42,
+            44,
+            55
           ],
-          "bonus": 48
+          "bonus": 32
         },
         {
           "strategy": "coverage",
           "label": "Đa dạng hóa độ phủ",
           "numbers": [
-            8,
-            10,
-            12,
-            17,
+            2,
+            15,
+            31,
             40,
+            46,
             50
           ],
-          "bonus": 1
+          "bonus": 32
         }
       ],
       "legacy_methods": {
@@ -148,66 +148,66 @@
               "strategy": "uniform",
               "label": "Lồng cầu · Dãy 1",
               "numbers": [
-                6,
-                11,
-                13,
-                40,
+                3,
+                19,
+                27,
+                41,
                 47,
-                52
+                50
               ],
-              "bonus": 24
+              "bonus": 33
             },
             {
               "strategy": "uniform",
               "label": "Lồng cầu · Dãy 2",
               "numbers": [
-                4,
-                16,
-                25,
+                10,
+                23,
+                26,
                 32,
-                43,
-                45
+                41,
+                42
               ],
-              "bonus": 51
+              "bonus": 31
             },
             {
               "strategy": "uniform",
               "label": "Lồng cầu · Dãy 3",
               "numbers": [
-                1,
-                3,
-                12,
-                28,
-                32,
-                39
+                19,
+                26,
+                36,
+                41,
+                48,
+                49
               ],
-              "bonus": 23
+              "bonus": 25
             },
             {
               "strategy": "uniform",
               "label": "Lồng cầu · Dãy 4",
               "numbers": [
-                3,
-                12,
-                19,
-                22,
-                31,
-                45
+                11,
+                15,
+                21,
+                32,
+                53,
+                54
               ],
-              "bonus": 6
+              "bonus": 42
             },
             {
               "strategy": "uniform",
               "label": "Lồng cầu · Dãy 5",
               "numbers": [
-                13,
-                17,
-                28,
-                43,
-                51,
-                55
+                20,
+                22,
+                31,
+                40,
+                49,
+                53
               ],
-              "bonus": 10
+              "bonus": 21
             }
           ]
         },
@@ -220,66 +220,66 @@
               "strategy": "hot",
               "label": "🔥 Số nóng",
               "numbers": [
-                6,
-                16,
-                18,
-                29,
-                44,
-                53
+                8,
+                9,
+                10,
+                32,
+                38,
+                40
               ],
-              "bonus": 12
+              "bonus": 17
             },
             {
               "strategy": "overdue",
               "label": "⏳ Lâu chưa ra",
               "numbers": [
-                2,
                 8,
-                13,
-                30,
-                36,
-                38
+                22,
+                24,
+                33,
+                40,
+                48
               ],
-              "bonus": 28
+              "bonus": 6
             },
             {
               "strategy": "all_time",
               "label": "📚 Toàn thời gian",
               "numbers": [
-                6,
-                9,
-                13,
-                24,
-                29,
-                45
+                5,
+                10,
+                20,
+                22,
+                50,
+                53
               ],
-              "bonus": 21
+              "bonus": 35
             },
             {
               "strategy": "composite",
               "label": "⚖️ Điểm tổng hợp",
               "numbers": [
-                9,
-                22,
-                28,
-                30,
-                38,
-                44
+                10,
+                16,
+                17,
+                23,
+                24,
+                53
               ],
-              "bonus": 23
+              "bonus": 8
             },
             {
               "strategy": "hot_overdue",
               "label": "🔀 Nóng + lâu chưa ra",
               "numbers": [
-                19,
-                24,
-                29,
-                30,
-                48,
-                50
+                1,
+                2,
+                5,
+                18,
+                22,
+                27
               ],
-              "bonus": 55
+              "bonus": 16
             }
           ]
         },
